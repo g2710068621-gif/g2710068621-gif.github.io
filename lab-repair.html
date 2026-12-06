@@ -38,7 +38,7 @@
         aria-haspopup="true"
       >
         <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
-        <span id="current-user" class="font-medium">用户7</span>
+        <span id="current-user" class="font-medium">用户1</span>
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
         </svg>
@@ -68,7 +68,7 @@
   <div class="flex flex-1 overflow-hidden">
     <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
               <nav class="p-3 space-y-1 text-sm">
-          <a href="lab-dashboard.html" data-nav="home" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+          <a href="lab-dashboard.html" data-nav="home" data-roles="user tutor" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
             <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/>
             </svg>
@@ -105,7 +105,7 @@
               </svg>
               借用申请
             </a>
-            <a data-roles="tutor admin" href="lab-borrow.html" data-nav="borrow-approve" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <a data-roles="tutor" href="lab-borrow.html" data-nav="borrow-approve" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
               <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -117,7 +117,7 @@
               </svg>
               故障报修
             </a>
-            <a data-roles="tutor admin" href="lab-repair.html" data-nav="repair-handle" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <a data-roles="admin" href="lab-repair.html" data-nav="repair-handle" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
               <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -130,7 +130,7 @@
 
     <main class="flex-1 overflow-y-auto p-6">
       <nav class="text-sm text-slate-400 mb-4">
-        <span>仪器设备</span><span class="mx-1.5">›</span><span class="text-slate-600">故障报修</span>
+        <span>仪器设备</span><span class="mx-1.5">›</span><span id="page-crumb" class="text-slate-600">故障报修</span>
       </nav>
 
       <div class="grid grid-cols-3 gap-4 mb-5">
@@ -200,7 +200,7 @@
 
       <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h2 class="text-base font-semibold text-slate-800">维修工单</h2>
+          <h2 id="ticket-title" class="text-base font-semibold text-slate-800">维修工单</h2>
           <span class="text-xs text-slate-400">共 <span id="ticket-count">0</span> 单</span>
         </div>
         <div class="overflow-x-auto">
@@ -229,16 +229,16 @@
 const K = { dev: 'lab_devices', rep: 'lab_repairs', bor: 'lab_borrows' };
 
 const SEED_DEVICES = [
-  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'用户6' },
-  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'用户6' },
-  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'用户6' },
-  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'用户6' }
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'用户7' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'用户7' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'用户7' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'用户7' }
 ];
 
 const SEED_REPAIRS = [
-  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'用户3', reportTime:'2026-09-23 10:35', handler:'用户6' },
-  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'用户5', reportTime:'2026-09-21 08:50', handler:'用户6', finishTime:'2026-09-21 14:10' },
-  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'用户1', reportTime:'2026-09-18 21:20', handler:'用户6', finishTime:'2026-09-19 09:30' }
+  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'用户4', reportTime:'2026-09-23 10:35', handler:'管理员' },
+  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'用户6', reportTime:'2026-09-21 08:50', handler:'管理员', finishTime:'2026-09-21 14:10' },
+  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'用户2', reportTime:'2026-09-18 21:20', handler:'管理员', finishTime:'2026-09-19 09:30' }
 ];
 
 function seedIfEmpty(key, seed) {
@@ -279,6 +279,21 @@ const LEVEL_STYLE = {
 function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
 function persistRepairs() { localStorage.setItem(K.rep, JSON.stringify(repairs)); }
 
+// 当前登录角色：管理员=报修处理（只读工单 + 受理/完成），用户1/导师=故障报修（可提交）
+const IS_HANDLER = typeof canHandleRepair === 'function' && canHandleRepair();
+const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+function currentReporter() { return ROLE_LABEL[window.ROLE] || '用户1'; }
+
+// 页面文案随角色切换：管理员看到「报修处理」，实验室成员看到「故障报修」
+(function applyRoleLabels() {
+  const name = IS_HANDLER ? '报修处理' : '故障报修';
+  document.title = name + ' · 高校实验室综合管理系统';
+  const crumb = document.getElementById('page-crumb');
+  if (crumb) crumb.textContent = name;
+  const title = document.getElementById('ticket-title');
+  if (title) title.textContent = IS_HANDLER ? '待处理工单' : '维修工单';
+})();
+
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
   sel.innerHTML = devices.map(d =>
@@ -315,7 +330,7 @@ function renderList() {
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[r.status] || ''}">${esc(r.status)}</span>
       </td>
       <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
-        ${(typeof canApproveDevice === 'function' && canApproveDevice()) ? (
+        ${(typeof canHandleRepair === 'function' && canHandleRepair()) ? (
           (r.status === '待受理' ? `<button onclick="accept('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">受理</button>` : '') +
           (r.status === '维修中' ? `<button onclick="finish('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">完成</button>` : '') +
           (r.status === '已完成' ? '<span class="text-slate-300 text-xs">—</span>' : '')
@@ -326,18 +341,18 @@ function renderList() {
 }
 
 function accept(id) {
-  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师或管理员可受理工单'); return; }
+  if (typeof canHandleRepair === 'function' && !canHandleRepair()) { alert('仅管理员可处理工单'); return; }
   const r = repairs.find(x => x.id === id);
   if (!r) return;
   r.status = '维修中';
-  r.handler = '用户6';
+  r.handler = '管理员';
   const d = devices.find(x => x.id === r.deviceId);
   if (d) d.status = '维修中';
   persistRepairs(); persistDevices(); renderStats(); renderList();
 }
 
 function finish(id) {
-  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师或管理员可完成工单'); return; }
+  if (typeof canHandleRepair === 'function' && !canHandleRepair()) { alert('仅管理员可处理工单'); return; }
   const r = repairs.find(x => x.id === id);
   if (!r) return;
   if (!confirm('确认该工单已维修完成？设备将恢复为可借用状态')) return;
@@ -351,7 +366,7 @@ function finish(id) {
 
 document.getElementById('repair-form').addEventListener('submit', e => {
   e.preventDefault();
-  if (typeof canBorrowDevice === 'function' && !canBorrowDevice()) { alert('管理员仅负责设备管理，无法提交报修'); return; }
+  if (typeof canBorrowDevice === 'function' && !canBorrowDevice()) { alert('管理员仅负责设备维修，无法提交报修'); return; }
   const alertBox = document.getElementById('form-alert');
   const deviceId = document.getElementById('device').value;
   const faultType = document.getElementById('fault-type').value;
@@ -375,7 +390,7 @@ document.getElementById('repair-form').addEventListener('submit', e => {
     id, deviceId, faultType,
     occurTime: occurVal.replace('T', ' ').slice(0, 16),
     level, desc,
-    status: '待受理', reportUser: '用户7', reportTime: fmtDateTime(now)
+    status: '待受理', reportUser: currentReporter(), reportTime: fmtDateTime(now)
   });
   persistRepairs();
   renderStats(); renderList();
