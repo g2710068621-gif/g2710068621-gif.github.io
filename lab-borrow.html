@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>借用申请 · 高校实验室综合管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' } },
+          fontFamily: { sans: ['"Noto Sans SC"','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    aside { width: 224px !important; min-width: 224px !important; max-width: 224px !important; flex-shrink: 0 !important; box-sizing: border-box !important; }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+<div class="min-h-screen flex flex-col">
+  <header class="h-14 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-6 shrink-0 z-20">
+    <h1 class="text-base font-semibold text-slate-800 tracking-wide">高校实验室综合管理系统</h1>
+    <div class="flex items-center gap-2 text-sm text-slate-600">
+      <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
+      <span class="font-medium">谢静茹</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
+      <nav class="p-3 space-y-1 text-sm">
+        <a href="lab-dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+          首页（工作台）
+        </a>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">科研资源</p>
+          <a href="lab-resources.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            资源列表
+          </a>
+          <a href="lab-upload.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            资料上传
+          </a>
+        </div>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">仪器设备</p>
+          <a href="lab-devices.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            仪器台账
+          </a>
+          <a href="lab-borrow.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium">
+            <svg class="w-4 h-4 shrink-0 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            借用申请
+          </a>
+          <a href="lab-repair.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            故障报修
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6">
+      <nav class="text-sm text-slate-400 mb-4">
+        <span>仪器设备</span><span class="mx-1.5">›</span><span class="text-slate-600">借用申请</span>
+      </nav>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 mb-5">
+        <div class="px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">提交借用申请</h2>
+          <p class="text-xs text-slate-400 mt-1">一次申请仅占用一台设备；审批通过后设备状态自动变为「借用中」，归还后恢复「闲置」</p>
+        </div>
+        <form id="borrow-form" class="px-5 py-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right">申请人</label>
+              <input id="applicant" type="text" value="谢静茹" readonly
+                     class="flex-1 h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-500 outline-none" />
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>借用设备</label>
+              <select id="device" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors"></select>
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>开始时间</label>
+              <input id="start" type="datetime-local"
+                     class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors" />
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>结束时间</label>
+              <input id="end" type="datetime-local"
+                     class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors" />
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>借用用途</label>
+            <textarea id="purpose" rows="3" placeholder="简要说明实验内容，如：跑流量仿真、训练恶意代码检测模型、搭建攻防靶场"
+                      class="flex-1 px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors resize-none"></textarea>
+          </div>
+          <div id="form-alert" class="hidden px-4 py-2.5 text-sm rounded-lg bg-red-50 text-red-700 border border-red-100"></div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="reset" class="h-10 px-5 text-sm rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">重置</button>
+            <button type="submit" class="h-10 px-5 text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">提交申请</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-5">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">我的申请</h2>
+          <span class="text-xs text-slate-400">共 <span id="mine-count">0</span> 条</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">申请编号</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">借用时段</th>
+                <th class="px-5 py-3 font-medium">用途</th>
+                <th class="px-5 py-3 font-medium">状态</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="mine-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">待我审批</h2>
+          <span class="text-xs text-slate-400">导师角色操作</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">申请编号</th>
+                <th class="px-5 py-3 font-medium">申请人</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">借用时段</th>
+                <th class="px-5 py-3 font-medium">状态</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="approve-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const K = { dev: 'lab_devices', bor: 'lab_borrows' };
+
+const SEED_DEVICES = [
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'徐老师' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'徐老师' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'徐老师' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'徐老师' }
+];
+
+const SEED_BORROWS = [
+  { id:'BR-20260926-001', deviceId:'D01', applicant:'小周', start:'2026-09-26 09:00', end:'2026-09-27 18:00', purpose:'流量仿真实验', status:'待审批', applyTime:'2026-09-25 16:20' },
+  { id:'BR-20260925-014', deviceId:'D02', applicant:'小李', start:'2026-09-25 10:00', end:'2026-09-27 10:00', purpose:'恶意代码检测模型训练', status:'已通过', applyTime:'2026-09-24 20:05', approver:'徐老师' },
+  { id:'BR-20260924-008', deviceId:'D04', applicant:'小王', start:'2026-09-24 09:00', end:'2026-09-24 15:00', purpose:'搭建漏洞复现环境', status:'已归还', applyTime:'2026-09-23 22:10', approver:'徐老师', returnTime:'2026-09-24 14:40' },
+  { id:'BR-20260922-003', deviceId:'D01', applicant:'小张', start:'2026-09-22 08:00', end:'2026-09-22 20:00', purpose:'批量漏洞复现', status:'已驳回', applyTime:'2026-09-21 19:30', approver:'徐老师', rejectReason:'该时段已被小周占用' },
+  { id:'BR-20260920-011', deviceId:'D03', applicant:'小刘', start:'2026-09-20 09:00', end:'2026-09-21 09:00', purpose:'导出恶意样本数据集', status:'已归还', applyTime:'2026-09-19 18:00', approver:'徐老师', returnTime:'2026-09-21 08:30' }
+];
+
+function seedIfEmpty(key, seed) {
+  let list;
+  try { list = JSON.parse(localStorage.getItem(key)); } catch (e) { list = null; }
+  if (!Array.isArray(list) || list.length === 0) {
+    localStorage.setItem(key, JSON.stringify(seed));
+    return seed.slice();
+  }
+  return list;
+}
+const devices = seedIfEmpty(K.dev, SEED_DEVICES);
+let borrows = seedIfEmpty(K.bor, SEED_BORROWS);
+
+const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]); }
+const toDate = s => new Date(String(s).replace(' ', 'T'));
+const fmtDateTime = d => {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+const STATUS_STYLE = {
+  '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
+  '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  '已驳回': 'bg-red-50 text-red-700 ring-red-200',
+  '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
+};
+
+function deviceLabel(id) {
+  const d = devices.find(x => x.id === id);
+  return d ? `${d.id} · ${d.name}` : id;
+}
+function overlap(aS, aE, bS, bE) { return aS < bE && bS < aE; }
+
+function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
+function persistBorrows() { localStorage.setItem(K.bor, JSON.stringify(borrows)); }
+
+function renderDeviceOptions() {
+  const sel = document.getElementById('device');
+  sel.innerHTML = devices.map(d =>
+    `<option value="${esc(d.id)}" ${d.status === '维修中' ? 'disabled' : ''}>${esc(d.id)} · ${esc(d.name)}${d.status === '维修中' ? '（维修中，不可借用）' : ''}</option>`
+  ).join('');
+  const preset = new URLSearchParams(location.search).get('device');
+  if (preset) sel.value = preset;
+}
+
+function renderMine() {
+  const mine = borrows.filter(b => b.applicant === '谢静茹');
+  document.getElementById('mine-count').textContent = mine.length;
+  const body = document.getElementById('mine-body');
+  if (mine.length === 0) {
+    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">还没有提交过申请</td></tr>';
+    return;
+  }
+  body.innerHTML = mine.map(b => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
+      <td class="px-5 py-3.5 text-slate-600">${esc(b.purpose)}</td>
+      <td class="px-5 py-3.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[b.status] || ''}">${esc(b.status)}</span>
+      </td>
+      <td class="px-5 py-3.5">
+        ${b.status === '已通过'
+          ? `<button onclick="returnDevice('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">归还</button>`
+          : '<span class="text-slate-300 text-xs">—</span>'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderApprove() {
+  const pending = borrows.filter(b => b.status === '待审批');
+  const body = document.getElementById('approve-body');
+  if (pending.length === 0) {
+    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">暂无待审批申请</td></tr>';
+    return;
+  }
+  body.innerHTML = pending.map(b => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(b.applicant)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
+      <td class="px-5 py-3.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE['待审批']}">待审批</span>
+      </td>
+      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+        <button onclick="approve('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
+        <button onclick="reject('${esc(b.id)}')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function approve(id) {
+  const b = borrows.find(x => x.id === id);
+  if (!b) return;
+  b.status = '已通过';
+  b.approver = '徐老师';
+  const d = devices.find(x => x.id === b.deviceId);
+  if (d) d.status = '借用中';
+  persistBorrows(); persistDevices(); renderMine(); renderApprove();
+}
+
+function reject(id) {
+  const b = borrows.find(x => x.id === id);
+  if (!b) return;
+  const reason = prompt('请输入驳回原因：', '该时段与已有借用冲突');
+  if (reason === null) return;
+  b.status = '已驳回';
+  b.approver = '徐老师';
+  b.rejectReason = reason.trim() || '未填写原因';
+  persistBorrows(); renderMine(); renderApprove();
+}
+
+function returnDevice(id) {
+  const b = borrows.find(x => x.id === id);
+  if (!b) return;
+  if (!confirm('确认该设备已归还？')) return;
+  b.status = '已归还';
+  b.returnTime = fmtDateTime(new Date());
+  const d = devices.find(x => x.id === b.deviceId);
+  const stillOut = borrows.some(x => x.deviceId === b.deviceId && x.status === '已通过');
+  if (d && !stillOut) d.status = '闲置';
+  persistBorrows(); persistDevices(); renderMine(); renderApprove();
+}
+
+document.getElementById('borrow-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const alertBox = document.getElementById('form-alert');
+  const deviceId = document.getElementById('device').value;
+  const startVal = document.getElementById('start').value;
+  const endVal = document.getElementById('end').value;
+  const purpose = document.getElementById('purpose').value.trim();
+
+  const showErr = msg => { alertBox.textContent = msg; alertBox.classList.remove('hidden'); };
+  alertBox.classList.add('hidden');
+
+  if (!deviceId) return showErr('请选择借用设备');
+  if (!startVal || !endVal) return showErr('请填写完整的借用开始与结束时间');
+  if (!purpose) return showErr('请填写借用用途');
+
+  const s = toDate(startVal), en = toDate(endVal);
+  if (en <= s) return showErr('结束时间必须晚于开始时间');
+
+  const d = devices.find(x => x.id === deviceId);
+  if (d && d.status === '维修中') return showErr('该设备正在维修，暂不可借用');
+
+  const conflict = borrows.find(b => b.deviceId === deviceId &&
+    (b.status === '已通过' || b.status === '待审批') &&
+    overlap(s, en, toDate(b.start), toDate(b.end)));
+  if (conflict) {
+    return showErr(`该设备在 ${conflict.start} ~ ${conflict.end} 已被${conflict.applicant}占用，请调整时段`);
+  }
+
+  const personConflict = borrows.find(b => b.applicant === '谢静茹' && b.status === '已通过' &&
+    overlap(s, en, toDate(b.start), toDate(b.end)));
+  if (personConflict) {
+    return showErr(`你在 ${personConflict.start} ~ ${personConflict.end} 已有一台设备在借，同一时段只能占用一台`);
+  }
+
+  const now = new Date();
+  const seq = String(borrows.length + 1).padStart(3, '0');
+  const id = `BR-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${seq}`;
+
+  borrows.unshift({
+    id, deviceId, applicant: '谢静茹',
+    start: fmtDateTime(s), end: fmtDateTime(en),
+    purpose, status: '待审批', applyTime: fmtDateTime(now)
+  });
+  persistBorrows();
+  renderMine(); renderApprove();
+  document.getElementById('borrow-form').reset();
+  document.getElementById('end').value = '';
+  alertBox.classList.add('hidden');
+  alert('申请已提交，等待导师审批');
+});
+
+(function initTime() {
+  const now = new Date();
+  now.setMinutes(0, 0, 0);
+  const pad = n => String(n).padStart(2, '0');
+  const local = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  document.getElementById('start').value = local(now);
+  const later = new Date(now.getTime() + 24 * 3600 * 1000);
+  document.getElementById('end').value = local(later);
+})();
+
+renderDeviceOptions();
+renderMine();
+renderApprove();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>资源列表 · 高校实验室综合管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' } },
+          fontFamily: { sans: ['"Noto Sans SC"','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    aside { width: 224px !important; min-width: 224px !important; max-width: 224px !important; flex-shrink: 0 !important; box-sizing: border-box !important; }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+<div class="min-h-screen flex flex-col">
+  <header class="h-14 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-6 shrink-0 z-20">
+    <h1 class="text-base font-semibold text-slate-800 tracking-wide">高校实验室综合管理系统</h1>
+    <div class="flex items-center gap-2 text-sm text-slate-600">
+      <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
+      <span class="font-medium">谢静茹</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
+      <nav class="p-3 space-y-1 text-sm">
+        <a href="lab-dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+          首页（工作台）
+        </a>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">科研资源</p>
+          <a href="lab-resources.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium">
+            <svg class="w-4 h-4 shrink-0 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            资源列表
+          </a>
+          <a href="lab-upload.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            资料上传
+          </a>
+        </div>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">仪器设备</p>
+          <a href="lab-devices.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            仪器台账
+          </a>
+          <a href="lab-borrow.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            借用申请
+          </a>
+          <a href="lab-repair.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            故障报修
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6">
+      <nav class="text-sm text-slate-400 mb-4">
+        <span>科研资源</span><span class="mx-1.5">›</span><span class="text-slate-600">资源列表</span>
+      </nav>
+
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">资料总数</p>
+          <p class="text-2xl font-semibold tracking-tight"><span id="stat-total">0</span><span class="text-sm font-normal text-slate-400"> 份</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">待审核</p>
+          <p class="text-2xl font-semibold tracking-tight text-amber-600"><span id="stat-pending">0</span><span class="text-sm font-normal text-slate-400"> 份</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">已通过</p>
+          <p class="text-2xl font-semibold tracking-tight text-emerald-600"><span id="stat-pass">0</span><span class="text-sm font-normal text-slate-400"> 份</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">已驳回</p>
+          <p class="text-2xl font-semibold tracking-tight text-red-600"><span id="stat-reject">0</span><span class="text-sm font-normal text-slate-400"> 份</span></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">科研资料</h2>
+          <div class="flex-1"></div>
+          <input id="q" type="text" placeholder="搜索资料名称或文件名"
+                 class="h-9 w-56 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors" />
+          <select id="type-filter"
+                  class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
+            <option value="">全部类型</option>
+            <option>学术论文</option>
+            <option>研究报告</option>
+            <option>实验数据</option>
+            <option>技术文档</option>
+            <option>其他</option>
+          </select>
+          <select id="status-filter"
+                  class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
+            <option value="">全部状态</option>
+            <option value="待审核">待审核</option>
+            <option value="已通过">已通过</option>
+            <option value="已驳回">已驳回</option>
+          </select>
+          <a href="lab-upload.html"
+             class="h-9 px-4 inline-flex items-center text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
+            上传资料
+          </a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">资料名称</th>
+                <th class="px-5 py-3 font-medium">资料类型</th>
+                <th class="px-5 py-3 font-medium">文件名称</th>
+                <th class="px-5 py-3 font-medium">上传人</th>
+                <th class="px-5 py-3 font-medium">上传时间</th>
+                <th class="px-5 py-3 font-medium">审核状态</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="material-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs text-slate-400">
+        说明：本页数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
+      </p>
+    </main>
+  </div>
+</div>
+
+<script>
+const KEY = 'lab_materials';
+
+function getMaterials() {
+  try {
+    const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+function setMaterials(list) {
+  localStorage.setItem(KEY, JSON.stringify(list));
+}
+
+const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]); }
+
+const STATUS_STYLE = {
+  '待审核': 'bg-amber-50 text-amber-700 ring-amber-200',
+  '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  '已驳回': 'bg-red-50 text-red-700 ring-red-200'
+};
+
+function render() {
+  const materials = getMaterials();
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const typeF = document.getElementById('type-filter').value;
+  const statusF = document.getElementById('status-filter').value;
+
+  document.getElementById('stat-total').textContent = materials.length;
+  document.getElementById('stat-pending').textContent = materials.filter(m => m.status === '待审核').length;
+  document.getElementById('stat-pass').textContent = materials.filter(m => m.status === '已通过').length;
+  document.getElementById('stat-reject').textContent = materials.filter(m => m.status === '已驳回').length;
+
+  const list = materials.filter(m => {
+    const hitQ = !q || String(m.title || '').toLowerCase().includes(q) || String(m.fileName || '').toLowerCase().includes(q);
+    const hitT = !typeF || m.fileType === typeF;
+    const hitS = !statusF || (m.status || '待审核') === statusF;
+    return hitQ && hitT && hitS;
+  });
+
+  const body = document.getElementById('material-body');
+  if (materials.length === 0) {
+    body.innerHTML = `
+      <tr><td colspan="7" class="px-5 py-10 text-center text-slate-400">
+        还没有上传任何资料，<a href="lab-upload.html" class="text-brand-600 hover:text-brand-700">去上传一份</a>
+      </td></tr>`;
+    return;
+  }
+  if (list.length === 0) {
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">没有符合条件的资料</td></tr>';
+    return;
+  }
+
+  body.innerHTML = list.map(m => {
+    const st = m.status || '待审核';
+    return `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(m.title)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.fileType)}</td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.fileName)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
+        <td class="px-5 py-3.5">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span>
+        </td>
+        <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+          ${st === '待审核' ? `
+            <button onclick="review(${esc(m.id)}, '已通过')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
+            <button onclick="review(${esc(m.id)}, '已驳回')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
+          ` : `
+            <button onclick="review(${esc(m.id)}, '待审核')" class="text-slate-400 hover:text-slate-600 text-xs font-medium">撤回审核</button>
+          `}
+          <button onclick="removeItem(${esc(m.id)})" class="text-slate-400 hover:text-red-600 text-xs font-medium">删除</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function review(id, status) {
+  const materials = getMaterials();
+  const item = materials.find(m => m.id === id);
+  if (!item) return;
+  item.status = status;
+  setMaterials(materials);
+  render();
+}
+
+function removeItem(id) {
+  if (!confirm('确认删除这条资料记录？删除后不可恢复')) return;
+  setMaterials(getMaterials().filter(m => m.id !== id));
+  render();
+}
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('type-filter').addEventListener('change', render);
+document.getElementById('status-filter').addEventListener('change', render);
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>故障报修 · 高校实验室综合管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' } },
+          fontFamily: { sans: ['"Noto Sans SC"','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    aside { width: 224px !important; min-width: 224px !important; max-width: 224px !important; flex-shrink: 0 !important; box-sizing: border-box !important; }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+<div class="min-h-screen flex flex-col">
+  <header class="h-14 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-6 shrink-0 z-20">
+    <h1 class="text-base font-semibold text-slate-800 tracking-wide">高校实验室综合管理系统</h1>
+    <div class="flex items-center gap-2 text-sm text-slate-600">
+      <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
+      <span class="font-medium">谢静茹</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
+      <nav class="p-3 space-y-1 text-sm">
+        <a href="lab-dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+          首页（工作台）
+        </a>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">科研资源</p>
+          <a href="lab-resources.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            资源列表
+          </a>
+          <a href="lab-upload.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            资料上传
+          </a>
+        </div>
+        <div class="pt-2">
+          <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">仪器设备</p>
+          <a href="lab-devices.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            仪器台账
+          </a>
+          <a href="lab-borrow.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            借用申请
+          </a>
+          <a href="lab-repair.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium">
+            <svg class="w-4 h-4 shrink-0 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            故障报修
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6">
+      <nav class="text-sm text-slate-400 mb-4">
+        <span>仪器设备</span><span class="mx-1.5">›</span><span class="text-slate-600">故障报修</span>
+      </nav>
+
+      <div class="grid grid-cols-3 gap-4 mb-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">待受理</p>
+          <p class="text-2xl font-semibold tracking-tight text-amber-600"><span id="stat-pending">0</span><span class="text-sm font-normal text-slate-400"> 单</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">维修中</p>
+          <p class="text-2xl font-semibold tracking-tight text-red-600"><span id="stat-repairing">0</span><span class="text-sm font-normal text-slate-400"> 单</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">已完成</p>
+          <p class="text-2xl font-semibold tracking-tight text-emerald-600"><span id="stat-done">0</span><span class="text-sm font-normal text-slate-400"> 单</span></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 mb-5">
+        <div class="px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">提交报修</h2>
+          <p class="text-xs text-slate-400 mt-1">提交后设备状态自动变为「维修中」，维修完成恢复「闲置」</p>
+        </div>
+        <form id="repair-form" class="px-5 py-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>故障设备</label>
+              <select id="device" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors"></select>
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>故障类型</label>
+              <select id="fault-type" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors">
+                <option value="">请选择故障类型</option>
+                <option>服务过载崩溃</option>
+                <option>磁盘空间占满</option>
+                <option>虚拟环境启动失败</option>
+                <option>网络连通异常</option>
+                <option>显存不足</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>发生时间</label>
+              <input id="occur" type="datetime-local"
+                     class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors" />
+            </div>
+            <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>影响程度</label>
+              <select id="level" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors">
+                <option>轻微</option>
+                <option selected>影响单个实验</option>
+                <option>影响多人</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>现象描述</label>
+            <textarea id="desc" rows="3" placeholder="说明具体现象，如：实验跑到一半服务进程被杀、/data 分区 100%、虚拟机启动报 libvirt 连接失败"
+                      class="flex-1 px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors resize-none"></textarea>
+          </div>
+          <div id="form-alert" class="hidden px-4 py-2.5 text-sm rounded-lg bg-red-50 text-red-700 border border-red-100"></div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="reset" class="h-10 px-5 text-sm rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">重置</button>
+            <button type="submit" class="h-10 px-5 text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">提交报修</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">维修工单</h2>
+          <span class="text-xs text-slate-400">共 <span id="ticket-count">0</span> 单</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">工单编号</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">故障类型</th>
+                <th class="px-5 py-3 font-medium">影响程度</th>
+                <th class="px-5 py-3 font-medium">报修人</th>
+                <th class="px-5 py-3 font-medium">报修时间</th>
+                <th class="px-5 py-3 font-medium">状态</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const K = { dev: 'lab_devices', rep: 'lab_repairs', bor: 'lab_borrows' };
+
+const SEED_DEVICES = [
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'徐老师' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'徐老师' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'徐老师' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'徐老师' }
+];
+
+const SEED_REPAIRS = [
+  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'小王', reportTime:'2026-09-23 10:35', handler:'徐老师' },
+  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'小刘', reportTime:'2026-09-21 08:50', handler:'徐老师', finishTime:'2026-09-21 14:10' },
+  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'小周', reportTime:'2026-09-18 21:20', handler:'徐老师', finishTime:'2026-09-19 09:30' }
+];
+
+function seedIfEmpty(key, seed) {
+  let list;
+  try { list = JSON.parse(localStorage.getItem(key)); } catch (e) { list = null; }
+  if (!Array.isArray(list) || list.length === 0) {
+    localStorage.setItem(key, JSON.stringify(seed));
+    return seed.slice();
+  }
+  return list;
+}
+const devices = seedIfEmpty(K.dev, SEED_DEVICES);
+let repairs = seedIfEmpty(K.rep, SEED_REPAIRS);
+const borrows = seedIfEmpty(K.bor, []);
+
+const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]); }
+const fmtDateTime = d => {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+const deviceLabel = id => {
+  const d = devices.find(x => x.id === id);
+  return d ? `${d.id} · ${d.name}` : id;
+};
+
+const STATUS_STYLE = {
+  '待受理': 'bg-amber-50 text-amber-700 ring-amber-200',
+  '维修中': 'bg-red-50 text-red-700 ring-red-200',
+  '已完成': 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+};
+const LEVEL_STYLE = {
+  '轻微': 'bg-slate-100 text-slate-600 ring-slate-200',
+  '影响单个实验': 'bg-amber-50 text-amber-700 ring-amber-200',
+  '影响多人': 'bg-red-50 text-red-700 ring-red-200'
+};
+
+function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
+function persistRepairs() { localStorage.setItem(K.rep, JSON.stringify(repairs)); }
+
+function renderDeviceOptions() {
+  const sel = document.getElementById('device');
+  sel.innerHTML = devices.map(d =>
+    `<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.name)}</option>`
+  ).join('');
+  const preset = new URLSearchParams(location.search).get('device');
+  if (preset) sel.value = preset;
+}
+
+function renderStats() {
+  document.getElementById('stat-pending').textContent = repairs.filter(r => r.status === '待受理').length;
+  document.getElementById('stat-repairing').textContent = repairs.filter(r => r.status === '维修中').length;
+  document.getElementById('stat-done').textContent = repairs.filter(r => r.status === '已完成').length;
+  document.getElementById('ticket-count').textContent = repairs.length;
+}
+
+function renderList() {
+  const body = document.getElementById('ticket-body');
+  if (repairs.length === 0) {
+    body.innerHTML = '<tr><td colspan="8" class="px-5 py-8 text-center text-slate-400">暂无维修工单</td></tr>';
+    return;
+  }
+  body.innerHTML = repairs.map(r => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(r.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(r.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-600">${esc(r.faultType)}</td>
+      <td class="px-5 py-3.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${LEVEL_STYLE[r.level] || ''}">${esc(r.level)}</span>
+      </td>
+      <td class="px-5 py-3.5 text-slate-600">${esc(r.reportUser)}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(r.reportTime)}</td>
+      <td class="px-5 py-3.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[r.status] || ''}">${esc(r.status)}</span>
+      </td>
+      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+        ${r.status === '待受理' ? `<button onclick="accept('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">受理</button>` : ''}
+        ${r.status === '维修中' ? `<button onclick="finish('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">完成</button>` : ''}
+        ${r.status === '已完成' ? '<span class="text-slate-300 text-xs">—</span>' : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function accept(id) {
+  const r = repairs.find(x => x.id === id);
+  if (!r) return;
+  r.status = '维修中';
+  r.handler = '徐老师';
+  const d = devices.find(x => x.id === r.deviceId);
+  if (d) d.status = '维修中';
+  persistRepairs(); persistDevices(); renderStats(); renderList();
+}
+
+function finish(id) {
+  const r = repairs.find(x => x.id === id);
+  if (!r) return;
+  if (!confirm('确认该工单已维修完成？设备将恢复为可借用状态')) return;
+  r.status = '已完成';
+  r.finishTime = fmtDateTime(new Date());
+  const d = devices.find(x => x.id === r.deviceId);
+  const stillOut = borrows.some(b => b.deviceId === r.deviceId && b.status === '已通过');
+  if (d) d.status = stillOut ? '借用中' : '闲置';
+  persistRepairs(); persistDevices(); renderStats(); renderList();
+}
+
+document.getElementById('repair-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const alertBox = document.getElementById('form-alert');
+  const deviceId = document.getElementById('device').value;
+  const faultType = document.getElementById('fault-type').value;
+  const occurVal = document.getElementById('occur').value;
+  const level = document.getElementById('level').value;
+  const desc = document.getElementById('desc').value.trim();
+
+  const showErr = msg => { alertBox.textContent = msg; alertBox.classList.remove('hidden'); };
+  alertBox.classList.add('hidden');
+
+  if (!deviceId) return showErr('请选择故障设备');
+  if (!faultType) return showErr('请选择故障类型');
+  if (!occurVal) return showErr('请填写故障发生时间');
+  if (!desc) return showErr('请填写现象描述');
+
+  const now = new Date();
+  const seq = String(repairs.length + 1).padStart(3, '0');
+  const id = `RP-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${seq}`;
+
+  repairs.unshift({
+    id, deviceId, faultType,
+    occurTime: occurVal.replace('T', ' ').slice(0, 16),
+    level, desc,
+    status: '待受理', reportUser: '谢静茹', reportTime: fmtDateTime(now)
+  });
+  persistRepairs();
+  renderStats(); renderList();
+  document.getElementById('repair-form').reset();
+  alert('报修已提交，等待管理员受理');
+});
+
+(function initTime() {
+  const now = new Date();
+  now.setMinutes(0, 0, 0);
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('occur').value =
+    `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+})();
+
+renderDeviceOptions();
+renderStats();
+renderList();
+</script>
+</body>
+</html>
