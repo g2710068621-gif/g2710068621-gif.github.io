@@ -67,65 +67,7 @@
 
   <div class="flex flex-1 overflow-hidden">
     <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
-              <nav class="p-3 space-y-1 text-sm">
-          <a href="lab-dashboard.html" data-nav="home" data-roles="user tutor" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/>
-            </svg>
-            首页（工作台）
-          </a>
-
-          <div data-roles="user tutor" class="pt-2">
-            <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">科研资源</p>
-            <a href="lab-resources.html" data-nav="materials" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-              </svg>
-              资源列表
-            </a>
-            <a href="lab-upload.html" data-nav="upload" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-              </svg>
-              资料上传
-            </a>
-          </div>
-
-          <div class="pt-2">
-            <p class="px-3 py-1.5 text-xs font-medium text-slate-400 uppercase tracking-wider">仪器设备</p>
-            <a href="lab-devices.html" data-nav="devices" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-              </svg>
-              仪器台账
-            </a>
-            <a data-roles="user tutor" href="lab-borrow.html" data-nav="borrow-apply" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-              </svg>
-              借用申请
-            </a>
-            <a data-roles="tutor" href="lab-borrow.html" data-nav="borrow-approve" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              借用审批
-            </a>
-            <a data-roles="user tutor" href="lab-repair.html" data-nav="repair-apply" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-              </svg>
-              故障报修
-            </a>
-            <a data-roles="admin" href="lab-repair.html" data-nav="repair-handle" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-              报修处理
-            </a>
-          </div>
-        </nav>
+              <nav class="p-3 space-y-1 text-sm"><!-- 侧边栏由 role-common.js 统一渲染，请勿在此手写菜单 --></nav>
     </aside>
 
     <main class="flex-1 overflow-y-auto p-6">
@@ -173,7 +115,7 @@
         </form>
       </div>
 
-      <div data-roles="user tutor" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-5">
+      <div data-roles="user tutor" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 class="text-base font-semibold text-slate-800">我的申请</h2>
           <span class="text-xs text-slate-400">共 <span id="mine-count">0</span> 条</span>
@@ -191,28 +133,6 @@
               </tr>
             </thead>
             <tbody id="mine-body" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div data-roles="tutor" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h2 class="text-base font-semibold text-slate-800">待我审批</h2>
-          <span class="text-xs text-slate-400">导师角色操作</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="bg-slate-50 text-slate-500 text-left">
-                <th class="px-5 py-3 font-medium">申请编号</th>
-                <th class="px-5 py-3 font-medium">申请人</th>
-                <th class="px-5 py-3 font-medium">设备</th>
-                <th class="px-5 py-3 font-medium">借用时段</th>
-                <th class="px-5 py-3 font-medium">状态</th>
-                <th class="px-5 py-3 font-medium">操作</th>
-              </tr>
-            </thead>
-            <tbody id="approve-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -274,6 +194,14 @@ function overlap(aS, aE, bS, bE) { return aS < bE && bS < aE; }
 function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
 function persistBorrows() { localStorage.setItem(K.bor, JSON.stringify(borrows)); }
 
+// 申请人随登录角色：用户1 / 导师；管理员不可借用（本页已被拦截）
+const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+function currentApplicant() { return ROLE_LABEL[window.ROLE] || '用户1'; }
+(function syncApplicant() {
+  const el = document.getElementById('applicant');
+  if (el) el.value = currentApplicant();
+})();
+
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
   sel.innerHTML = devices.map(d =>
@@ -284,7 +212,7 @@ function renderDeviceOptions() {
 }
 
 function renderMine() {
-  const mine = borrows.filter(b => b.applicant === '用户1');
+  const mine = borrows.filter(b => b.applicant === currentApplicant());
   document.getElementById('mine-count').textContent = mine.length;
   const body = document.getElementById('mine-body');
   if (mine.length === 0) {
@@ -309,53 +237,6 @@ function renderMine() {
   `).join('');
 }
 
-function renderApprove() {
-  const pending = borrows.filter(b => b.status === '待审批');
-  const body = document.getElementById('approve-body');
-  if (pending.length === 0) {
-    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">暂无待审批申请</td></tr>';
-    return;
-  }
-  body.innerHTML = pending.map(b => `
-    <tr class="hover:bg-slate-50/80 transition-colors">
-      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
-      <td class="px-5 py-3.5 text-slate-700">${esc(b.applicant)}</td>
-      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
-      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
-      <td class="px-5 py-3.5">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE['待审批']}">待审批</span>
-      </td>
-      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
-        <button onclick="approve('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
-        <button onclick="reject('${esc(b.id)}')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function approve(id) {
-  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可审批借用申请'); return; }
-  const b = borrows.find(x => x.id === id);
-  if (!b) return;
-  b.status = '已通过';
-  b.approver = '用户7';
-  const d = devices.find(x => x.id === b.deviceId);
-  if (d) d.status = '借用中';
-  persistBorrows(); persistDevices(); renderMine(); renderApprove();
-}
-
-function reject(id) {
-  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可审批借用申请'); return; }
-  const b = borrows.find(x => x.id === id);
-  if (!b) return;
-  const reason = prompt('请输入驳回原因：', '该时段与已有借用冲突');
-  if (reason === null) return;
-  b.status = '已驳回';
-  b.approver = '用户7';
-  b.rejectReason = reason.trim() || '未填写原因';
-  persistBorrows(); renderMine(); renderApprove();
-}
-
 function returnDevice(id) {
   const b = borrows.find(x => x.id === id);
   if (!b) return;
@@ -365,7 +246,7 @@ function returnDevice(id) {
   const d = devices.find(x => x.id === b.deviceId);
   const stillOut = borrows.some(x => x.deviceId === b.deviceId && x.status === '已通过');
   if (d && !stillOut) d.status = '闲置';
-  persistBorrows(); persistDevices(); renderMine(); renderApprove();
+  persistBorrows(); persistDevices(); renderMine();
 }
 
 document.getElementById('borrow-form').addEventListener('submit', e => {
@@ -397,7 +278,7 @@ document.getElementById('borrow-form').addEventListener('submit', e => {
     return showErr(`该设备在 ${conflict.start} ~ ${conflict.end} 已被${conflict.applicant}占用，请调整时段`);
   }
 
-  const personConflict = borrows.find(b => b.applicant === '用户1' && b.status === '已通过' &&
+  const personConflict = borrows.find(b => b.applicant === currentApplicant() && b.status === '已通过' &&
     overlap(s, en, toDate(b.start), toDate(b.end)));
   if (personConflict) {
     return showErr(`你在 ${personConflict.start} ~ ${personConflict.end} 已有一台设备在借，同一时段只能占用一台`);
@@ -408,12 +289,12 @@ document.getElementById('borrow-form').addEventListener('submit', e => {
   const id = `BR-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${seq}`;
 
   borrows.unshift({
-    id, deviceId, applicant: '用户1',
+    id, deviceId, applicant: currentApplicant(),
     start: fmtDateTime(s), end: fmtDateTime(en),
     purpose, status: '待审批', applyTime: fmtDateTime(now)
   });
   persistBorrows();
-  renderMine(); renderApprove();
+  renderMine();
   document.getElementById('borrow-form').reset();
   document.getElementById('end').value = '';
   alertBox.classList.add('hidden');
@@ -432,7 +313,6 @@ document.getElementById('borrow-form').addEventListener('submit', e => {
 
 renderDeviceOptions();
 renderMine();
-renderApprove();
 </script>
 </body>
 </html>

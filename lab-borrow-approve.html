@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>借用审批 · 高校实验室综合管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' } },
+          fontFamily: { sans: ['"Noto Sans SC"','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    aside { width: 224px !important; min-width: 224px !important; max-width: 224px !important; flex-shrink: 0 !important; box-sizing: border-box !important; }
+  </style>
+  <script src="role-common.js"></script>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+<div class="min-h-screen flex flex-col">
+  <header class="h-14 bg-white border-b border-slate-200 shadow-sm flex items-center justify-between px-6 shrink-0 z-20">
+    <h1 class="text-base font-semibold text-slate-800 tracking-wide">
+      高校实验室综合管理系统
+    </h1>
+    <div class="relative" id="user-menu">
+      <button
+        type="button"
+        id="user-menu-btn"
+        class="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-800 rounded-lg px-2 py-1.5 hover:bg-slate-50 transition-colors"
+        aria-expanded="false"
+        aria-haspopup="true"
+      >
+        <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">导</span>
+        <span id="current-user" class="font-medium">导师</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div
+        id="user-menu-panel"
+        class="hidden absolute right-0 mt-1.5 w-44 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-30"
+        role="menu"
+      >
+        <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors" role="menuitem">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          个人中心
+        </a>
+        <div class="my-1 border-t border-slate-100"></div>
+        <a href="index.html" onclick="localStorage.removeItem('lab-role')" class="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors" role="menuitem">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a1 1 0 011-1h4a1 1 0 011 1v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          退出账号
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="w-56 bg-white border-r border-slate-200 shadow-sm flex flex-col shrink-0">
+      <nav class="p-3 space-y-1 text-sm"><!-- 侧边栏由 role-common.js 统一渲染，请勿在此手写菜单 --></nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6">
+      <nav class="text-sm text-slate-400 mb-4">
+        <span>仪器设备</span><span class="mx-1.5">›</span><span class="text-slate-600">借用审批</span>
+      </nav>
+
+      <div class="grid grid-cols-3 gap-4 mb-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">待审批</p>
+          <p class="text-2xl font-semibold tracking-tight text-amber-600"><span id="stat-pending">0</span><span class="text-sm font-normal text-slate-400"> 条</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">已通过</p>
+          <p class="text-2xl font-semibold tracking-tight text-emerald-600"><span id="stat-approved">0</span><span class="text-sm font-normal text-slate-400"> 条</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">已驳回</p>
+          <p class="text-2xl font-semibold tracking-tight text-red-600"><span id="stat-rejected">0</span><span class="text-sm font-normal text-slate-400"> 条</span></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-5">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">待我审批</h2>
+          <span class="text-xs text-slate-400">共 <span id="pending-count">0</span> 条 · 导师角色操作</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">申请编号</th>
+                <th class="px-5 py-3 font-medium">申请人</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">借用时段</th>
+                <th class="px-5 py-3 font-medium">用途</th>
+                <th class="px-5 py-3 font-medium">申请时间</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="approve-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">审批记录</h2>
+          <span class="text-xs text-slate-400">共 <span id="history-count">0</span> 条</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">申请编号</th>
+                <th class="px-5 py-3 font-medium">申请人</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">借用时段</th>
+                <th class="px-5 py-3 font-medium">状态</th>
+                <th class="px-5 py-3 font-medium">审批人</th>
+                <th class="px-5 py-3 font-medium">说明</th>
+              </tr>
+            </thead>
+            <tbody id="history-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const K = { dev: 'lab_devices', bor: 'lab_borrows' };
+
+const SEED_DEVICES = [
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'用户7' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'用户7' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'用户7' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'用户7' }
+];
+
+const SEED_BORROWS = [
+  { id:'BR-20260926-001', deviceId:'D01', applicant:'用户2', start:'2026-09-26 09:00', end:'2026-09-27 18:00', purpose:'流量仿真实验', status:'待审批', applyTime:'2026-09-25 16:20' },
+  { id:'BR-20260925-014', deviceId:'D02', applicant:'用户3', start:'2026-09-25 10:00', end:'2026-09-27 10:00', purpose:'恶意代码检测模型训练', status:'已通过', applyTime:'2026-09-24 20:05', approver:'导师' },
+  { id:'BR-20260924-008', deviceId:'D04', applicant:'用户4', start:'2026-09-24 09:00', end:'2026-09-24 15:00', purpose:'搭建漏洞复现环境', status:'已归还', applyTime:'2026-09-23 22:10', approver:'导师', returnTime:'2026-09-24 14:40' },
+  { id:'BR-20260922-003', deviceId:'D01', applicant:'用户5', start:'2026-09-22 08:00', end:'2026-09-22 20:00', purpose:'批量漏洞复现', status:'已驳回', applyTime:'2026-09-21 19:30', approver:'导师', rejectReason:'该时段已被用户2占用' },
+  { id:'BR-20260920-011', deviceId:'D03', applicant:'用户6', start:'2026-09-20 09:00', end:'2026-09-21 09:00', purpose:'导出恶意样本数据集', status:'已归还', applyTime:'2026-09-19 18:00', approver:'导师', returnTime:'2026-09-21 08:30' }
+];
+
+function seedIfEmpty(key, seed) {
+  let list;
+  try { list = JSON.parse(localStorage.getItem(key)); } catch (e) { list = null; }
+  if (!Array.isArray(list) || list.length === 0) {
+    localStorage.setItem(key, JSON.stringify(seed));
+    return seed.slice();
+  }
+  return list;
+}
+const devices = seedIfEmpty(K.dev, SEED_DEVICES);
+let borrows = seedIfEmpty(K.bor, SEED_BORROWS);
+
+const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]); }
+
+const STATUS_STYLE = {
+  '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
+  '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  '已驳回': 'bg-red-50 text-red-700 ring-red-200',
+  '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
+};
+
+function deviceLabel(id) {
+  const d = devices.find(x => x.id === id);
+  return d ? `${d.id} · ${d.name}` : id;
+}
+
+function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
+function persistBorrows() { localStorage.setItem(K.bor, JSON.stringify(borrows)); }
+
+function renderStats() {
+  document.getElementById('stat-pending').textContent  = borrows.filter(b => b.status === '待审批').length;
+  document.getElementById('stat-approved').textContent = borrows.filter(b => b.status === '已通过' || b.status === '已归还').length;
+  document.getElementById('stat-rejected').textContent = borrows.filter(b => b.status === '已驳回').length;
+}
+
+function renderApprove() {
+  const pending = borrows.filter(b => b.status === '待审批');
+  document.getElementById('pending-count').textContent = pending.length;
+  const body = document.getElementById('approve-body');
+  if (pending.length === 0) {
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">暂无待审批申请</td></tr>';
+    return;
+  }
+  body.innerHTML = pending.map(b => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(b.applicant)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
+      <td class="px-5 py-3.5 text-slate-600">${esc(b.purpose)}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.applyTime || '—')}</td>
+      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+        <button onclick="approve('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
+        <button onclick="reject('${esc(b.id)}')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderHistory() {
+  const done = borrows.filter(b => b.status !== '待审批');
+  document.getElementById('history-count').textContent = done.length;
+  const body = document.getElementById('history-body');
+  if (done.length === 0) {
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">暂无审批记录</td></tr>';
+    return;
+  }
+  body.innerHTML = done.map(b => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(b.applicant)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
+      <td class="px-5 py-3.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[b.status] || ''}">${esc(b.status)}</span>
+      </td>
+      <td class="px-5 py-3.5 text-slate-600">${esc(b.approver || '—')}</td>
+      <td class="px-5 py-3.5 text-slate-500 text-xs">${esc(b.status === '已驳回' ? (b.rejectReason || '—') : (b.returnTime ? '归还于 ' + b.returnTime : '—'))}</td>
+    </tr>
+  `).join('');
+}
+
+function renderAll() { renderStats(); renderApprove(); renderHistory(); }
+
+function approve(id) {
+  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可审批借用申请'); return; }
+  const b = borrows.find(x => x.id === id);
+  if (!b) return;
+  b.status = '已通过';
+  b.approver = '导师';
+  const d = devices.find(x => x.id === b.deviceId);
+  if (d) d.status = '借用中';
+  persistBorrows(); persistDevices(); renderAll();
+}
+
+function reject(id) {
+  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可审批借用申请'); return; }
+  const b = borrows.find(x => x.id === id);
+  if (!b) return;
+  const reason = prompt('请输入驳回原因：', '该时段与已有借用冲突');
+  if (reason === null) return;
+  b.status = '已驳回';
+  b.approver = '导师';
+  b.rejectReason = reason.trim() || '未填写原因';
+  persistBorrows(); renderAll();
+}
+
+renderAll();
+</script>
+</body>
+</html>
