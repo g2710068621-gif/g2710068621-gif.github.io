@@ -1,8 +1,8 @@
 /* 高校实验室综合管理系统 —— 权限 / 登录 / 角色切换 公共中枢
  *
  * 三角色权限矩阵：
- *   user 普通用户 ：查看资料与设备、借用设备、上传资料
- *   tutor 导师    ：普通用户全部 + 审批资料 + 审批设备
+ *   user 用户1   ：查看资料与设备、借用设备、上传资料（登录默认角色）
+ *   tutor 导师   ：用户1 全部 + 审批资料 + 审批设备
  *   admin 管理员  ：仅设备台账修改 + 设备审批（院系级，不接触任何实验室资料）
  *
  * 接入：在所有需要登录的页面 <head> 引入 <script src="role-common.js"></script>
@@ -32,7 +32,7 @@
   window.ROLE = getRole();
 
   var ROLES = window.ROLES = [
-    { key: 'user',  name: '普通用户', desc: '实验室成员' },
+    { key: 'user',  name: '用户1',  desc: '实验室成员' },
     { key: 'tutor', name: '导师',     desc: '实验室负责人' },
     { key: 'admin', name: '管理员',   desc: '院系管理员 · 仅设备管理' }
   ];
@@ -122,13 +122,13 @@
 
   // ---- 头像下拉：注入角色切换 + 退出登录 ----
   function currentRoleName() {
-    // 当前身份用匿名编号：普通用户→用户1、导师→用户2、管理员→用户3
-    var map = { user: '用户1', tutor: '用户2', admin: '用户3' };
-    return map[window.ROLE] || '用户1';
+    // 右上角显示当前角色名
+    return window.ROLES.find(function (x) { return x.key === window.ROLE; }).name;
   }
-  // 头像圆形文字：取编号数字（1/2/3）
+  // 头像圆形文字：角色首字（普通用户→用、导师→导、管理员→管）
   function avatarChar() {
-    return currentRoleName().replace('用户', '');
+    var map = { user: '用', tutor: '导', admin: '管' };
+    return map[window.ROLE] || '用';
   }
 
   function ensureUserMenu() {
@@ -258,7 +258,8 @@
   window.LabAuth = {
     login: function (role) {
       localStorage.setItem(KEY_LOGIN, 'true');
-      if (role) localStorage.setItem(KEY_ROLE, role);
+      // 登录默认进入「用户1」，除非显式指定角色
+      localStorage.setItem(KEY_ROLE, role || 'user');
     },
     isLoggedIn: function () { return localStorage.getItem(KEY_LOGIN) === 'true'; },
     goHome: function () { location.replace(HOME_PAGE); }
