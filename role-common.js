@@ -1,55 +1,40 @@
-// role‑common.js
-/**
- * 角色枚举：student学生 / teacher导师 / deptAdmin院系管理员
- */
-const USER_ROLE = {
-  STUDENT: "student",
-  TEACHER: "teacher",
-  DEPT_ADMIN: "deptAdmin"
-};
+var ROLE = localStorage.getItem('lab-role') || 'user'; // 默认普通用户
 
-// 当前登录用户，模拟登录返回，实际项目由后端登录接口返回
-const currentUser = {
-  name: "谢静茹",
-  role: USER_ROLE.STUDENT
-};
+var ROLES = [
+  { key: 'user', name: '普通用户' },
+  { key: 'tutor', name: '导师' },
+  { key: 'admin', name: '管理员' }
+];
 
-// 页面‑角色权限映射：哪些角色可以访问该页面
-const pagePermission = {
-  "lab‑upload.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER],
-  "lab‑materials‑list.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER],
-  "lab‑dashboard.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER, USER_ROLE.DEPT_ADMIN],
-  "equipment‑list.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER, USER_ROLE.DEPT_ADMIN],
-  "borrow‑apply.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER],
-  "repair‑submit.html": [USER_ROLE.STUDENT, USER_ROLE.TEACHER],
-  "repair‑manage.html": [USER_ROLE.TEACHER, USER_ROLE.DEPT_ADMIN]
-};
-
-// 页面鉴权，不在允许角色列表直接拦截，提示无权限
-function checkPageAuth() {
-  const pageName = window.location.pathname.split("/").pop();
-  const allowRoles = pagePermission[pageName];
-  if (!allowRoles || !allowRoles.includes(currentUser.role)) {
-    alert("您当前角色没有访问该页面的权限");
-    window.location.href = "lab‑dashboard.html";
-  }
+// 右上角渲染角色切换按钮
+function renderSwitch() {
+  var box = document.getElementById('role-switch');
+  if (!box) return;
+  box.innerHTML = '';
+  ROLES.forEach(function (r) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = r.name;
+    b.dataset.switch = r.key;
+    b.className = 'role-switch text-sm px-2 py-1 rounded ' +
+      (r.key === ROLE ? 'font-semibold text-brand-600' : 'text-slate-500 hover:text-slate-800');
+    b.onclick = function () {
+      localStorage.setItem('lab-role', r.key);
+      location.reload();
+    };
+    box.appendChild(b);
+  });
 }
 
-// 动态渲染侧边栏：根据角色移除无权限菜单DOM
-function renderSidebarByRole() {
-  const role = currentUser.role;
-  if (role === USER_ROLE.DEPT_ADMIN) {
-    // 院系管理员：移除整个【科研资源】分组
-    document.querySelector("aside nav div:nth‑of‑type(2)")?.remove();
-    // 移除【借用申请】菜单项
-    const borrowItem = Array.from(document.querySelectorAll("aside nav a")).find(el=>el.textContent.includes("借用申请"));
-    borrowItem?.remove();
-    // 故障报修：院系管理员不能提交报修，保留【故障报修】仅用于跳转报修管理页面
-  }
+// 按角色隐藏无权限的菜单和按钮
+function applyRole() {
+  document.querySelectorAll('[data-roles]').forEach(function (el) {
+    var allow = (el.dataset.roles || '').split(/\s+/);
+    el.style.display = allow.indexOf(ROLE) > -1 ? '' : 'none';
+  });
 }
 
-// 页面加载执行鉴权 + 菜单过滤
-window.addEventListener("DOMContentLoaded", function(){
-  checkPageAuth();
-  renderSidebarByRole();
+document.addEventListener('DOMContentLoaded', function () {
+  renderSwitch();
+  applyRole();
 });
