@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 高校实验室综合管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' } },
+          fontFamily: { sans: ['"Noto Sans SC"','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="role-common.js"></script>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+  <div class="min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md">
+      <!-- 品牌 -->
+      <div class="text-center mb-8">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/>
+          </svg>
+        </div>
+        <h1 class="text-xl font-semibold text-slate-800">高校实验室综合管理系统</h1>
+        <p class="text-sm text-slate-400 mt-1">登录后即可使用全部功能</p>
+      </div>
+
+      <!-- 登录卡片 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-7">
+        <form id="login-form" onsubmit="return false;">
+          <label class="block text-sm font-medium text-slate-600 mb-1.5">账号</label>
+          <div class="relative mb-4">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <input id="username" type="text" value="admin" autocomplete="username"
+              class="w-full h-11 pl-9 pr-3 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-colors" />
+          </div>
+
+          <label class="block text-sm font-medium text-slate-600 mb-1.5">密码</label>
+          <div class="relative mb-5">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <input id="password" type="password" value="123456" autocomplete="current-password"
+              class="w-full h-11 pl-9 pr-3 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-colors" />
+          </div>
+
+          <p id="err" class="hidden text-sm text-red-600 mb-4">账号或密码错误</p>
+
+          <button type="submit" id="login-btn"
+            class="w-full h-11 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm shadow-brand-600/20">
+            登 录
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-400 leading-relaxed">
+          默认账号：<span class="font-medium text-slate-500">admin</span> ／ 密码：<span class="font-medium text-slate-500">123456</span>（已预填，直接登录即可）<br />
+          登录后可在右上角头像菜单中切换角色。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function () {
+      var u = document.getElementById('username').value.trim();
+      var p = document.getElementById('password').value.trim();
+      // 演示系统：预填的默认账号密码即可登录；也接受任意非空输入，避免卡住
+      if (u && p) {
+        LabAuth.login();
+        LabAuth.goHome();
+      } else {
+        document.getElementById('err').classList.remove('hidden');
+      }
+    });
+    // 已登录则直接进首页
+    if (typeof LabAuth !== 'undefined' && LabAuth.isLoggedIn()) {
+      LabAuth.goHome();
+    }
+  </script>
+</body>
+</html>
