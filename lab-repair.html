@@ -38,7 +38,7 @@
         aria-haspopup="true"
       >
         <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
-        <span id="current-user" class="font-medium">谢静茹</span>
+        <span id="current-user" class="font-medium">用户7</span>
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
         </svg>
@@ -229,16 +229,16 @@
 const K = { dev: 'lab_devices', rep: 'lab_repairs', bor: 'lab_borrows' };
 
 const SEED_DEVICES = [
-  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'徐老师' },
-  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'徐老师' },
-  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'徐老师' },
-  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'徐老师' }
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'用户6' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'用户6' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'用户6' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'用户6' }
 ];
 
 const SEED_REPAIRS = [
-  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'小王', reportTime:'2026-09-23 10:35', handler:'徐老师' },
-  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'小刘', reportTime:'2026-09-21 08:50', handler:'徐老师', finishTime:'2026-09-21 14:10' },
-  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'小周', reportTime:'2026-09-18 21:20', handler:'徐老师', finishTime:'2026-09-19 09:30' }
+  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'用户3', reportTime:'2026-09-23 10:35', handler:'用户6' },
+  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'用户5', reportTime:'2026-09-21 08:50', handler:'用户6', finishTime:'2026-09-21 14:10' },
+  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'用户1', reportTime:'2026-09-18 21:20', handler:'用户6', finishTime:'2026-09-19 09:30' }
 ];
 
 function seedIfEmpty(key, seed) {
@@ -330,7 +330,7 @@ function accept(id) {
   const r = repairs.find(x => x.id === id);
   if (!r) return;
   r.status = '维修中';
-  r.handler = '徐老师';
+  r.handler = '用户6';
   const d = devices.find(x => x.id === r.deviceId);
   if (d) d.status = '维修中';
   persistRepairs(); persistDevices(); renderStats(); renderList();
@@ -375,7 +375,7 @@ document.getElementById('repair-form').addEventListener('submit', e => {
     id, deviceId, faultType,
     occurTime: occurVal.replace('T', ' ').slice(0, 16),
     level, desc,
-    status: '待受理', reportUser: '谢静茹', reportTime: fmtDateTime(now)
+    status: '待受理', reportUser: '用户7', reportTime: fmtDateTime(now)
   });
   persistRepairs();
   renderStats(); renderList();

@@ -122,8 +122,13 @@
 
   // ---- 头像下拉：注入角色切换 + 退出登录 ----
   function currentRoleName() {
-    var r = ROLES.find(function (x) { return x.key === window.ROLE; });
-    return r ? r.name : '普通用户';
+    // 当前身份用匿名编号：普通用户→用户1、导师→用户2、管理员→用户3
+    var map = { user: '用户1', tutor: '用户2', admin: '用户3' };
+    return map[window.ROLE] || '用户1';
+  }
+  // 头像圆形文字：取编号数字（1/2/3）
+  function avatarChar() {
+    return currentRoleName().replace('用户', '');
   }
 
   function ensureUserMenu() {
@@ -146,13 +151,19 @@
       menu.className = 'relative';
       menu.innerHTML =
         '<button type="button" id="user-menu-btn" class="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-800 rounded-lg px-2 py-1.5 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-haspopup="true">' +
-        '  <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>' +
-        '  <span id="current-user" class="font-medium">谢静茹</span>' +
+        '  <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">' + avatarChar() + '</span>' +
+        '  <span id="current-user" class="font-medium">' + currentRoleName() + '</span>' +
         '  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
         '</button>' +
         '<div id="user-menu-panel" class="hidden absolute right-0 mt-1.5 w-52 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-30" role="menu"></div>';
       header.appendChild(menu);
     }
+
+    // 无论菜单是页面自带的还是脚本新建的，头像区都同步为当前角色
+    var cur = document.getElementById('current-user');
+    if (cur) cur.textContent = currentRoleName();
+    var avatar = document.querySelector('#user-menu-btn span.rounded-full');
+    if (avatar) avatar.textContent = avatarChar();
 
     var panel = document.getElementById('user-menu-panel');
     if (panel) {
