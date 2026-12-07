@@ -333,6 +333,13 @@ uploadForm.addEventListener("submit", function(event) {
         return;
     }
 
+    // 上传人与当前登录角色一致：用户1 / 导师（管理员无上传权限）
+    const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+    const fmtTime = d => {
+        const p = n => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+               ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    };
     // 创建一条新的资料记录
     const newMaterial = {
         id: Date.now(),
@@ -340,8 +347,8 @@ uploadForm.addEventListener("submit", function(event) {
         fileType: fileType,
         fileName: file.name,
         status: "待审核",
-        uploader: "用户2",
-        createTime: new Date().toLocaleString()
+        uploader: ROLE_LABEL[window.ROLE] || '用户1',
+        createTime: fmtTime(new Date())
     };
 
     // 保存到浏览器本地

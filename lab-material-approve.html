@@ -181,7 +181,7 @@ function ensureSeeded() {
   if (added.length) data = data.concat(added);
   let migrated = false;
   data.forEach(m => {
-    if (m.uploader === '当前用户' || m.uploader === '谢静茹' || !m.uploader) {
+    if (m.uploader === '当前用户' || !m.uploader) {
       m.uploader = '用户1'; migrated = true;
     }
     const nt = normalizeTime(m.createTime);

@@ -37,7 +37,7 @@
         aria-expanded="false"
         aria-haspopup="true"
       >
-        <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
+        <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">用</span>
         <span id="current-user" class="font-medium">用户1</span>
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -144,18 +144,18 @@
 const K = { dev: 'lab_devices', bor: 'lab_borrows' };
 
 const SEED_DEVICES = [
-  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'用户7' },
-  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'用户7' },
-  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'用户7' },
-  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'用户7' }
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12', spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'导师' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16', spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'导师' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20', spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'导师' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24', spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'导师' }
 ];
 
 const SEED_BORROWS = [
   { id:'BR-20260926-001', deviceId:'D01', applicant:'用户2', start:'2026-09-26 09:00', end:'2026-09-27 18:00', purpose:'流量仿真实验', status:'待审批', applyTime:'2026-09-25 16:20' },
-  { id:'BR-20260925-014', deviceId:'D02', applicant:'用户3', start:'2026-09-25 10:00', end:'2026-09-27 10:00', purpose:'恶意代码检测模型训练', status:'已通过', applyTime:'2026-09-24 20:05', approver:'用户7' },
-  { id:'BR-20260924-008', deviceId:'D04', applicant:'用户4', start:'2026-09-24 09:00', end:'2026-09-24 15:00', purpose:'搭建漏洞复现环境', status:'已归还', applyTime:'2026-09-23 22:10', approver:'用户7', returnTime:'2026-09-24 14:40' },
-  { id:'BR-20260922-003', deviceId:'D01', applicant:'用户5', start:'2026-09-22 08:00', end:'2026-09-22 20:00', purpose:'批量漏洞复现', status:'已驳回', applyTime:'2026-09-21 19:30', approver:'用户7', rejectReason:'该时段已被用户2占用' },
-  { id:'BR-20260920-011', deviceId:'D03', applicant:'用户6', start:'2026-09-20 09:00', end:'2026-09-21 09:00', purpose:'导出恶意样本数据集', status:'已归还', applyTime:'2026-09-19 18:00', approver:'用户7', returnTime:'2026-09-21 08:30' }
+  { id:'BR-20260925-014', deviceId:'D02', applicant:'用户3', start:'2026-09-25 10:00', end:'2026-09-27 10:00', purpose:'恶意代码检测模型训练', status:'已通过', applyTime:'2026-09-24 20:05', approver:'导师' },
+  { id:'BR-20260924-008', deviceId:'D04', applicant:'用户4', start:'2026-09-24 09:00', end:'2026-09-24 15:00', purpose:'搭建漏洞复现环境', status:'已归还', applyTime:'2026-09-23 22:10', approver:'导师', returnTime:'2026-09-24 14:40' },
+  { id:'BR-20260922-003', deviceId:'D01', applicant:'用户5', start:'2026-09-22 08:00', end:'2026-09-22 20:00', purpose:'批量漏洞复现', status:'已驳回', applyTime:'2026-09-21 19:30', approver:'导师', rejectReason:'该时段已被用户2占用' },
+  { id:'BR-20260920-011', deviceId:'D03', applicant:'用户6', start:'2026-09-20 09:00', end:'2026-09-21 09:00', purpose:'导出恶意样本数据集', status:'已归还', applyTime:'2026-09-19 18:00', approver:'导师', returnTime:'2026-09-21 08:30' }
 ];
 
 function seedIfEmpty(key, seed) {

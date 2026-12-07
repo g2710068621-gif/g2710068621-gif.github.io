@@ -37,7 +37,7 @@
         aria-expanded="false"
         aria-haspopup="true"
       >
-        <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">谢</span>
+        <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-medium">用</span>
         <span id="current-user" class="font-medium">用户1</span>
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -176,7 +176,7 @@ function ensureSeeded() {
   // 迁移历史数据：旧上传人名 -> 用户1；日期斜杠 -> 横杠
   let migrated = false;
   data.forEach(m => {
-    if (m.uploader === '当前用户' || m.uploader === '谢静茹' || !m.uploader) {
+    if (m.uploader === '当前用户' || !m.uploader) {
       m.uploader = '用户1'; migrated = true;
     }
     const nt = normalizeTime(m.createTime);
