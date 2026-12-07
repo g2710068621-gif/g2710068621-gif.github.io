@@ -82,6 +82,7 @@
       var blocked = {
         'lab-resources.html': '院系管理员仅负责设备维修，无法访问实验室科研资料。',
         'lab-upload.html':    '院系管理员仅负责设备维修，无法访问实验室科研资料。',
+        'lab-material-approve.html': '院系管理员仅负责设备维修，无法访问实验室科研资料。',
         'lab-dashboard.html': '工作台仅对实验室成员开放，院系管理员请前往报修处理。',
         'lab-borrow.html':    '设备借用借出由实验室导师审批，院系管理员不参与借用流程。',
         'lab-borrow-approve.html': '设备借用借出由实验室导师审批，院系管理员不参与借用流程。'
@@ -91,6 +92,10 @@
       msg = '借用审批仅限导师操作，你可以前往借用申请页提交申请。';
       backHref = 'lab-borrow.html';
       backText = '前往借用申请 →';
+    } else if (page === 'lab-material-approve.html' && !window.canApproveMaterial()) {
+      msg = '资料审批仅限导师操作，你可以前往资源列表查看资料。';
+      backHref = 'lab-resources.html';
+      backText = '前往资源列表 →';
     }
 
     if (!msg) return true;
@@ -131,8 +136,9 @@
       { nav: 'home', label: '首页（工作台）', href: 'lab-dashboard.html', icon: 'home', roles: ['user', 'tutor'], big: true }
     ]},
     { group: '科研资源', roles: ['user', 'tutor'], items: [
-      { nav: 'materials', label: '资源列表', href: 'lab-resources.html', icon: 'materials' },
-      { nav: 'upload',    label: '资料上传', href: 'lab-upload.html',    icon: 'upload' }
+      { nav: 'materials',       label: '资源列表', href: 'lab-resources.html',       icon: 'materials' },
+      { nav: 'upload',          label: '资料上传', href: 'lab-upload.html',          icon: 'upload' },
+      { nav: 'material-approve',label: '资料审批', href: 'lab-material-approve.html', icon: 'approve', roles: ['tutor'] }
     ]},
     { group: '仪器设备', items: [
       { nav: 'devices',        label: '仪器台账', href: 'lab-devices.html',        icon: 'devices' },
@@ -149,6 +155,7 @@
       'lab-dashboard.html': 'home',
       'lab-resources.html': 'materials',
       'lab-upload.html':    'upload',
+      'lab-material-approve.html': 'material-approve',
       'lab-devices.html':   'devices',
       'lab-borrow.html':    'borrow-apply',
       'lab-borrow-approve.html': 'borrow-approve',
@@ -239,8 +246,8 @@
       // 管理员仅可访问仪器台账与报修处理
       return ['lab-devices.html', 'lab-repair.html'].indexOf(page) > -1;
     }
-    // 借用审批页仅导师可停留
-    if (page === 'lab-borrow-approve.html' && role !== 'tutor') return false;
+    // 借用审批页、资料审批页仅导师可停留
+    if ((page === 'lab-borrow-approve.html' || page === 'lab-material-approve.html') && role !== 'tutor') return false;
     return true;
   }
 
