@@ -98,8 +98,12 @@
         <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-slate-100">
           <h2 class="text-base font-semibold text-slate-800">设备台账</h2>
           <div class="flex-1"></div>
-          <input id="q" type="text" placeholder="搜索设备编号或型号"
+          <input id="q" type="text" placeholder="搜索编号/型号/存放位置"
                  class="h-9 w-56 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors" />
+          <select id="lab-filter"
+                  class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
+            <option value="">全部实验室</option>
+          </select>
           <select id="status-filter"
                   class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
             <option value="">全部状态</option>
@@ -306,13 +310,34 @@ function currentHolder(deviceId) {
   return anyApproved ? anyApproved.applicant : '—';
 }
 
+// 从设备的存放位置提取实验室房间号（如「实验楼 A302 机柜 U12」→「A302」）
+function roomOf(d) {
+  const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+  return m ? m[0].toUpperCase() : '';
+}
+
+// 依据当前设备数据动态填充「实验室」下拉，保留用户已选中的值
+function fillLabOptions() {
+  const sel = document.getElementById('lab-filter');
+  if (!sel) return;
+  const current = sel.value;
+  const rooms = [...new Set(devices.map(roomOf).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">全部实验室</option>' +
+    rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+  if (rooms.includes(current)) sel.value = current;
+}
+
 function render() {
+  fillLabOptions();
   const q = document.getElementById('q').value.trim().toLowerCase();
   const st = document.getElementById('status-filter').value;
+  const lab = document.getElementById('lab-filter').value;
   const list = devices.filter(d => {
-    const hitQ = !q || d.id.toLowerCase().includes(q) || d.name.toLowerCase().includes(q);
+    const hitQ = !q || d.id.toLowerCase().includes(q) || d.name.toLowerCase().includes(q) ||
+      String(d.location || '').toLowerCase().includes(q) || String(d.spec || '').toLowerCase().includes(q);
     const hitS = !st || d.status === st;
-    return hitQ && hitS;
+    const hitL = !lab || roomOf(d) === lab;
+    return hitQ && hitS && hitL;
   });
 
   document.getElementById('stat-total').textContent = devices.length;
@@ -419,6 +444,7 @@ document.getElementById('add-form').addEventListener('submit', e => {
 });
 
 document.getElementById('q').addEventListener('input', render);
+document.getElementById('lab-filter').addEventListener('change', render);
 document.getElementById('status-filter').addEventListener('change', render);
 document.getElementById('detail-mask').addEventListener('click', e => {
   if (e.target.id === 'detail-mask') closeDetail();

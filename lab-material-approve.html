@@ -97,7 +97,7 @@
       <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 class="text-base font-semibold text-slate-800">资料审核</h2>
-          <span class="text-xs text-slate-400">共 <span id="review-count">0</span> 条待处理 · 导师角色操作</span>
+          <span class="text-xs text-slate-400">共 <span id="review-count">0</span> 条待审核 · 导师角色操作</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
@@ -117,8 +117,30 @@
         </div>
       </div>
 
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-5">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">处理记录</h2>
+          <span class="text-xs text-slate-400">已处理资料留档 · 只读，不可再次审批</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">资料名称</th>
+                <th class="px-5 py-3 font-medium">资料类型</th>
+                <th class="px-5 py-3 font-medium">上传人</th>
+                <th class="px-5 py-3 font-medium">上传时间</th>
+                <th class="px-5 py-3 font-medium">审核状态</th>
+                <th class="px-5 py-3 font-medium">审核时间</th>
+              </tr>
+            </thead>
+            <tbody id="history-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
       <p class="mt-3 text-xs text-slate-400">
-        说明：待审核与已驳回的资料在此复核；通过后自动进入「资源列表」的资料库。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
+        说明：「待审核」资料在此审批——通过后自动进入「资源列表」资料库，驳回后退回提交人、不再出现在审批队列；已处理资料在下方「处理记录」中只读留档。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
       </p>
     </main>
   </div>
@@ -203,19 +225,22 @@ function renderStats() {
   set('stat-reject', materials.filter(m => m.status === '已驳回').length);
 }
 
+function nowText() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+// 审批队列：只放待审核资料。驳回/通过后即从队列移除，进入下方只读「处理记录」。
 function renderReview() {
   const body = document.getElementById('review-body');
   if (!body) return;
-  const list = getMaterials()
-    .filter(m => m.status === '待审核' || m.status === '已驳回')
-    .sort(byNewest);
+  const list = getMaterials().filter(m => m.status === '待审核').sort(byNewest);
   document.getElementById('review-count').textContent = list.length;
   if (list.length === 0) {
     body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">暂无待审核资料</td></tr>';
     return;
   }
   body.innerHTML = list.map(m => {
-    const st = m.status || '待审核';
     return `
       <tr class="hover:bg-slate-50/80 transition-colors">
         <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(m.title)}</td>
@@ -223,33 +248,52 @@ function renderReview() {
         <td class="px-5 py-3.5 text-slate-500">${esc(m.fileName)}</td>
         <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
         <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
-        <td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span></td>
+        <td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE['待审核']}">待审核</span></td>
         <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
           <button onclick="review(${esc(m.id)}, '已通过')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
           <button onclick="review(${esc(m.id)}, '已驳回')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
-          <button onclick="removeItem(${esc(m.id)})" class="text-slate-400 hover:text-red-600 text-xs font-medium">删除</button>
         </td>
       </tr>
     `;
   }).join('');
 }
 
-function render() { renderStats(); renderReview(); }
+// 处理记录：已通过/已驳回的资料只读留档，不再提供任何审批操作。
+function renderHistory() {
+  const body = document.getElementById('history-body');
+  if (!body) return;
+  const list = getMaterials()
+    .filter(m => m.status === '已通过' || m.status === '已驳回')
+    .sort(byNewest);
+  if (list.length === 0) {
+    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">暂无处理记录</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map(m => {
+    const st = m.status;
+    return `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(m.title)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.fileType)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
+        <td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span></td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.reviewTime || '—')}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function render() { renderStats(); renderReview(); renderHistory(); }
 
 function review(id, status) {
   if (typeof canApproveMaterial === 'function' && !canApproveMaterial()) { alert('仅导师可复核资料'); return; }
   const materials = getMaterials();
   const item = materials.find(m => m.id === id);
-  if (!item) return;
+  if (!item || item.status !== '待审核') return;
   item.status = status;
+  item.reviewTime = nowText();
   setMaterials(materials);
-  render();
-}
-
-function removeItem(id) {
-  if (typeof canApproveMaterial === 'function' && !canApproveMaterial()) { alert('仅导师可删除资料'); return; }
-  if (!confirm('确认删除这条资料记录？删除后不可恢复')) return;
-  setMaterials(getMaterials().filter(m => m.id !== id));
   render();
 }
 
