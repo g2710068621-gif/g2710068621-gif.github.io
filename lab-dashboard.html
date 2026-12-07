@@ -37,6 +37,12 @@
       flex-shrink: 0 !important;
       box-sizing: border-box !important;
     }
+    /* 消息列表：固定高度 + 内部滚动，消息再多也不撑长页面 */
+    .msg-scroll { max-height: 10.5rem; overflow-y: auto; }
+    .msg-scroll::-webkit-scrollbar { width: 6px; }
+    .msg-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+    .msg-scroll::-webkit-scrollbar-track { background: transparent; }
+    .msg-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
   </style>
   <script src="role-common.js"></script>
 </head>
@@ -107,9 +113,9 @@
               </svg>
               消息通知
             </h2>
-            <span class="text-xs text-slate-400" id="msg-count">0 条</span>
+            <span class="text-xs text-slate-400" id="msg-count">共 0 条</span>
           </div>
-          <div id="message-list" class="divide-y divide-slate-100">
+          <div id="message-list" class="msg-scroll divide-y divide-slate-100">
             <div class="px-5 py-8 text-center text-slate-400 text-sm">正在加载消息...</div>
           </div>
         </div>
@@ -445,11 +451,12 @@ if (recentMaterials.length === 0) {
     });
   }
 
-  // 按事件时间倒序（导师待办 ts 固定较大，自然置顶），取最近 6 条
+  // 按事件时间倒序（导师待办 ts 固定较大，自然置顶）
+  // 不再截断条数：由 .msg-scroll 固定高度 + 内部滚动，消息再多也不撑长页面
   messages.sort((x, y) => String(y.ts || '').localeCompare(String(x.ts || '')));
-  const shown = messages.slice(0, 6);
+  const shown = messages;
   const countEl = document.getElementById("msg-count");
-  if (countEl) countEl.textContent = messages.length + ' 条';
+  if (countEl) countEl.textContent = '共 ' + messages.length + ' 条';
 
   if (shown.length === 0) {
     list.innerHTML = '<div class="px-5 py-8 text-center text-slate-400 text-sm">暂无消息</div>';
