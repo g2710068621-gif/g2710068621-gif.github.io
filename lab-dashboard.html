@@ -98,16 +98,8 @@
           <span class="text-slate-600">工作台</span>
         </nav>
 
-        <!-- 系统公告 -->
-        <div class="mb-5 flex items-center gap-2.5 px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl text-sm text-amber-800 shadow-sm">
-          <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-          </svg>
-          <span><strong class="font-medium">系统公告：</strong>12月25日实验室服务器停机维护，请提前保存数据。</span>
-        </div>
-
-        <!-- 4 个数据卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- 4 个数据卡片：仅导师可见 -->
+        <div data-roles="tutor" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           <!-- 今日借用 -->
           <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
             <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-500 flex items-center justify-center shrink-0">
@@ -201,7 +193,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
           <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
             <h2 class="text-base font-semibold text-slate-800">近期仪器借用申请</h2>
-            <a href="#" class="text-sm text-brand-600 hover:text-brand-700 transition-colors">查看全部 →</a>
+            <a id="borrow-view-all" href="lab-borrow.html" class="text-sm text-brand-600 hover:text-brand-700 transition-colors">查看全部 →</a>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
@@ -216,84 +208,9 @@
                   <th class="px-5 py-3 font-medium">操作</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260926-001</td>
-                  <td class="px-5 py-3.5 text-slate-700">张三</td>
-                  <td class="px-5 py-3.5 text-slate-700">示波器 DSO-X 3024T</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-26</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-28</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200">待审批</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-brand-600 hover:text-brand-700 text-xs font-medium">审批</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260925-014</td>
-                  <td class="px-5 py-3.5 text-slate-700">李四</td>
-                  <td class="px-5 py-3.5 text-slate-700">信号发生器 AFG31000</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-25</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-27</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200">已通过</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-slate-400 hover:text-slate-600 text-xs font-medium">详情</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260924-008</td>
-                  <td class="px-5 py-3.5 text-slate-700">王五</td>
-                  <td class="px-5 py-3.5 text-slate-700">频谱分析仪 RSA306B</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-24</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-26</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200">待审批</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-brand-600 hover:text-brand-700 text-xs font-medium">审批</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260922-003</td>
-                  <td class="px-5 py-3.5 text-slate-700">赵六</td>
-                  <td class="px-5 py-3.5 text-slate-700">逻辑分析仪 LA-5000</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-20</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-22</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200">已归还</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-slate-400 hover:text-slate-600 text-xs font-medium">详情</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260920-011</td>
-                  <td class="px-5 py-3.5 text-slate-700">陈七</td>
-                  <td class="px-5 py-3.5 text-slate-700">数字万用表 Fluke 87V</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-18</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-20</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200">已归还</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-slate-400 hover:text-slate-600 text-xs font-medium">详情</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50/80 transition-colors">
-                  <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">BR-20260919-007</td>
-                  <td class="px-5 py-3.5 text-slate-700">周八</td>
-                  <td class="px-5 py-3.5 text-slate-700">电源供应器 GPS-3303</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-19</td>
-                  <td class="px-5 py-3.5 text-slate-500">2026-09-25</td>
-                  <td class="px-5 py-3.5">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200">已通过</span>
-                  </td>
-                  <td class="px-5 py-3.5">
-                    <button class="text-slate-400 hover:text-slate-600 text-xs font-medium">详情</button>
-                  </td>
+              <tbody id="recent-borrows-body" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="7" class="px-5 py-8 text-center text-slate-400">正在加载借用申请...</td>
                 </tr>
               </tbody>
             </table>
@@ -392,6 +309,73 @@ if (recentMaterials.length === 0) {
     `;
   }).join("");
 }
+
+// ===== 近期仪器借用申请：用户仅看自己，导师看全部 =====
+(function () {
+  const body = document.getElementById("recent-borrows-body");
+  if (!body) return;
+
+  const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+  const isTutor = window.ROLE === 'tutor';
+  const me = ROLE_LABEL[window.ROLE] || '用户1';
+
+  // 导师看全部，用户只看自己提交的
+  let borrows = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem("lab_borrows") || "[]");
+    if (Array.isArray(raw)) borrows = raw;
+  } catch (e) { borrows = []; }
+
+  let devices = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem("lab_devices") || "[]");
+    if (Array.isArray(raw)) devices = raw;
+  } catch (e) { devices = []; }
+
+  const esc = value => String(value == null ? '' : value).replace(
+    /[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
+  const devName = id => (devices.find(d => d.id === id) || {}).name || id;
+  const dateOf = s => String(s || '').slice(0, 10);
+  const STATUS_STYLE = {
+    '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
+    '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    '已驳回': 'bg-red-50 text-red-700 ring-red-200',
+    '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
+  };
+
+  const visible = borrows
+    .filter(b => isTutor || b.applicant === me)
+    .slice(0, 6);
+
+  if (visible.length === 0) {
+    body.innerHTML =
+      '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">' +
+      (isTutor ? '暂无借用申请' : '暂无你提交的借用申请') +
+      '</td></tr>';
+  } else {
+    body.innerHTML = visible.map(b => {
+      const st = STATUS_STYLE[b.status] || 'bg-slate-100 text-slate-600 ring-slate-200';
+      const canApprove = isTutor && b.status === '待审批';
+      const action = canApprove
+        ? '<a href="lab-borrow-approve.html" class="text-brand-600 hover:text-brand-700 text-xs font-medium">审批</a>'
+        : '<span class="text-slate-300 text-xs">详情</span>';
+      return '<tr class="hover:bg-slate-50/80 transition-colors">' +
+        '<td class="px-5 py-3.5 text-slate-500 font-mono text-xs">' + esc(b.id) + '</td>' +
+        '<td class="px-5 py-3.5 text-slate-700">' + esc(b.applicant) + '</td>' +
+        '<td class="px-5 py-3.5 text-slate-700">' + esc(devName(b.deviceId)) + '</td>' +
+        '<td class="px-5 py-3.5 text-slate-500">' + esc(dateOf(b.start)) + '</td>' +
+        '<td class="px-5 py-3.5 text-slate-500">' + esc(dateOf(b.end)) + '</td>' +
+        '<td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ' + st + '">' + esc(b.status) + '</span></td>' +
+        '<td class="px-5 py-3.5">' + action + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  // 导师的「查看全部」指向审批页，用户指向申请页
+  const viewAll = document.getElementById("borrow-view-all");
+  if (viewAll) viewAll.href = isTutor ? 'lab-borrow-approve.html' : 'lab-borrow.html';
+})();
 </script>
 </body>
 </html>

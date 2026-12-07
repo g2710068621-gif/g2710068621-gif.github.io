@@ -230,6 +230,20 @@
     return map[window.ROLE] || '用';
   }
 
+  // 各角色切换后的默认页：管理员进仪器台账，成员进工作台
+  var ROLE_LANDING = { user: 'lab-dashboard.html', tutor: 'lab-dashboard.html', admin: 'lab-devices.html' };
+
+  // 判断某角色能否停留在当前页（与页面拦截规则保持一致）
+  function pageAllowedFor(role) {
+    if (role === 'admin') {
+      // 管理员仅可访问仪器台账与报修处理
+      return ['lab-devices.html', 'lab-repair.html'].indexOf(page) > -1;
+    }
+    // 借用审批页仅导师可停留
+    if (page === 'lab-borrow-approve.html' && role !== 'tutor') return false;
+    return true;
+  }
+
   function ensureUserMenu() {
     var header = document.querySelector('header');
     if (!header) return;
@@ -288,8 +302,10 @@
 
       panel.querySelectorAll('[data-switch-role]').forEach(function (b) {
         b.onclick = function () {
-          setRole(b.getAttribute('data-switch-role'));
-          location.reload();
+          var next = b.getAttribute('data-switch-role');
+          setRole(next);
+          // 若新角色无权停留在当前页，跳到该角色的默认页（管理员→仪器台账）
+          location.href = pageAllowedFor(next) ? page : (ROLE_LANDING[next] || HOME_PAGE);
         };
       });
       var logout = document.getElementById('logout-btn');
