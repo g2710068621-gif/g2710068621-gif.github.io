@@ -188,7 +188,7 @@
           <th class="px-5 py-3 font-medium">资料名称</th>
           <th class="px-5 py-3 font-medium">资料类型</th>
           <th class="px-5 py-3 font-medium">文件名称</th>
-          <th class="px-5 py-3 font-medium">上传人</th>
+          <th data-roles="tutor" class="px-5 py-3 font-medium">上传人</th>
           <th class="px-5 py-3 font-medium">上传时间</th>
           <th class="px-5 py-3 font-medium">审核状态</th>
         </tr>
@@ -216,12 +216,12 @@
               <thead>
                 <tr class="bg-slate-50 text-slate-500 text-left">
                   <th class="px-5 py-3 font-medium">申请编号</th>
-                  <th class="px-5 py-3 font-medium">申请人</th>
+                  <th data-roles="tutor" class="px-5 py-3 font-medium">申请人</th>
                   <th class="px-5 py-3 font-medium">仪器名称</th>
                   <th class="px-5 py-3 font-medium">借用日期</th>
                   <th class="px-5 py-3 font-medium">预计归还</th>
                   <th class="px-5 py-3 font-medium">状态</th>
-                  <th class="px-5 py-3 font-medium">操作</th>
+                  <th data-roles="tutor" class="px-5 py-3 font-medium">操作</th>
                 </tr>
               </thead>
               <tbody id="recent-borrows-body" class="divide-y divide-slate-100">
@@ -281,7 +281,7 @@ const recentMaterials = materials
 if (recentMaterials.length === 0) {
   materialsBody.innerHTML = `
     <tr>
-      <td colspan="6" class="px-5 py-8 text-center text-slate-400">
+      <td colspan="${isTutorView ? 6 : 5}" class="px-5 py-8 text-center text-slate-400">
         ${isTutorView ? '暂无上传资料' : '暂无你上传的资料'}
       </td>
     </tr>
@@ -318,9 +318,7 @@ if (recentMaterials.length === 0) {
         <td class="px-5 py-3.5 text-slate-500">
           ${safeText(item.fileName)}
         </td>
-        <td class="px-5 py-3.5 text-slate-600">
-          ${safeText(item.uploader)}
-        </td>
+        ${isTutorView ? `<td class="px-5 py-3.5 text-slate-600">${safeText(item.uploader)}</td>` : ''}
         <td class="px-5 py-3.5 text-slate-500">
           ${safeText(item.createTime)}
         </td>
@@ -374,24 +372,25 @@ if (recentMaterials.length === 0) {
 
   if (visible.length === 0) {
     body.innerHTML =
-      '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">' +
+      '<tr><td colspan="' + (isTutor ? 7 : 5) + '" class="px-5 py-8 text-center text-slate-400">' +
       (isTutor ? '暂无借用申请' : '暂无你提交的借用申请') +
       '</td></tr>';
   } else {
     body.innerHTML = visible.map(b => {
       const st = STATUS_STYLE[b.status] || 'bg-slate-100 text-slate-600 ring-slate-200';
-      const canApprove = isTutor && b.status === '待审批';
-      const action = canApprove
-        ? '<a href="lab-borrow-approve.html" class="text-brand-600 hover:text-brand-700 text-xs font-medium">审批</a>'
-        : '<span class="text-slate-300 text-xs">详情</span>';
+      const action = isTutor
+        ? (b.status === '待审批'
+            ? '<a href="lab-borrow-approve.html" class="text-brand-600 hover:text-brand-700 text-xs font-medium">审批</a>'
+            : '<span class="text-slate-300 text-xs">—</span>')
+        : '<a href="lab-borrow.html" class="text-brand-600 hover:text-brand-700 text-xs font-medium">详情</a>';
       return '<tr class="hover:bg-slate-50/80 transition-colors">' +
         '<td class="px-5 py-3.5 text-slate-500 font-mono text-xs">' + esc(b.id) + '</td>' +
-        '<td class="px-5 py-3.5 text-slate-700">' + esc(b.applicant) + '</td>' +
+        (isTutor ? '<td class="px-5 py-3.5 text-slate-700">' + esc(b.applicant) + '</td>' : '') +
         '<td class="px-5 py-3.5 text-slate-700">' + esc(devName(b.deviceId)) + '</td>' +
         '<td class="px-5 py-3.5 text-slate-500">' + esc(dateOf(b.start)) + '</td>' +
         '<td class="px-5 py-3.5 text-slate-500">' + esc(dateOf(b.end)) + '</td>' +
         '<td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ' + st + '">' + esc(b.status) + '</span></td>' +
-        '<td class="px-5 py-3.5">' + action + '</td>' +
+        (isTutor ? '<td class="px-5 py-3.5">' + action + '</td>' : '') +
         '</tr>';
     }).join('');
   }
@@ -401,7 +400,7 @@ if (recentMaterials.length === 0) {
   if (viewAll) viewAll.href = isTutor ? 'lab-borrow-approve.html' : 'lab-borrow.html';
 })();
 
-// ===== 消息通知：用户看与自己相关的结果，导师看待办 =====
+// ===== 消息通知：只推送结论性事件与待办，不做表格内容的复述 =====
 (function () {
   const list = document.getElementById("message-list");
   if (!list) return;
@@ -418,37 +417,36 @@ if (recentMaterials.length === 0) {
   const messages = [];
 
   if (isTutor) {
-    // 导师：待审核资料 + 待审批借用
+    // 导师：只显示待办聚合，不逐条复述表格
     const pendMat = materials.filter(m => m.status === '待审核').length;
     const pendBor = borrows.filter(b => b.status === '待审批').length;
-    if (pendMat) messages.push({ tone: 'amber', icon: 'doc', text: `有 <b>${pendMat}</b> 份资料待你审核`, href: 'lab-material-approve.html', time: '待办' });
-    if (pendBor) messages.push({ tone: 'amber', icon: 'cal', text: `有 <b>${pendBor}</b> 条借用申请待你审批`, href: 'lab-borrow-approve.html', time: '待办' });
-    if (!pendMat && !pendBor) messages.push({ tone: 'emerald', icon: 'check', text: '所有待办已处理完毕', href: '', time: '刚刚' });
+    if (pendMat) messages.push({ tone: 'amber', icon: 'doc', text: `有 <b>${pendMat}</b> 份资料待你审核`, href: 'lab-material-approve.html', time: '待办', ts: '9' });
+    if (pendBor) messages.push({ tone: 'amber', icon: 'cal', text: `有 <b>${pendBor}</b> 条借用申请待你审批`, href: 'lab-borrow-approve.html', time: '待办', ts: '9' });
+    if (!pendMat && !pendBor) messages.push({ tone: 'emerald', icon: 'check', text: '所有待办已处理完毕', href: '', time: '刚刚', ts: '8' });
   } else {
-    // 用户：自己上传资料的审核结果
-    materials.filter(m => m.uploader === me).forEach(m => {
-      let tone = 'amber', verb = '正在审核中';
-      if (m.status === '已通过') { tone = 'emerald'; verb = '已通过审核'; }
-      else if (m.status === '已驳回') { tone = 'red'; verb = '未通过审核'; }
-      messages.push({ tone, icon: 'doc', text: `你上传的「${esc(m.title)}」${verb}`, href: 'lab-resources.html', time: esc(m.createTime || '') });
+    // 用户：只推送已有结论的结果通知；进行中的状态留给表格展示
+    materials.filter(m => m.uploader === me && (m.status === '已通过' || m.status === '已驳回')).forEach(m => {
+      const ok = m.status === '已通过';
+      messages.push({
+        tone: ok ? 'emerald' : 'red', icon: 'doc',
+        text: `你上传的「${esc(m.title)}」${ok ? '已通过审核' : '未通过审核'}`,
+        href: 'lab-resources.html', time: '上传于 ' + esc(m.createTime || ''), ts: esc(m.createTime || '')
+      });
     });
-    // 用户：自己借用申请的审批结果
-    borrows.filter(b => b.applicant === me).forEach(b => {
-      let tone = 'amber', verb = '待审批';
-      if (b.status === '已通过') { tone = 'emerald'; verb = '已通过审批'; }
-      else if (b.status === '已驳回') { tone = 'red'; verb = '已被驳回'; }
+    borrows.filter(b => b.applicant === me && ['已通过', '已驳回', '已归还'].includes(b.status)).forEach(b => {
+      let tone = 'emerald', verb = '已通过审批';
+      if (b.status === '已驳回') { tone = 'red'; verb = '已被驳回'; }
       else if (b.status === '已归还') { tone = 'slate'; verb = '已归还'; }
-      messages.push({ tone, icon: 'cal', text: `你的借用申请（${esc(devName(b.deviceId))}）${verb}`, href: 'lab-borrow.html', time: esc(b.applyTime || b.start || '') });
+      messages.push({
+        tone, icon: 'cal',
+        text: `你的借用申请（${esc(devName(b.deviceId))}）${verb}`,
+        href: 'lab-borrow.html', time: '申请于 ' + esc(b.applyTime || b.start || ''), ts: esc(b.applyTime || b.start || '')
+      });
     });
   }
 
-  // 按时间倒序，取最近 6 条
-  const byTime = (a, b) => String(b.time || '').localeCompare(String(a.time || ''));
-  messages.sort((x, y) => {
-    if (x.time === '待办' && y.time !== '待办') return -1;
-    if (x.time !== '待办' && y.time === '待办') return 1;
-    return byTime(x, y);
-  });
+  // 按事件时间倒序（导师待办 ts 固定较大，自然置顶），取最近 6 条
+  messages.sort((x, y) => String(y.ts || '').localeCompare(String(x.ts || '')));
   const shown = messages.slice(0, 6);
   const countEl = document.getElementById("msg-count");
   if (countEl) countEl.textContent = messages.length + ' 条';
@@ -463,10 +461,10 @@ if (recentMaterials.length === 0) {
     check: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>'
   };
   const TONE = {
-    amber: { dot: 'bg-amber-100 text-amber-600', bar: 'bg-amber-400' },
-    emerald: { dot: 'bg-emerald-100 text-emerald-600', bar: 'bg-emerald-400' },
-    red: { dot: 'bg-red-100 text-red-600', bar: 'bg-red-400' },
-    slate: { dot: 'bg-slate-100 text-slate-500', bar: 'bg-slate-300' }
+    amber: { dot: 'bg-amber-100 text-amber-600' },
+    emerald: { dot: 'bg-emerald-100 text-emerald-600' },
+    red: { dot: 'bg-red-100 text-red-600' },
+    slate: { dot: 'bg-slate-100 text-slate-500' }
   };
   list.innerHTML = shown.map(m => {
     const t = TONE[m.tone] || TONE.slate;
