@@ -98,6 +98,22 @@
           <span class="text-slate-600">工作台</span>
         </nav>
 
+        <!-- 消息通知：用户仅看与自己相关，导师看待办 -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+            <h2 class="text-base font-semibold text-slate-800 flex items-center gap-2">
+              <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+              消息通知
+            </h2>
+            <span class="text-xs text-slate-400" id="msg-count">0 条</span>
+          </div>
+          <div id="message-list" class="divide-y divide-slate-100">
+            <div class="px-5 py-8 text-center text-slate-400 text-sm">正在加载消息...</div>
+          </div>
+        </div>
+
         <!-- 4 个数据卡片：仅导师可见 -->
         <div data-roles="tutor" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           <!-- 今日借用 -->
@@ -151,15 +167,15 @@
             </div>
             <div>
               <p class="text-sm text-slate-500 mb-0.5">耗材库存</p>
-              <p class="text-2xl font-semibold text-slate-800 tracking-tight">30 <span class="text-sm font-normal text-slate-400">件</span></p>
+              <p class="text-2xl font-semibold text-slate-800 tracking-tight">120 <span class="text-sm font-normal text-slate-400">件</span></p>
             </div>
           </div>
         </div>
 
-<!-- 近期上传资料 -->
+<!-- 资料：用户看自己的，导师看全部 -->
 <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6">
   <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-    <h2 class="text-base font-semibold text-slate-800">近期上传资料</h2>
+    <h2 class="text-base font-semibold text-slate-800" id="materials-title">近期上传资料</h2>
     <a href="lab-upload.html" class="text-sm text-brand-600 hover:text-brand-700 transition-colors">
       上传新资料 →
     </a>
@@ -248,8 +264,16 @@ document.getElementById("pending-material-count").textContent =
 // 获取资料列表容器
 const materialsBody = document.getElementById("recent-materials-body");
 
-// 按提交时间倒序排列，最多显示5条
-const recentMaterials = [...materials]
+// 角色：导师看全部，用户只看自己上传的
+const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+const isTutorView = window.ROLE === 'tutor';
+const meLabel = ROLE_LABEL[window.ROLE] || '用户1';
+const titleEl = document.getElementById("materials-title");
+if (titleEl) titleEl.textContent = isTutorView ? '近期上传资料' : '我上传的资料';
+
+// 用户按上传人过滤，导师看全部；按提交时间倒序，最多显示5条
+const recentMaterials = materials
+  .filter(m => isTutorView || (m.uploader === meLabel))
   .sort((a, b) => Number(b.id) - Number(a.id))
   .slice(0, 5);
 
@@ -258,7 +282,7 @@ if (recentMaterials.length === 0) {
   materialsBody.innerHTML = `
     <tr>
       <td colspan="6" class="px-5 py-8 text-center text-slate-400">
-        暂无上传资料
+        ${isTutorView ? '暂无上传资料' : '暂无你上传的资料'}
       </td>
     </tr>
   `;
@@ -375,6 +399,86 @@ if (recentMaterials.length === 0) {
   // 导师的「查看全部」指向审批页，用户指向申请页
   const viewAll = document.getElementById("borrow-view-all");
   if (viewAll) viewAll.href = isTutor ? 'lab-borrow-approve.html' : 'lab-borrow.html';
+})();
+
+// ===== 消息通知：用户看与自己相关的结果，导师看待办 =====
+(function () {
+  const list = document.getElementById("message-list");
+  if (!list) return;
+  const isTutor = window.ROLE === 'tutor';
+  const me = ROLE_LABEL[window.ROLE] || '用户1';
+  // 消息区独立读取所需数据，不依赖其它 IIFE 的私有变量
+  let borrows = [], devices = [];
+  try { const r = JSON.parse(localStorage.getItem("lab_borrows") || "[]"); if (Array.isArray(r)) borrows = r; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem("lab_devices") || "[]"); if (Array.isArray(r)) devices = r; } catch (e) {}
+  const esc = v => String(v == null ? '' : v).replace(
+    /[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
+  const devName = id => (devices.find(d => d.id === id) || {}).name || id;
+  const messages = [];
+
+  if (isTutor) {
+    // 导师：待审核资料 + 待审批借用
+    const pendMat = materials.filter(m => m.status === '待审核').length;
+    const pendBor = borrows.filter(b => b.status === '待审批').length;
+    if (pendMat) messages.push({ tone: 'amber', icon: 'doc', text: `有 <b>${pendMat}</b> 份资料待你审核`, href: 'lab-material-approve.html', time: '待办' });
+    if (pendBor) messages.push({ tone: 'amber', icon: 'cal', text: `有 <b>${pendBor}</b> 条借用申请待你审批`, href: 'lab-borrow-approve.html', time: '待办' });
+    if (!pendMat && !pendBor) messages.push({ tone: 'emerald', icon: 'check', text: '所有待办已处理完毕', href: '', time: '刚刚' });
+  } else {
+    // 用户：自己上传资料的审核结果
+    materials.filter(m => m.uploader === me).forEach(m => {
+      let tone = 'amber', verb = '正在审核中';
+      if (m.status === '已通过') { tone = 'emerald'; verb = '已通过审核'; }
+      else if (m.status === '已驳回') { tone = 'red'; verb = '未通过审核'; }
+      messages.push({ tone, icon: 'doc', text: `你上传的「${esc(m.title)}」${verb}`, href: 'lab-resources.html', time: esc(m.createTime || '') });
+    });
+    // 用户：自己借用申请的审批结果
+    borrows.filter(b => b.applicant === me).forEach(b => {
+      let tone = 'amber', verb = '待审批';
+      if (b.status === '已通过') { tone = 'emerald'; verb = '已通过审批'; }
+      else if (b.status === '已驳回') { tone = 'red'; verb = '已被驳回'; }
+      else if (b.status === '已归还') { tone = 'slate'; verb = '已归还'; }
+      messages.push({ tone, icon: 'cal', text: `你的借用申请（${esc(devName(b.deviceId))}）${verb}`, href: 'lab-borrow.html', time: esc(b.applyTime || b.start || '') });
+    });
+  }
+
+  // 按时间倒序，取最近 6 条
+  const byTime = (a, b) => String(b.time || '').localeCompare(String(a.time || ''));
+  messages.sort((x, y) => {
+    if (x.time === '待办' && y.time !== '待办') return -1;
+    if (x.time !== '待办' && y.time === '待办') return 1;
+    return byTime(x, y);
+  });
+  const shown = messages.slice(0, 6);
+  const countEl = document.getElementById("msg-count");
+  if (countEl) countEl.textContent = messages.length + ' 条';
+
+  if (shown.length === 0) {
+    list.innerHTML = '<div class="px-5 py-8 text-center text-slate-400 text-sm">暂无消息</div>';
+    return;
+  }
+  const ICONS = {
+    doc: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>',
+    cal: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>',
+    check: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+  };
+  const TONE = {
+    amber: { dot: 'bg-amber-100 text-amber-600', bar: 'bg-amber-400' },
+    emerald: { dot: 'bg-emerald-100 text-emerald-600', bar: 'bg-emerald-400' },
+    red: { dot: 'bg-red-100 text-red-600', bar: 'bg-red-400' },
+    slate: { dot: 'bg-slate-100 text-slate-500', bar: 'bg-slate-300' }
+  };
+  list.innerHTML = shown.map(m => {
+    const t = TONE[m.tone] || TONE.slate;
+    const inner =
+      '<span class="w-8 h-8 rounded-lg ' + t.dot + ' flex items-center justify-center shrink-0">' +
+      '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">' + ICONS[m.icon] + '</svg></span>' +
+      '<span class="flex-1 min-w-0 text-sm text-slate-700 leading-relaxed">' + m.text + '</span>' +
+      '<span class="text-xs text-slate-400 shrink-0">' + m.time + '</span>';
+    return m.href
+      ? '<a href="' + m.href + '" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50/80 transition-colors">' + inner + '</a>'
+      : '<div class="flex items-center gap-3 px-5 py-3">' + inner + '</div>';
+  }).join('');
 })();
 </script>
 </body>
