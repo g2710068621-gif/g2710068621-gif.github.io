@@ -75,7 +75,7 @@
         <span>科研资源</span><span class="mx-1.5">›</span><span class="text-slate-600">资源列表</span>
       </nav>
 
-      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+      <div data-roles="tutor" class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
         <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
           <p class="text-sm text-slate-500 mb-1">资料总数</p>
           <p class="text-2xl font-semibold tracking-tight"><span id="stat-total">0</span><span class="text-sm font-normal text-slate-400"> 份</span></p>
@@ -94,9 +94,33 @@
         </div>
       </div>
 
+      <!-- 资料审核：仅导师可见，审核待处理资料 -->
+      <div data-roles="tutor" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-5">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">资料审核</h2>
+          <span class="text-xs text-slate-400">待导师复核</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">资料名称</th>
+                <th class="px-5 py-3 font-medium">资料类型</th>
+                <th class="px-5 py-3 font-medium">文件名称</th>
+                <th class="px-5 py-3 font-medium">上传人</th>
+                <th class="px-5 py-3 font-medium">上传时间</th>
+                <th class="px-5 py-3 font-medium">审核状态</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="review-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-slate-100">
-          <h2 class="text-base font-semibold text-slate-800">科研资料</h2>
+          <h2 class="text-base font-semibold text-slate-800">科研资料库</h2>
           <div class="flex-1"></div>
           <input id="q" type="text" placeholder="搜索资料名称或文件名"
                  class="h-9 w-56 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors" />
@@ -108,13 +132,6 @@
             <option>实验数据</option>
             <option>技术文档</option>
             <option>其他</option>
-          </select>
-          <select id="status-filter"
-                  class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
-            <option value="">全部状态</option>
-            <option value="待审核">待审核</option>
-            <option value="已通过">已通过</option>
-            <option value="已驳回">已驳回</option>
           </select>
           <a data-roles="user tutor" href="lab-upload.html"
              class="h-9 px-4 inline-flex items-center text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
@@ -130,8 +147,6 @@
                 <th class="px-5 py-3 font-medium">文件名称</th>
                 <th class="px-5 py-3 font-medium">上传人</th>
                 <th class="px-5 py-3 font-medium">上传时间</th>
-                <th class="px-5 py-3 font-medium">审核状态</th>
-                <th class="px-5 py-3 font-medium">操作</th>
               </tr>
             </thead>
             <tbody id="material-body" class="divide-y divide-slate-100"></tbody>
@@ -140,7 +155,7 @@
       </div>
 
       <p class="mt-3 text-xs text-slate-400">
-        说明：本页数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
+        说明：资料库仅收录审核通过的资料；待审核与已驳回资料由导师在上方「资料审核」区复核。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
       </p>
     </main>
   </div>
@@ -165,16 +180,6 @@ const SEED_MATERIALS = [
   { id: 1012, title: '实验室安全培训材料', fileType: '其他', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过' }
 ];
 
-// 首次进入时补充种子数据：保留已有记录，仅追加 id 不存在的示例
-function ensureSeeded() {
-  if (typeof canViewMaterials === 'function' && !canViewMaterials()) return;
-  const data = getMaterials();
-  const ids = {};
-  data.forEach(m => { ids[String(m.id)] = true; });
-  const added = SEED_MATERIALS.filter(m => !ids[String(m.id)]);
-  if (added.length) setMaterials(data.concat(added));
-}
-
 function getMaterials() {
   // 院系管理员无权接触实验室资料：直接返回空，资料数据不进入页面
   if (typeof canViewMaterials === 'function' && !canViewMaterials()) return [];
@@ -198,37 +203,85 @@ const STATUS_STYLE = {
   '已驳回': 'bg-red-50 text-red-700 ring-red-200'
 };
 
-function render() {
+// 日期统一为 YYYY-MM-DD HH:mm
+function normalizeTime(t) {
+  const s = String(t || '').trim();
+  if (!s) return '';
+  const d = new Date(s.replace(/\//g, '-'));
+  if (isNaN(d.getTime())) return s;
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+// 一次性数据迁移 + 补充种子：保留已有记录，统一上传人与时间格式
+function ensureSeeded() {
+  if (typeof canViewMaterials === 'function' && !canViewMaterials()) return;
+  let data = getMaterials();
+  const ids = {};
+  data.forEach(m => { ids[String(m.id)] = true; });
+  const added = SEED_MATERIALS.filter(m => !ids[String(m.id)]);
+  if (added.length) data = data.concat(added);
+
+  // 迁移历史数据：旧上传人名 -> 用户1；日期斜杠 -> 横杠
+  let migrated = false;
+  data.forEach(m => {
+    if (m.uploader === '当前用户' || m.uploader === '谢静茹' || !m.uploader) {
+      m.uploader = '用户1'; migrated = true;
+    }
+    const nt = normalizeTime(m.createTime);
+    if (nt && nt !== m.createTime) { m.createTime = nt; migrated = true; }
+  });
+  if (added.length || migrated) setMaterials(data);
+}
+
+// 按上传时间倒序（最新在前）
+function byNewest(a, b) {
+  return String(b.createTime || '').localeCompare(String(a.createTime || ''));
+}
+
+// 资料库：只展示已通过的资料
+function renderLibrary() {
   const materials = getMaterials();
   const q = document.getElementById('q').value.trim().toLowerCase();
   const typeF = document.getElementById('type-filter').value;
-  const statusF = document.getElementById('status-filter').value;
 
-  document.getElementById('stat-total').textContent = materials.length;
-  document.getElementById('stat-pending').textContent = materials.filter(m => m.status === '待审核').length;
-  document.getElementById('stat-pass').textContent = materials.filter(m => m.status === '已通过').length;
-  document.getElementById('stat-reject').textContent = materials.filter(m => m.status === '已驳回').length;
-
-  const list = materials.filter(m => {
-    const hitQ = !q || String(m.title || '').toLowerCase().includes(q) || String(m.fileName || '').toLowerCase().includes(q);
-    const hitT = !typeF || m.fileType === typeF;
-    const hitS = !statusF || (m.status || '待审核') === statusF;
-    return hitQ && hitT && hitS;
-  });
+  const list = materials
+    .filter(m => (m.status || '待审核') === '已通过')
+    .filter(m => {
+      const hitQ = !q || String(m.title || '').toLowerCase().includes(q) || String(m.fileName || '').toLowerCase().includes(q);
+      const hitT = !typeF || m.fileType === typeF;
+      return hitQ && hitT;
+    })
+    .sort(byNewest);
 
   const body = document.getElementById('material-body');
-  if (materials.length === 0) {
-    body.innerHTML = `
-      <tr><td colspan="7" class="px-5 py-10 text-center text-slate-400">
-        还没有上传任何资料，<a href="lab-upload.html" class="text-brand-600 hover:text-brand-700">去上传一份</a>
-      </td></tr>`;
-    return;
-  }
   if (list.length === 0) {
-    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">没有符合条件的资料</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">暂无可查看的资料</td></tr>';
     return;
   }
+  body.innerHTML = list.map(m => `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(m.title)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.fileType)}</td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.fileName)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
+        <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
+      </tr>
+    `).join('');
+}
 
+// 资料审核区（导师）：待审核 + 已驳回
+function renderReview() {
+  const body = document.getElementById('review-body');
+  if (!body) return; // 普通用户下该区块已被移除
+  const list = getMaterials()
+    .filter(m => m.status === '待审核' || m.status === '已驳回')
+    .sort(byNewest);
+
+  if (list.length === 0) {
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">暂无待审核资料</td></tr>';
+    return;
+  }
   body.innerHTML = list.map(m => {
     const st = m.status || '待审核';
     return `
@@ -238,22 +291,30 @@ function render() {
         <td class="px-5 py-3.5 text-slate-500">${esc(m.fileName)}</td>
         <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
         <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
-        <td class="px-5 py-3.5">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span>
-        </td>
+        <td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span></td>
         <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
-          ${(typeof canApproveMaterial === 'function' && canApproveMaterial()) ? (
-            st === '待审核' ? `
-              <button onclick="review(${esc(m.id)}, '已通过')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
-              <button onclick="review(${esc(m.id)}, '已驳回')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
-            ` : `
-              <button onclick="review(${esc(m.id)}, '待审核')" class="text-slate-400 hover:text-slate-600 text-xs font-medium">撤回审核</button>
-            `) + `<button onclick="removeItem(${esc(m.id)})" class="text-slate-400 hover:text-red-600 text-xs font-medium">删除</button>`
-          : `<span class="text-slate-300 text-xs">${st === '已通过' ? '已归档' : '待负责人复核'}</span>`}
+          <button onclick="review(${esc(m.id)}, '已通过')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">通过</button>
+          <button onclick="review(${esc(m.id)}, '已驳回')" class="text-slate-400 hover:text-red-600 text-xs font-medium">驳回</button>
+          <button onclick="removeItem(${esc(m.id)})" class="text-slate-400 hover:text-red-600 text-xs font-medium">删除</button>
         </td>
       </tr>
     `;
   }).join('');
+}
+
+function renderStats() {
+  const materials = getMaterials();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('stat-total', materials.length);
+  set('stat-pending', materials.filter(m => m.status === '待审核').length);
+  set('stat-pass', materials.filter(m => m.status === '已通过').length);
+  set('stat-reject', materials.filter(m => m.status === '已驳回').length);
+}
+
+function render() {
+  renderStats();
+  renderLibrary();
+  renderReview();
 }
 
 function review(id, status) {
@@ -273,9 +334,8 @@ function removeItem(id) {
   render();
 }
 
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('type-filter').addEventListener('change', render);
-document.getElementById('status-filter').addEventListener('change', render);
+document.getElementById('q').addEventListener('input', renderLibrary);
+document.getElementById('type-filter').addEventListener('change', renderLibrary);
 
 ensureSeeded();
 render();
