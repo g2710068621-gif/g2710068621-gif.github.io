@@ -149,6 +149,32 @@
 <script>
 const KEY = 'lab_materials';
 
+// 示例资料：固定 id，补充式写入（保留用户已上传的数据，不覆盖）
+const SEED_MATERIALS = [
+  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过' },
+  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过' },
+  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过' },
+  { id: 1004, title: '服务器运维手册', fileType: '技术文档', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过' },
+  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '其他', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回' },
+  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过' },
+  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过' },
+  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过' },
+  { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核' },
+  { id: 1012, title: '实验室安全培训材料', fileType: '其他', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过' }
+];
+
+// 首次进入时补充种子数据：保留已有记录，仅追加 id 不存在的示例
+function ensureSeeded() {
+  if (typeof canViewMaterials === 'function' && !canViewMaterials()) return;
+  const data = getMaterials();
+  const ids = {};
+  data.forEach(m => { ids[String(m.id)] = true; });
+  const added = SEED_MATERIALS.filter(m => !ids[String(m.id)]);
+  if (added.length) setMaterials(data.concat(added));
+}
+
 function getMaterials() {
   // 院系管理员无权接触实验室资料：直接返回空，资料数据不进入页面
   if (typeof canViewMaterials === 'function' && !canViewMaterials()) return [];
@@ -251,6 +277,7 @@ document.getElementById('q').addEventListener('input', render);
 document.getElementById('type-filter').addEventListener('change', render);
 document.getElementById('status-filter').addEventListener('change', render);
 
+ensureSeeded();
 render();
 </script>
 </body>
