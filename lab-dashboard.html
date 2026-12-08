@@ -216,7 +216,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
           <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
             <h2 class="text-base font-semibold text-slate-800">近期仪器借用申请</h2>
-            <a id="borrow-view-all" href="lab-borrow.html" class="text-sm text-brand-600 hover:text-brand-700 transition-colors">查看全部 →</a>
+            <a id="borrow-view-all" href="lab-borrow.html" class="text-sm text-brand-600 hover:text-brand-700 transition-colors">申请仪器 →</a>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
@@ -394,8 +394,8 @@ function resubmitMaterial(id) {
   );
   const devName = id => {
     const d = devices.find(x => x.id === id) || {};
-    const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-    return m ? m[0].toUpperCase() : '—';
+    const m = String(d.location || '').match(/(实验楼)\s*([A-Z]\d{3})/i);
+    return m ? m[1] + ' ' + m[2].toUpperCase() : '—';
   };
   const dateOf = s => String(s || '').slice(0, 10);
   const STATUS_STYLE = {
@@ -456,8 +456,8 @@ function resubmitMaterial(id) {
   );
   const devName = id => {
     const d = devices.find(x => x.id === id) || {};
-    const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-    return m ? m[0].toUpperCase() : '—';
+    const m = String(d.location || '').match(/(实验楼)\s*([A-Z]\d{3})/i);
+    return m ? m[1] + ' ' + m[2].toUpperCase() : '—';
   };
   const messages = [];
 
