@@ -206,8 +206,7 @@ const deviceLabel = id => {
   const d = devices.find(x => x.id === id);
   if (!d) return id;
   const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-  const room = m ? m[0].toUpperCase() : '';
-  return room ? `${room} · ${d.id}` : d.id;
+  return m ? m[0].toUpperCase() : d.id;
 };
 
 const STATUS_STYLE = {

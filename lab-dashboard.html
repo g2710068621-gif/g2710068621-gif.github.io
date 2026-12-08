@@ -224,7 +224,7 @@
                 <tr class="bg-slate-50 text-slate-500 text-left">
                   <th class="px-5 py-3 font-medium">申请编号</th>
                   <th data-roles="tutor" class="px-5 py-3 font-medium">申请人</th>
-                  <th class="px-5 py-3 font-medium">仪器名称</th>
+                  <th class="px-5 py-3 font-medium">存放位置</th>
                   <th class="px-5 py-3 font-medium">借用日期</th>
                   <th class="px-5 py-3 font-medium">预计归还</th>
                   <th class="px-5 py-3 font-medium">状态</th>
@@ -395,8 +395,7 @@ function resubmitMaterial(id) {
   const devName = id => {
     const d = devices.find(x => x.id === id) || {};
     const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-    const room = m ? m[0].toUpperCase() : '';
-    return room ? `${room} · ${d.id || id}` : (d.id || id);
+    return m ? m[0].toUpperCase() : '—';
   };
   const dateOf = s => String(s || '').slice(0, 10);
   const STATUS_STYLE = {
@@ -439,7 +438,7 @@ function resubmitMaterial(id) {
 
   // 导师的「查看全部」指向审批页，用户指向申请页
   const viewAll = document.getElementById("borrow-view-all");
-  if (viewAll) viewAll.href = isTutor ? 'lab-borrow-approve.html' : 'lab-borrow.html';
+  if (viewAll) viewAll.href = 'lab-borrow.html';
 })();
 
 // ===== 消息通知：只推送结论性事件与待办，不做表格内容的复述 =====
@@ -458,8 +457,7 @@ function resubmitMaterial(id) {
   const devName = id => {
     const d = devices.find(x => x.id === id) || {};
     const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-    const room = m ? m[0].toUpperCase() : '';
-    return room ? `${room} · ${d.id || id}` : (d.id || id);
+    return m ? m[0].toUpperCase() : '—';
   };
   const messages = [];
 
