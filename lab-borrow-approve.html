@@ -75,10 +75,14 @@
         <span>仪器设备</span><span class="mx-1.5">›</span><span class="text-slate-600">借用审批</span>
       </nav>
 
-      <div class="grid grid-cols-3 gap-4 mb-5">
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
         <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
           <p class="text-sm text-slate-500 mb-1">待审批</p>
           <p class="text-2xl font-semibold tracking-tight text-amber-600"><span id="stat-pending">0</span><span class="text-sm font-normal text-slate-400"> 条</span></p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 mb-1">待归还核验</p>
+          <p class="text-2xl font-semibold tracking-tight text-sky-600"><span id="stat-return">0</span><span class="text-sm font-normal text-slate-400"> 条</span></p>
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
           <p class="text-sm text-slate-500 mb-1">已通过</p>
@@ -109,6 +113,29 @@
               </tr>
             </thead>
             <tbody id="approve-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 归还核验：成员提交归还申请后，导师在此核验设备状态 -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-5">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 class="text-base font-semibold text-slate-800">归还核验</h2>
+          <span class="text-xs text-slate-400">共 <span id="return-count">0</span> 条待核验 · 导师角色操作</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-left">
+                <th class="px-5 py-3 font-medium">申请编号</th>
+                <th class="px-5 py-3 font-medium">申请人</th>
+                <th class="px-5 py-3 font-medium">设备</th>
+                <th class="px-5 py-3 font-medium">借用时段</th>
+                <th class="px-5 py-3 font-medium">归还申请时间</th>
+                <th class="px-5 py-3 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="return-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -176,12 +203,17 @@ const STATUS_STYLE = {
   '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
   '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
   '已驳回': 'bg-red-50 text-red-700 ring-red-200',
-  '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
+  '待归还核验': 'bg-sky-50 text-sky-700 ring-sky-200',
+  '已归还': 'bg-slate-100 text-slate-600 ring-slate-200',
+  '报修中': 'bg-orange-50 text-orange-700 ring-orange-200'
 };
 
 function deviceLabel(id) {
   const d = devices.find(x => x.id === id);
-  return d ? `${d.id} · ${d.name}` : id;
+  if (!d) return id;
+  const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+  const room = m ? m[0].toUpperCase() : '';
+  return room ? `${room} · ${d.id}` : d.id;
 }
 
 function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
@@ -189,8 +221,34 @@ function persistBorrows() { localStorage.setItem(K.bor, JSON.stringify(borrows))
 
 function renderStats() {
   document.getElementById('stat-pending').textContent  = borrows.filter(b => b.status === '待审批').length;
-  document.getElementById('stat-approved').textContent = borrows.filter(b => b.status === '已通过' || b.status === '已归还').length;
+  document.getElementById('stat-return').textContent   = borrows.filter(b => b.status === '待归还核验').length;
+  document.getElementById('stat-approved').textContent = borrows.filter(b => b.status === '已通过' || b.status === '待归还核验' || b.status === '已归还' || b.status === '报修中').length;
   document.getElementById('stat-rejected').textContent = borrows.filter(b => b.status === '已驳回').length;
+}
+
+// 归还核验列表：成员提交归还申请后在此核验
+function renderReturn() {
+  const body = document.getElementById('return-body');
+  if (!body) return;
+  const list = borrows.filter(b => b.status === '待归还核验');
+  document.getElementById('return-count').textContent = list.length;
+  if (list.length === 0) {
+    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">暂无待核验的归还申请</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map(b => `
+    <tr class="hover:bg-slate-50/80 transition-colors">
+      <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(b.id)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(b.applicant)}</td>
+      <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(b.deviceId))}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.start)} ~ ${esc(b.end)}</td>
+      <td class="px-5 py-3.5 text-slate-500">${esc(b.returnApplyTime || '—')}</td>
+      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+        <button onclick="confirmReturn('${esc(b.id)}')" class="text-emerald-600 hover:text-emerald-700 text-xs font-medium">确认归还</button>
+        <button onclick="reportDamage('${esc(b.id)}')" class="text-orange-600 hover:text-orange-700 text-xs font-medium">设备损坏</button>
+      </td>
+    </tr>
+  `).join('');
 }
 
 function renderApprove() {
@@ -240,7 +298,7 @@ function renderHistory() {
   `).join('');
 }
 
-function renderAll() { renderStats(); renderApprove(); renderHistory(); }
+function renderAll() { renderStats(); renderApprove(); renderReturn(); renderHistory(); }
 
 function approve(id) {
   if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可审批借用申请'); return; }
@@ -263,6 +321,41 @@ function reject(id) {
   b.approver = '导师';
   b.rejectReason = reason.trim() || '未填写原因';
   persistBorrows(); renderAll();
+}
+
+// 确认归还：核验通过后状态改为已归还，设备恢复闲置（若该设备无其他在借记录）
+function confirmReturn(id) {
+  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可核验归还'); return; }
+  const b = borrows.find(x => x.id === id);
+  if (!b || b.status !== '待归还核验') return;
+  if (!confirm('确认该设备已完好归还？确认后借用记录完成，设备恢复闲置。')) return;
+  b.status = '已归还';
+  b.returnTime = fmtNow();
+  b.returnHandler = '导师';
+  const d = devices.find(x => x.id === b.deviceId);
+  const stillOut = borrows.some(x => x.deviceId === b.deviceId &&
+    (x.status === '已通过' || x.status === '待归还核验' || x.status === '报修中'));
+  if (d && !stillOut && d.status !== '维修中') d.status = '闲置';
+  persistBorrows(); persistDevices(); renderAll();
+  alert('归还已核验确认');
+}
+
+// 设备损坏：引导跳转故障报修，并把该借用记录标记为报修中
+function reportDamage(id) {
+  if (typeof canApproveDevice === 'function' && !canApproveDevice()) { alert('仅导师可核验归还'); return; }
+  const b = borrows.find(x => x.id === id);
+  if (!b || b.status !== '待归还核验') return;
+  if (!confirm('设备损坏将跳转故障报修页上报，由院系管理员受理维修。是否继续？')) return;
+  b.status = '报修中';
+  b.damageMarked = fmtNow();
+  persistBorrows(); renderAll();
+  // 跳转到报修页并预填设备；导师不带审批权限，走故障报修
+  location.href = 'lab-repair.html?device=' + encodeURIComponent(b.deviceId) + '&from=borrow';
+}
+
+function fmtNow() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
 renderAll();

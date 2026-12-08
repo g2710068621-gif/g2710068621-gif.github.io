@@ -78,7 +78,7 @@
       <div data-roles="user tutor" class="bg-white rounded-xl shadow-sm border border-slate-100 mb-5">
         <div class="px-5 py-4 border-b border-slate-100">
           <h2 class="text-base font-semibold text-slate-800">提交借用申请</h2>
-          <p class="text-xs text-slate-400 mt-1">一次申请仅占用一台设备；审批通过后设备状态自动变为「借用中」，归还后恢复「闲置」</p>
+          <p class="text-xs text-slate-400 mt-1">一次申请仅占用一台设备；审批通过后设备变为「借用中」；归还需先提交申请，导师核验确认后设备才恢复「闲置」，如有损坏将引导报修</p>
         </div>
         <form id="borrow-form" class="px-5 py-5 space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -182,12 +182,16 @@ const STATUS_STYLE = {
   '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
   '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
   '已驳回': 'bg-red-50 text-red-700 ring-red-200',
+  '待归还核验': 'bg-sky-50 text-sky-700 ring-sky-200',
   '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
 };
 
 function deviceLabel(id) {
   const d = devices.find(x => x.id === id);
-  return d ? `${d.id} · ${d.name}` : id;
+  if (!d) return id;
+  const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+  const room = m ? m[0].toUpperCase() : '';
+  return room ? `${room} · ${d.id}` : d.id;
 }
 function overlap(aS, aE, bS, bE) { return aS < bE && bS < aE; }
 
@@ -205,7 +209,7 @@ function currentApplicant() { return ROLE_LABEL[window.ROLE] || '用户1'; }
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
   sel.innerHTML = devices.map(d =>
-    `<option value="${esc(d.id)}" ${d.status === '维修中' ? 'disabled' : ''}>${esc(d.id)} · ${esc(d.name)}${d.status === '维修中' ? '（维修中，不可借用）' : ''}</option>`
+    `<option value="${esc(d.id)}" ${d.status === '维修中' ? 'disabled' : ''}>${esc(deviceLabel(d.id))}${d.status === '维修中' ? '（维修中，不可借用）' : ''}</option>`
   ).join('');
   const preset = new URLSearchParams(location.search).get('device');
   if (preset) sel.value = preset;
@@ -230,23 +234,23 @@ function renderMine() {
       </td>
       <td class="px-5 py-3.5">
         ${b.status === '已通过'
-          ? `<button onclick="returnDevice('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">归还</button>`
-          : '<span class="text-slate-300 text-xs">—</span>'}
+          ? `<button onclick="returnDevice('${esc(b.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">申请归还</button>`
+          : b.status === '待归还核验'
+            ? '<span class="text-sky-600 text-xs">待导师核验</span>'
+            : '<span class="text-slate-300 text-xs">—</span>'}
       </td>
     </tr>
   `).join('');
 }
 
+// 申请归还：提交后进入「待归还核验」，设备仍占用，需导师核验确认后才恢复闲置
 function returnDevice(id) {
   const b = borrows.find(x => x.id === id);
   if (!b) return;
-  if (!confirm('确认该设备已归还？')) return;
-  b.status = '已归还';
-  b.returnTime = fmtDateTime(new Date());
-  const d = devices.find(x => x.id === b.deviceId);
-  const stillOut = borrows.some(x => x.deviceId === b.deviceId && x.status === '已通过');
-  if (d && !stillOut) d.status = '闲置';
-  persistBorrows(); persistDevices(); renderMine();
+  if (!confirm('确认已归还设备？提交后需导师核验确认，核验通过后才完成归还。')) return;
+  b.status = '待归还核验';
+  b.returnApplyTime = fmtDateTime(new Date());
+  persistBorrows(); renderMine();
 }
 
 document.getElementById('borrow-form').addEventListener('submit', e => {

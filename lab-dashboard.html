@@ -196,7 +196,8 @@
           <th class="px-5 py-3 font-medium">文件名称</th>
           <th data-roles="tutor" class="px-5 py-3 font-medium">上传人</th>
           <th class="px-5 py-3 font-medium">上传时间</th>
-          <th class="px-5 py-3 font-medium">审核状态</th>
+          <th class="px-5 py-3 font-medium">审核状态 / 说明</th>
+          <th class="px-5 py-3 font-medium">操作</th>
         </tr>
       </thead>
 
@@ -287,7 +288,7 @@ const recentMaterials = materials
 if (recentMaterials.length === 0) {
   materialsBody.innerHTML = `
     <tr>
-      <td colspan="${isTutorView ? 6 : 5}" class="px-5 py-8 text-center text-slate-400">
+      <td colspan="${isTutorView ? 7 : 6}" class="px-5 py-8 text-center text-slate-400">
         ${isTutorView ? '暂无上传资料' : '暂无你上传的资料'}
       </td>
     </tr>
@@ -332,10 +333,38 @@ if (recentMaterials.length === 0) {
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClass}">
             ${safeText(item.status || "待审核")}
           </span>
+          ${item.status === "已驳回" && item.rejectReason
+            ? `<p class="mt-1 text-xs text-red-500 max-w-[14rem]">驳回原因：${safeText(item.rejectReason)}</p>`
+            : ''}
+        </td>
+        <td class="px-5 py-3.5 whitespace-nowrap">
+          ${!isTutorView && item.status === "已驳回"
+            ? `<button onclick="resubmitMaterial(${Number(item.id)})" class="text-brand-600 hover:text-brand-700 text-xs font-medium">重新提交</button>`
+            : '<span class="text-slate-300 text-xs">—</span>'}
         </td>
       </tr>
     `;
   }).join("");
+}
+
+// 重新提交：把本人已驳回的资料状态改回待审核，清空驳回原因，等待导师复核
+function resubmitMaterial(id) {
+  if (typeof window.ROLE !== 'undefined' && window.ROLE === 'tutor') {
+    alert('导师无需重新提交，资料审批请在「资料审批」页操作');
+    return;
+  }
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('lab_materials') || '[]'); } catch (e) { list = []; }
+  const item = list.find(m => Number(m.id) === Number(id));
+  if (!item) return;
+  if (item.status !== '已驳回') { alert('仅已驳回的资料可重新提交'); return; }
+  item.status = '待审核';
+  delete item.rejectReason;
+  delete item.reviewTime;
+  item.resubmitTime = new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-');
+  localStorage.setItem('lab_materials', JSON.stringify(list));
+  alert('已重新提交，等待导师复核');
+  location.reload();
 }
 
 // ===== 近期仪器借用申请：用户仅看自己，导师看全部 =====
@@ -363,12 +392,19 @@ if (recentMaterials.length === 0) {
   const esc = value => String(value == null ? '' : value).replace(
     /[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
-  const devName = id => (devices.find(d => d.id === id) || {}).name || id;
+  const devName = id => {
+    const d = devices.find(x => x.id === id) || {};
+    const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+    const room = m ? m[0].toUpperCase() : '';
+    return room ? `${room} · ${d.id || id}` : (d.id || id);
+  };
   const dateOf = s => String(s || '').slice(0, 10);
   const STATUS_STYLE = {
     '待审批': 'bg-amber-50 text-amber-700 ring-amber-200',
     '已通过': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
     '已驳回': 'bg-red-50 text-red-700 ring-red-200',
+    '待归还核验': 'bg-sky-50 text-sky-700 ring-sky-200',
+    '报修中': 'bg-orange-50 text-orange-700 ring-orange-200',
     '已归还': 'bg-slate-100 text-slate-600 ring-slate-200'
   };
 
@@ -419,7 +455,12 @@ if (recentMaterials.length === 0) {
   const esc = v => String(v == null ? '' : v).replace(
     /[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
-  const devName = id => (devices.find(d => d.id === id) || {}).name || id;
+  const devName = id => {
+    const d = devices.find(x => x.id === id) || {};
+    const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+    const room = m ? m[0].toUpperCase() : '';
+    return room ? `${room} · ${d.id || id}` : (d.id || id);
+  };
   const messages = [];
 
   if (isTutor) {

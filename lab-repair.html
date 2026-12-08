@@ -204,7 +204,10 @@ const fmtDateTime = d => {
 };
 const deviceLabel = id => {
   const d = devices.find(x => x.id === id);
-  return d ? `${d.id} · ${d.name}` : id;
+  if (!d) return id;
+  const m = String(d.location || '').match(/[A-Z]\d{3}/i);
+  const room = m ? m[0].toUpperCase() : '';
+  return room ? `${room} · ${d.id}` : d.id;
 };
 
 const STATUS_STYLE = {
@@ -245,7 +248,7 @@ function visibleRepairs() {
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
   sel.innerHTML = devices.map(d =>
-    `<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.name)}</option>`
+    `<option value="${esc(d.id)}">${esc(deviceLabel(d.id))}</option>`
   ).join('');
   const preset = new URLSearchParams(location.search).get('device');
   if (preset) sel.value = preset;
@@ -310,7 +313,8 @@ function finish(id) {
   r.status = '已完成';
   r.finishTime = fmtDateTime(new Date());
   const d = devices.find(x => x.id === r.deviceId);
-  const stillOut = borrows.some(b => b.deviceId === r.deviceId && b.status === '已通过');
+  const stillOut = borrows.some(b => b.deviceId === r.deviceId &&
+    ['已通过', '待归还核验', '报修中'].indexOf(b.status) > -1);
   if (d) d.status = stillOut ? '借用中' : '闲置';
   persistRepairs(); persistDevices(); renderStats(); renderList();
 }
