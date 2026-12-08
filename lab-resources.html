@@ -79,21 +79,24 @@
         <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-slate-100">
           <h2 class="text-base font-semibold text-slate-800">科研资料库</h2>
           <div class="flex-1"></div>
-          <input id="q" type="text" placeholder="搜索资料名称或文件名"
+          <input id="q" type="text" placeholder="搜索名称 / 文件名 / 研究方向"
                  class="h-9 w-56 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors" />
+          <select id="tag-filter"
+                  class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors max-w-[10rem]">
+            <option value="">全部研究方向</option>
+          </select>
           <select id="type-filter"
                   class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
             <option value="">全部类型</option>
-            <option>学术论文</option>
-            <option>研究报告</option>
-            <option>实验数据</option>
-            <option>技术文档</option>
-            <option>其他</option>
+            <option>论文</option>
+            <option>技术笔记</option>
+            <option>实验配置文档</option>
+            <option>规章制度</option>
           </select>
-          <a data-roles="user tutor" href="lab-upload.html"
-             class="h-9 px-4 inline-flex items-center text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
-            上传资料
-          </a>
+          <button id="search-btn" type="button"
+                  class="h-9 px-4 inline-flex items-center text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
+            搜索
+          </button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
@@ -101,9 +104,11 @@
               <tr class="bg-slate-50 text-slate-500 text-left">
                 <th class="px-5 py-3 font-medium">资料名称</th>
                 <th class="px-5 py-3 font-medium">资料类型</th>
+                <th class="px-5 py-3 font-medium">研究方向</th>
                 <th class="px-5 py-3 font-medium">文件名称</th>
                 <th class="px-5 py-3 font-medium">上传人</th>
                 <th class="px-5 py-3 font-medium">上传时间</th>
+                <th class="px-5 py-3 font-medium">操作</th>
               </tr>
             </thead>
             <tbody id="material-body" class="divide-y divide-slate-100"></tbody>
@@ -112,9 +117,84 @@
       </div>
 
       <p class="mt-3 text-xs text-slate-400">
-        说明：资料库仅收录审核通过的资料；待审核与已驳回资料由导师在「资料审批」页复核。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
+        说明：资料库仅收录审核通过的资料，支持按名称、研究方向、类型多维检索；收藏仅本人可见。成员可编辑本人上传的资料，导师可编辑全部。待审核与已驳回资料由导师在「资料审批」页复核。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
       </p>
     </main>
+  </div>
+</div>
+
+<!-- 预览弹窗 -->
+<div id="preview-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/40 p-4">
+  <div class="w-full max-w-lg bg-white rounded-xl shadow-xl">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <h3 class="text-base font-semibold text-slate-800">资料预览</h3>
+      <button onclick="hideModal('preview-modal')" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <div>
+        <p class="text-xs text-slate-400 mb-0.5">资料名称</p>
+        <p class="text-sm font-medium text-slate-800" id="pv-title">—</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><p class="text-xs text-slate-400 mb-0.5">资料类型</p><p class="text-sm text-slate-700" id="pv-type">—</p></div>
+        <div><p class="text-xs text-slate-400 mb-0.5">文件名称</p><p class="text-sm text-slate-700 break-all" id="pv-file">—</p></div>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 mb-1">研究方向</p>
+        <div id="pv-tags" class="text-sm text-slate-700"></div>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 mb-0.5">资料简介</p>
+        <p class="text-sm text-slate-600 leading-relaxed" id="pv-desc">—</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+        <div><p class="text-xs text-slate-400 mb-0.5">上传人</p><p class="text-sm text-slate-700" id="pv-uploader">—</p></div>
+        <div><p class="text-xs text-slate-400 mb-0.5">上传时间</p><p class="text-sm text-slate-700" id="pv-time">—</p></div>
+      </div>
+      <p class="text-xs text-slate-400">注：本演示系统仅归档文件元信息，暂不提供原文在线查看。</p>
+    </div>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-slate-100">
+      <button onclick="hideModal('preview-modal')" class="h-9 px-4 text-sm rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">关闭</button>
+      <button id="pv-fav" onclick="" class="h-9 px-4 text-sm rounded-lg bg-amber-500 text-white font-medium hover:bg-amber-600">☆ 收藏</button>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑弹窗 -->
+<div id="edit-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/40 p-4">
+  <div class="w-full max-w-lg bg-white rounded-xl shadow-xl">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <h3 class="text-base font-semibold text-slate-800">编辑资料信息</h3>
+      <button onclick="hideModal('edit-modal')" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <input type="hidden" id="edit-id" />
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1.5">资料名称 <span class="text-red-400">*</span></label>
+        <input id="edit-title" type="text" class="w-full h-10 px-3 text-sm rounded-lg border border-slate-200 outline-none focus:border-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1.5">资料类型 <span class="text-red-400">*</span></label>
+        <select id="edit-type" class="w-full h-10 px-3 text-sm rounded-lg border border-slate-200 bg-white outline-none focus:border-brand-500">
+          <option value="论文">论文</option>
+          <option value="技术笔记">技术笔记</option>
+          <option value="实验配置文档">实验配置文档</option>
+          <option value="规章制度">规章制度</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1.5">研究方向标签 <span class="text-red-400">*</span></label>
+        <input id="edit-tags" type="text" placeholder="多个标签用英文逗号分隔" class="w-full h-10 px-3 text-sm rounded-lg border border-slate-200 outline-none focus:border-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1.5">资料简介</label>
+        <textarea id="edit-desc" rows="3" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 outline-none focus:border-brand-500 resize-none"></textarea>
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-slate-100">
+      <button onclick="hideModal('edit-modal')" class="h-9 px-4 text-sm rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">取消</button>
+      <button onclick="saveEdit()" class="h-9 px-4 text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700">保存</button>
+    </div>
   </div>
 </div>
 
@@ -123,18 +203,18 @@ const KEY = 'lab_materials';
 
 // 示例资料：固定 id，补充式写入（保留用户已上传的数据，不覆盖）
 const SEED_MATERIALS = [
-  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过' },
-  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过' },
-  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过' },
-  { id: 1004, title: '服务器运维手册', fileType: '技术文档', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过' },
-  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核' },
-  { id: 1006, title: '网络安全法学习心得', fileType: '其他', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回' },
-  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过' },
-  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核' },
-  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过' },
-  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过' },
-  { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核' },
-  { id: 1012, title: '实验室安全培训材料', fileType: '其他', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过' }
+  { id: 1001, title: '深度学习课程复习提纲', fileType: '技术笔记', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理' },
+  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究' },
+  { id: 1003, title: '第四章实验原始数据', fileType: '实验配置文档', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
+  { id: 1004, title: '服务器运维手册', fileType: '技术笔记', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
+  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '实验配置文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '技术笔记', tags: '网络安全,法规', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结' },
+  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '论文', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
+  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验配置文档', tags: '设备管理,统计', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
+  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '论文', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
+  { id: 1011, title: '机器学习模型调参记录', fileType: '技术笔记', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
+  { id: 1012, title: '实验室安全培训材料', fileType: '规章制度', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
 ];
 
 function getMaterials() {
@@ -173,7 +253,12 @@ function ensureSeeded() {
   const added = SEED_MATERIALS.filter(m => !ids[String(m.id)]);
   if (added.length) data = data.concat(added);
 
-  // 迁移历史数据：旧上传人名 -> 用户1；日期斜杠 -> 横杠
+  // 迁移历史数据：旧上传人名 -> 用户1；日期斜杠 -> 横杠；旧资料类型 -> 方案四类；种子补标签
+  const TYPE_MAP = {
+    '学术论文':'论文', '研究报告':'论文', '实验数据':'实验配置文档', '技术文档':'技术笔记', '其他':'技术笔记'
+  };
+  const seedById = {};
+  SEED_MATERIALS.forEach(m => { seedById[String(m.id)] = m; });
   let migrated = false;
   data.forEach(m => {
     if (m.uploader === '当前用户' || !m.uploader) {
@@ -181,6 +266,13 @@ function ensureSeeded() {
     }
     const nt = normalizeTime(m.createTime);
     if (nt && nt !== m.createTime) { m.createTime = nt; migrated = true; }
+    if (TYPE_MAP[m.fileType]) { m.fileType = TYPE_MAP[m.fileType]; migrated = true; }
+    // 种子记录补 tags/description（老浏览器里已存在的种子缺这些字段）
+    const seed = seedById[String(m.id)];
+    if (seed) {
+      if (!m.tags && seed.tags) { m.tags = seed.tags; migrated = true; }
+      if (!m.description && seed.description) { m.description = seed.description; migrated = true; }
+    }
   });
   if (added.length || migrated) setMaterials(data);
 }
@@ -190,39 +282,164 @@ function byNewest(a, b) {
   return String(b.createTime || '').localeCompare(String(a.createTime || ''));
 }
 
-// 资料库：只展示已通过的资料
+// 当前身份与收藏存储（收藏按角色区分）
+const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
+const meLabel = ROLE_LABEL[window.ROLE] || '用户1';
+const isTutor = window.ROLE === 'tutor';
+const FAV_KEY = 'lab_favorites_' + window.ROLE;
+function getFavorites() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function toggleFavorite(id) {
+  const favs = getFavorites();
+  const i = favs.indexOf(id);
+  if (i === -1) favs.push(id); else favs.splice(i, 1);
+  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+  renderLibrary();
+}
+
+// 从已通过资料的研究方向标签中提取全部方向，填充下拉
+function fillTagOptions(materials) {
+  const sel = document.getElementById('tag-filter');
+  if (!sel) return;
+  const current = sel.value;
+  const tags = new Set();
+  materials
+    .filter(m => (m.status || '待审核') === '已通过')
+    .forEach(m => String(m.tags || '').split(/[,，]/).forEach(t => {
+      const v = t.trim(); if (v) tags.add(v);
+    }));
+  const sorted = Array.from(tags).sort((a, b) => a.localeCompare(b, 'zh'));
+  sel.innerHTML = '<option value="">全部研究方向</option>' +
+    sorted.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
+  // 保留已选值（若仍存在）
+  if (current && sorted.indexOf(current) > -1) sel.value = current;
+}
+
+// 资料库：只展示已通过的资料，支持关键词 / 研究方向 / 类型三维检索
 function renderLibrary() {
   const materials = getMaterials();
   const q = document.getElementById('q').value.trim().toLowerCase();
   const typeF = document.getElementById('type-filter').value;
+  const tagF = document.getElementById('tag-filter').value;
+  const favs = getFavorites();
+
+  fillTagOptions(materials);
 
   const list = materials
     .filter(m => (m.status || '待审核') === '已通过')
     .filter(m => {
-      const hitQ = !q || String(m.title || '').toLowerCase().includes(q) || String(m.fileName || '').toLowerCase().includes(q);
+      const hay = [m.title, m.fileName, m.tags, m.description]
+        .map(x => String(x || '').toLowerCase()).join(' ');
+      const hitQ = !q || hay.includes(q);
       const hitT = !typeF || m.fileType === typeF;
-      return hitQ && hitT;
+      const hitTag = !tagF || String(m.tags || '').split(/[,，]/).some(t => t.trim() === tagF);
+      return hitQ && hitT && hitTag;
     })
     .sort(byNewest);
 
   const body = document.getElementById('material-body');
   if (list.length === 0) {
-    body.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">暂无可查看的资料</td></tr>';
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-10 text-center text-slate-400">暂无符合条件的资料</td></tr>';
     return;
   }
-  body.innerHTML = list.map(m => `
+  body.innerHTML = list.map(m => {
+    const faved = favs.indexOf(m.id) > -1;
+    const canEdit = isTutor || m.uploader === meLabel;
+    return `
       <tr class="hover:bg-slate-50/80 transition-colors">
         <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(m.title)}</td>
         <td class="px-5 py-3.5 text-slate-600">${esc(m.fileType)}</td>
+        <td class="px-5 py-3.5 text-slate-500 text-xs">${formatTags(m.tags)}</td>
         <td class="px-5 py-3.5 text-slate-500">${esc(m.fileName)}</td>
         <td class="px-5 py-3.5 text-slate-600">${esc(m.uploader)}</td>
         <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
+        <td class="px-5 py-3.5 whitespace-nowrap space-x-3">
+          <button onclick="openPreview(${esc(m.id)})" class="text-brand-600 hover:text-brand-700 text-xs font-medium">预览</button>
+          <button onclick="toggleFavorite(${esc(m.id)})" class="${faved ? 'text-amber-500' : 'text-slate-400'} hover:text-amber-600 text-xs font-medium">${faved ? '★ 已收藏' : '☆ 收藏'}</button>
+          ${canEdit ? `<button onclick="openEdit(${esc(m.id)})" class="text-slate-500 hover:text-brand-700 text-xs font-medium">编辑</button>` : ''}
+        </td>
       </tr>
-    `).join('');
+    `;
+  }).join('');
 }
 
-document.getElementById('q').addEventListener('input', renderLibrary);
+// 把逗号分隔的标签渲染成小胶囊
+function formatTags(tags) {
+  const arr = String(tags || '').split(/[,，]/).map(t => t.trim()).filter(Boolean);
+  if (!arr.length) return '<span class="text-slate-300">—</span>';
+  return arr.map(t => '<span class="inline-block px-1.5 py-0.5 mr-1 mb-0.5 rounded bg-slate-100 text-slate-500 text-xs">' + esc(t) + '</span>').join('');
+}
+
+// ---- 预览弹窗 ----
+function openPreview(id) {
+  const m = getMaterials().find(x => x.id === id);
+  if (!m) return;
+  const faved = getFavorites().indexOf(id) > -1;
+  document.getElementById('pv-title').textContent = m.title || '—';
+  document.getElementById('pv-type').textContent = m.fileType || '—';
+  document.getElementById('pv-tags').innerHTML = formatTags(m.tags);
+  document.getElementById('pv-file').textContent = m.fileName || '—';
+  document.getElementById('pv-uploader').textContent = m.uploader || '—';
+  document.getElementById('pv-time').textContent = m.createTime || '—';
+  document.getElementById('pv-desc').textContent = m.description || '（无简介）';
+  document.getElementById('pv-fav').textContent = faved ? '★ 取消收藏' : '☆ 收藏';
+  document.getElementById('pv-fav').onclick = () => { toggleFavorite(id); openPreview(id); };
+  showModal('preview-modal');
+}
+
+// ---- 编辑弹窗 ----
+function openEdit(id) {
+  const m = getMaterials().find(x => x.id === id);
+  if (!m) return;
+  if (!(isTutor || m.uploader === meLabel)) { alert('仅可编辑本人上传的资料'); return; }
+  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-title').value = m.title || '';
+  document.getElementById('edit-type').value = m.fileType || '';
+  document.getElementById('edit-tags').value = m.tags || '';
+  document.getElementById('edit-desc').value = m.description || '';
+  showModal('edit-modal');
+}
+function saveEdit() {
+  const id = Number(document.getElementById('edit-id').value);
+  const title = document.getElementById('edit-title').value.trim();
+  const fileType = document.getElementById('edit-type').value;
+  const tags = document.getElementById('edit-tags').value.trim();
+  const description = document.getElementById('edit-desc').value.trim();
+  if (!title || !fileType || !tags) { alert('资料名称、类型、研究方向标签为必填项'); return; }
+  const materials = getMaterials();
+  const m = materials.find(x => x.id === id);
+  if (!m) return;
+  if (!(isTutor || m.uploader === meLabel)) { alert('仅可编辑本人上传的资料'); return; }
+  m.title = title; m.fileType = fileType; m.tags = tags; m.description = description;
+  m.editedTime = new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-');
+  setMaterials(materials);
+  hideModal('edit-modal');
+  renderLibrary();
+  alert('资料信息已更新');
+}
+
+function showModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+}
+function hideModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+}
+
+document.getElementById('search-btn').addEventListener('click', renderLibrary);
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') renderLibrary(); });
 document.getElementById('type-filter').addEventListener('change', renderLibrary);
+document.getElementById('tag-filter').addEventListener('change', renderLibrary);
+// 弹窗遮罩点击关闭
+['preview-modal', 'edit-modal'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', e => { if (e.target === el) hideModal(id); });
+});
 
 ensureSeeded();
 renderLibrary();
