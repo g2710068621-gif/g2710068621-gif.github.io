@@ -88,10 +88,11 @@
           <select id="type-filter"
                   class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
             <option value="">资料类型</option>
-            <option>论文</option>
-            <option>技术笔记</option>
-            <option>实验配置文档</option>
-            <option>规章制度</option>
+            <option>学术论文</option>
+            <option>研究报告</option>
+            <option>实验数据</option>
+            <option>技术文档</option>
+            <option>其他</option>
           </select>
           <button id="search-btn" type="button"
                   class="h-9 px-4 inline-flex items-center text-sm rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
@@ -176,10 +177,11 @@
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">资料类型 <span class="text-red-400">*</span></label>
         <select id="edit-type" class="w-full h-10 px-3 text-sm rounded-lg border border-slate-200 bg-white outline-none focus:border-brand-500">
-          <option value="论文">论文</option>
-          <option value="技术笔记">技术笔记</option>
-          <option value="实验配置文档">实验配置文档</option>
-          <option value="规章制度">规章制度</option>
+          <option value="学术论文">学术论文</option>
+          <option value="研究报告">研究报告</option>
+          <option value="实验数据">实验数据</option>
+          <option value="技术文档">技术文档</option>
+          <option value="其他">其他</option>
         </select>
       </div>
       <div>
@@ -203,18 +205,18 @@ const KEY = 'lab_materials';
 
 // 示例资料：固定 id，补充式写入（保留用户已上传的数据，不覆盖）
 const SEED_MATERIALS = [
-  { id: 1001, title: '深度学习课程复习提纲', fileType: '技术笔记', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理' },
-  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究' },
-  { id: 1003, title: '第四章实验原始数据', fileType: '实验配置文档', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
-  { id: 1004, title: '服务器运维手册', fileType: '技术笔记', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
-  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '实验配置文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
-  { id: 1006, title: '网络安全法学习心得', fileType: '技术笔记', tags: '网络安全', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结' },
-  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '论文', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
-  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
-  { id: 1009, title: '仪器设备借用统计表', fileType: '实验配置文档', tags: '设备管理', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
-  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '论文', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
-  { id: 1011, title: '机器学习模型调参记录', fileType: '技术笔记', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
-  { id: 1012, title: '实验室安全培训材料', fileType: '规章制度', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
+  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理' },
+  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究' },
+  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
+  { id: 1004, title: '服务器运维手册', fileType: '技术文档', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
+  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '其他', tags: '网络安全', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结' },
+  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
+  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', tags: '设备管理', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
+  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
+  { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
+  { id: 1012, title: '实验室安全培训材料', fileType: '其他', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
 ];
 
 function getMaterials() {
@@ -254,8 +256,9 @@ function ensureSeeded() {
   if (added.length) data = data.concat(added);
 
   // 迁移历史数据：旧上传人名 -> 用户1；日期斜杠 -> 横杠；旧资料类型 -> 方案四类；种子补标签
+  // 历史四类 -> 现行五类，兼容旧 localStorage 数据
   const TYPE_MAP = {
-    '学术论文':'论文', '研究报告':'论文', '实验数据':'实验配置文档', '技术文档':'技术笔记', '其他':'技术笔记'
+    '论文':'学术论文', '技术笔记':'技术文档', '实验配置文档':'实验数据', '规章制度':'其他'
   };
   const seedById = {};
   SEED_MATERIALS.forEach(m => { seedById[String(m.id)] = m; });

@@ -132,6 +132,7 @@
                 <th class="px-5 py-3 font-medium">上传时间</th>
                 <th class="px-5 py-3 font-medium">审核状态</th>
                 <th class="px-5 py-3 font-medium">审核时间</th>
+                <th class="px-5 py-3 font-medium">驳回原因</th>
               </tr>
             </thead>
             <tbody id="history-body" class="divide-y divide-slate-100"></tbody>
@@ -140,7 +141,7 @@
       </div>
 
       <p class="mt-3 text-xs text-slate-400">
-        说明：「待审核」资料在此审批——通过后自动进入「资源列表」资料库，驳回后退回提交人、不再出现在审批队列；已处理资料在下方「处理记录」中只读留档。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
+        说明：「待审核」资料在此审批——通过后自动进入「资源列表」资料库；驳回须填写原因，资料退回提交人、不再出现在审批队列，提交人修改后可重新提交。已处理资料在下方「处理记录」中只读留档并显示驳回原因。数据读取自浏览器本地存储（key <span class="font-mono text-slate-500">lab_materials</span>），与「资料上传」页共用同一份数据。
       </p>
     </main>
   </div>
@@ -151,18 +152,18 @@ const KEY = 'lab_materials';
 
 // 示例资料：固定 id，补充式写入（保留已有数据，不覆盖）
 const SEED_MATERIALS = [
-  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过' },
-  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过' },
-  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过' },
-  { id: 1004, title: '服务器运维手册', fileType: '技术文档', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过' },
-  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核' },
-  { id: 1006, title: '网络安全法学习心得', fileType: '其他', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回' },
-  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过' },
-  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核' },
-  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过' },
-  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过' },
-  { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核' },
-  { id: 1012, title: '实验室安全培训材料', fileType: '其他', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过' }
+  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理' },
+  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究' },
+  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
+  { id: 1004, title: '服务器运维手册', fileType: '技术文档', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
+  { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '其他', tags: '网络安全,法规', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结', rejectReason: '内容偏个人心得，不属于公共科研资产' },
+  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
+  { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', tags: '设备管理,统计', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
+  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
+  { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
+  { id: 1012, title: '实验室安全培训材料', fileType: '其他', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
 ];
 
 function getMaterials() {
@@ -201,6 +202,9 @@ function ensureSeeded() {
   data.forEach(m => { ids[String(m.id)] = true; });
   const added = SEED_MATERIALS.filter(m => !ids[String(m.id)]);
   if (added.length) data = data.concat(added);
+  const TYPE_MAP = { '论文':'学术论文', '技术笔记':'技术文档', '实验配置文档':'实验数据', '规章制度':'其他' };
+  const seedById = {};
+  SEED_MATERIALS.forEach(m => { seedById[String(m.id)] = m; });
   let migrated = false;
   data.forEach(m => {
     if (m.uploader === '当前用户' || !m.uploader) {
@@ -208,6 +212,13 @@ function ensureSeeded() {
     }
     const nt = normalizeTime(m.createTime);
     if (nt && nt !== m.createTime) { m.createTime = nt; migrated = true; }
+    if (TYPE_MAP[m.fileType]) { m.fileType = TYPE_MAP[m.fileType]; migrated = true; }
+    const seed = seedById[String(m.id)];
+    if (seed) {
+      if (!m.tags && seed.tags) { m.tags = seed.tags; migrated = true; }
+      if (!m.description && seed.description) { m.description = seed.description; migrated = true; }
+      if (!m.rejectReason && seed.rejectReason) { m.rejectReason = seed.rejectReason; migrated = true; }
+    }
   });
   if (added.length || migrated) setMaterials(data);
 }
@@ -266,7 +277,7 @@ function renderHistory() {
     .filter(m => m.status === '已通过' || m.status === '已驳回')
     .sort(byNewest);
   if (list.length === 0) {
-    body.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">暂无处理记录</td></tr>';
+    body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">暂无处理记录</td></tr>';
     return;
   }
   body.innerHTML = list.map(m => {
@@ -279,6 +290,7 @@ function renderHistory() {
         <td class="px-5 py-3.5 text-slate-500">${esc(m.createTime)}</td>
         <td class="px-5 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[st] || ''}">${esc(st)}</span></td>
         <td class="px-5 py-3.5 text-slate-500">${esc(m.reviewTime || '—')}</td>
+        <td class="px-5 py-3.5 text-slate-500 text-xs">${st === '已驳回' ? esc(m.rejectReason || '—') : '<span class="text-slate-300">—</span>'}</td>
       </tr>
     `;
   }).join('');
@@ -291,6 +303,14 @@ function review(id, status) {
   const materials = getMaterials();
   const item = materials.find(m => m.id === id);
   if (!item || item.status !== '待审核') return;
+  // 驳回必须填写原因（方案 5.5：推送通知并说明驳回原因，便于上传人修改后重新提交）
+  if (status === '已驳回') {
+    const reason = prompt('请填写驳回原因（将通知上传人，便于其修改后重新提交）：', '资料内容不属于实验室公共科研资产');
+    if (reason === null) return;
+    item.rejectReason = reason.trim() || '未填写原因';
+  } else {
+    delete item.rejectReason;
+  }
   item.status = status;
   item.reviewTime = nowText();
   setMaterials(materials);
