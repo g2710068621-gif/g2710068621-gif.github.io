@@ -208,10 +208,10 @@ const SEED_MATERIALS = [
   { id: 1003, title: '第四章实验原始数据', fileType: '实验配置文档', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
   { id: 1004, title: '服务器运维手册', fileType: '技术笔记', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
   { id: 1005, title: '漏洞复现环境搭建指南', fileType: '实验配置文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
-  { id: 1006, title: '网络安全法学习心得', fileType: '技术笔记', tags: '网络安全,法规', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '技术笔记', tags: '网络安全', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结' },
   { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '论文', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
   { id: 1008, title: '联邦学习隐私泄露调研', fileType: '论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
-  { id: 1009, title: '仪器设备借用统计表', fileType: '实验配置文档', tags: '设备管理,统计', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验配置文档', tags: '设备管理', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
   { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '论文', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
   { id: 1011, title: '机器学习模型调参记录', fileType: '技术笔记', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
   { id: 1012, title: '实验室安全培训材料', fileType: '规章制度', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
@@ -273,6 +273,12 @@ function ensureSeeded() {
       if (!m.tags && seed.tags) { m.tags = seed.tags; migrated = true; }
       if (!m.description && seed.description) { m.description = seed.description; migrated = true; }
     }
+    // 清除已废弃的研究方向标签（法规/统计），对历史 localStorage 数据同样生效
+    if (m.tags) {
+      const cleaned = String(m.tags).split(/[,，]/).map(t => t.trim())
+        .filter(t => t && t !== '法规' && t !== '统计').join(',');
+      if (cleaned !== m.tags) { m.tags = cleaned; migrated = true; }
+    }
   });
   if (added.length || migrated) setMaterials(data);
 }
@@ -313,7 +319,7 @@ function fillTagOptions(materials) {
       const v = t.trim(); if (v) tags.add(v);
     }));
   const sorted = Array.from(tags).sort((a, b) => a.localeCompare(b, 'zh'));
-  sel.innerHTML = '<option value="">全部研究方向</option>' +
+  sel.innerHTML = '<option value="">研究方向</option>' +
     sorted.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
   // 保留已选值（若仍存在）
   if (current && sorted.indexOf(current) > -1) sel.value = current;
