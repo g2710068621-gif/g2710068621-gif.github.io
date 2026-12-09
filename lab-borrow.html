@@ -80,7 +80,7 @@
           <h2 class="text-base font-semibold text-slate-800">提交借用申请</h2>
           <p class="text-xs text-slate-400 mt-1">一次申请仅占用一台设备；审批通过后设备变为「借用中」；归还需先提交申请，导师核验确认后设备才恢复「闲置」，如有损坏将引导报修</p>
         </div>
-        <form id="borrow-form" class="px-5 py-5 space-y-4">
+        <form id="borrow-form" class="px-5 py-5 space-y-4" autocomplete="off">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="flex items-start gap-4">
               <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right">申请人</label>
@@ -208,9 +208,10 @@ function currentApplicant() { return ROLE_LABEL[window.ROLE] || '用户1'; }
 
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
-  sel.innerHTML = devices.map(d =>
+  sel.innerHTML = '<option value="" selected disabled>请选择借用设备</option>' + devices.map(d =>
     `<option value="${esc(d.id)}" ${d.status === '维修中' ? 'disabled' : ''}>${esc(deviceLabel(d.id))}${d.status === '维修中' ? '（维修中，不可借用）' : ''}</option>`
   ).join('');
+  sel.value = '';
   const preset = new URLSearchParams(location.search).get('device');
   if (preset) sel.value = preset;
 }

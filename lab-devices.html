@@ -129,6 +129,10 @@
             <tbody id="device-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-slate-100">
+          <div class="text-xs text-slate-500">共 <span id="page-total" class="font-medium text-slate-700">0</span> 台设备 · 每页 <span id="page-size">8</span> 条</div>
+          <div id="page-nav" class="flex items-center gap-1"></div>
+        </div>
       </div>
     </main>
   </div>
@@ -328,6 +332,7 @@ function fillLabOptions() {
   if (rooms.includes(current)) sel.value = current;
 }
 
+let devicePage = 1;
 function render() {
   fillLabOptions();
   const q = document.getElementById('q').value.trim().toLowerCase();
@@ -347,11 +352,19 @@ function render() {
   document.getElementById('stat-idle').textContent = devices.filter(d => d.status === '闲置').length;
 
   const body = document.getElementById('device-body');
+  document.getElementById('page-total').textContent = list.length;
   if (list.length === 0) {
+    document.getElementById('page-nav').innerHTML = '';
     body.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">没有符合条件的设备</td></tr>';
     return;
   }
-  body.innerHTML = list.map(d => `
+  const PAGE_SIZE = 8;
+  const totalPages = Math.ceil(list.length / PAGE_SIZE);
+  if (devicePage > totalPages) devicePage = totalPages;
+  if (devicePage < 1) devicePage = 1;
+  const start = (devicePage - 1) * PAGE_SIZE;
+  const pageList = list.slice(start, start + PAGE_SIZE);
+  body.innerHTML = pageList.map(d => `
     <tr class="hover:bg-slate-50/80 transition-colors">
       <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(d.id)}</td>
       <td class="px-5 py-3.5 text-slate-700 font-medium">${esc(d.name)}</td>
@@ -368,6 +381,27 @@ function render() {
       </td>
     </tr>
   `).join('');
+  renderPager(totalPages);
+}
+
+function renderPager(totalPages) {
+  const nav = document.getElementById('page-nav');
+  const btn = (label, page, disabled, active) =>
+    `<button type="button" data-page="${page}" ${disabled ? 'disabled' : ''} ` +
+    `class="h-8 min-w-8 px-2.5 text-xs rounded-lg border transition-colors ` +
+    `${active ? 'bg-brand-600 text-white border-brand-600' : disabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${label}</button>`;
+  let html = btn('上一页', devicePage - 1, devicePage <= 1, false);
+  for (let p = 1; p <= totalPages; p++) html += btn(String(p), p, false, p === devicePage);
+  html += btn('下一页', devicePage + 1, devicePage >= totalPages, false);
+  nav.innerHTML = html;
+  nav.querySelectorAll('button[data-page]').forEach(b => {
+    b.addEventListener('click', () => {
+      const p = Number(b.getAttribute('data-page'));
+      if (b.disabled || p === devicePage || p < 1 || p > totalPages) return;
+      devicePage = p;
+      render();
+    });
+  });
 }
 
 let currentDeviceId = null;
@@ -444,9 +478,9 @@ document.getElementById('add-form').addEventListener('submit', e => {
   alert('设备已新增');
 });
 
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('lab-filter').addEventListener('change', render);
-document.getElementById('status-filter').addEventListener('change', render);
+document.getElementById('q').addEventListener('input', () => { devicePage = 1; render(); });
+document.getElementById('lab-filter').addEventListener('change', () => { devicePage = 1; render(); });
+document.getElementById('status-filter').addEventListener('change', () => { devicePage = 1; render(); });
 document.getElementById('detail-mask').addEventListener('click', e => {
   if (e.target.id === 'detail-mask') closeDetail();
 });
