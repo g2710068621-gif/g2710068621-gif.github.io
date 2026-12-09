@@ -102,11 +102,11 @@
                  class="h-9 w-56 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors" />
           <select id="lab-filter"
                   class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
-            <option value="">全部实验室</option>
+            <option value="">存放实验室</option>
           </select>
           <select id="status-filter"
                   class="h-9 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:bg-white transition-colors">
-            <option value="">全部状态</option>
+            <option value="">存放状态</option>
             <option value="闲置">闲置</option>
             <option value="借用中">借用中</option>
             <option value="维修中">维修中</option>
@@ -303,10 +303,11 @@ const STATUS_STYLE = {
 
 function currentHolder(deviceId) {
   const now = new Date();
-  const hit = borrows.find(b => b.deviceId === deviceId && b.status === '已通过' &&
+  const occupied = ['已通过', '待归还核验', '报修中'];
+  const hit = borrows.find(b => b.deviceId === deviceId && occupied.indexOf(b.status) > -1 &&
     new Date(b.start.replace(' ', 'T')) <= now && now <= new Date(b.end.replace(' ', 'T')));
   if (hit) return hit.applicant;
-  const anyApproved = borrows.find(b => b.deviceId === deviceId && b.status === '已通过');
+  const anyApproved = borrows.find(b => b.deviceId === deviceId && occupied.indexOf(b.status) > -1);
   return anyApproved ? anyApproved.applicant : '—';
 }
 
@@ -322,7 +323,7 @@ function fillLabOptions() {
   if (!sel) return;
   const current = sel.value;
   const rooms = [...new Set(devices.map(roomOf).filter(Boolean))].sort();
-  sel.innerHTML = '<option value="">全部实验室</option>' +
+  sel.innerHTML = '<option value="">存放实验室</option>' +
     rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
   if (rooms.includes(current)) sel.value = current;
 }

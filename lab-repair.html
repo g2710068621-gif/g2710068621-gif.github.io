@@ -206,7 +206,8 @@ const deviceLabel = id => {
   const d = devices.find(x => x.id === id);
   if (!d) return id;
   const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-  return m ? m[0].toUpperCase() : d.id;
+  const room = m ? m[0].toUpperCase() : '';
+  return room ? `${d.id}（实验楼 ${room}）` : d.id;
 };
 
 const STATUS_STYLE = {
@@ -246,7 +247,7 @@ function visibleRepairs() {
 
 function renderDeviceOptions() {
   const sel = document.getElementById('device');
-  sel.innerHTML = devices.map(d =>
+  sel.innerHTML = '<option value="" selected disabled>请选择故障设备</option>' + devices.map(d =>
     `<option value="${esc(d.id)}">${esc(deviceLabel(d.id))}</option>`
   ).join('');
   const preset = new URLSearchParams(location.search).get('device');

@@ -127,23 +127,23 @@
               </div>
             </div>
 
-            <!-- 所属研究方向标签 -->
+            <!-- 研究方向 -->
             <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-              <label for="tags-input" class="sm:w-32 shrink-0 text-sm font-medium text-slate-700 sm:pt-2.5">
-                研究方向标签 <span class="text-red-400">*</span>
+              <label for="tags-select" class="sm:w-32 shrink-0 text-sm font-medium text-slate-700 sm:pt-2.5">
+                研究方向 <span class="text-red-400">*</span>
               </label>
               <div class="flex-1 min-w-0">
-                <input
-                  type="text"
-                  id="tags-input"
+                <select
+                  id="tags-select"
                   name="tags"
-                  value=""
-                  placeholder="多个标签用英文逗号分隔"
-                  class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400
-                         focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-shadow"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-800
+                         focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-shadow appearance-none
+                         bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%2394a3b8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22M6%208l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.5rem_center] bg-no-repeat pr-9"
                   required
-                />
-                <p class="mt-1.5 text-xs text-slate-400">用于按研究方向检索，例如：深度学习,图像识别,CNN</p>
+                >
+                  <option value="" selected disabled>请选择研究方向</option>
+                </select>
+                <p class="mt-1.5 text-xs text-slate-400">与公共资源库的研究方向选项保持一致</p>
               </div>
             </div>
 
@@ -337,6 +337,24 @@ function getMaterials() {
     return data ? JSON.parse(data) : [];
 }
 
+// 初始化研究方向下拉：与资源列表一致，从「已通过」资料的 tags 动态提取；无数据时用同款种子兜底
+function fillTagSelect() {
+    const sel = document.getElementById('tags-select');
+    if (!sel) return;
+    const tags = new Set();
+    getMaterials()
+      .filter(m => (m.status || '待审核') === '已通过')
+      .forEach(m => String(m.tags || '').split(/[,，]/).forEach(t => { const v = t.trim(); if (v) tags.add(v); }));
+    if (tags.size === 0) {
+      ['深度学习','课程复习','网络安全','图像识别','实验数据','系统运维','服务器','开题报告','学术规范','设备管理','协议分析','实验室安全','规章制度']
+        .forEach(t => tags.add(t));
+    }
+    const sorted = Array.from(tags).sort((a, b) => a.localeCompare(b, 'zh'));
+    sel.innerHTML = '<option value="" selected disabled>请选择研究方向</option>' +
+      sorted.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+}
+fillTagSelect();
+
 // 2. 获取上传表单
 const uploadForm = document.getElementById("upload-form");
 
@@ -347,7 +365,7 @@ uploadForm.addEventListener("submit", function(event) {
     // 获取表单数据
     const title = document.getElementById("title-input").value.trim();
     const fileType = document.getElementById("filetype-select").value;
-    const tags = document.getElementById("tags-input").value.trim();
+    const tags = document.getElementById("tags-select").value;
     const description = document.getElementById("desc-input").value.trim();
 
     // 获取当前选择的文件
@@ -364,7 +382,7 @@ uploadForm.addEventListener("submit", function(event) {
         return;
     }
     if (!tags) {
-        alert("请填写研究方向标签（用于按方向检索）");
+        alert("请选择研究方向");
         return;
     }
     if (!file) {

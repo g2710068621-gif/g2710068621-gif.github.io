@@ -190,7 +190,8 @@ function deviceLabel(id) {
   const d = devices.find(x => x.id === id);
   if (!d) return id;
   const m = String(d.location || '').match(/[A-Z]\d{3}/i);
-  return m ? m[0].toUpperCase() : d.id;
+  const room = m ? m[0].toUpperCase() : '';
+  return room ? `${d.id}（实验楼 ${room}）` : d.id;
 }
 function overlap(aS, aE, bS, bE) { return aS < bE && bS < aE; }
 

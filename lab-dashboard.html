@@ -244,6 +244,88 @@
   </div>
 
   <script>
+// ===== 工作台演示种子：保证任何人首次打开都有内容，不覆盖已有本地数据 =====
+(function ensureDashboardSeed(){
+  try {
+    // 设备：借用表/消息需要设备位置来显示房间号（复用台账完整种子）
+    const SEED_DEVICES = [
+  { id:'D01', name:'PowerEdge R750', brand:'戴尔', buyYear:2019, location:'实验楼 A302 机柜 U12',
+    spec:'2×Xeon Gold 6230 / 128GB / 4TB SSD', status:'借用中', owner:'导师' },
+  { id:'D02', name:'NF5468M6', brand:'浪潮', buyYear:2021, location:'实验楼 A302 机柜 U16',
+    spec:'2×Xeon Gold 6330 / 256GB / 8×RTX 3090', status:'借用中', owner:'导师' },
+  { id:'D03', name:'PowerEdge R740xd', brand:'戴尔', buyYear:2020, location:'实验楼 A302 机柜 U20',
+    spec:'2×Xeon Silver 4214 / 64GB / 12×8TB HDD', status:'闲置', owner:'导师' },
+  { id:'D04', name:'PowerEdge R720', brand:'戴尔', buyYear:2012, location:'实验楼 A302 机柜 U24',
+    spec:'2×Xeon E5-2650 / 32GB / 2×1TB HDD', status:'维修中', owner:'导师' },
+  { id:'D05', name:'PowerEdge R650', brand:'戴尔', buyYear:2023, location:'实验楼 A302 机柜 U28',
+    spec:'2×Xeon Silver 4314 / 256GB / 2×960GB SSD', status:'闲置', owner:'导师' },
+  { id:'D06', name:'NF5280M6', brand:'浪潮', buyYear:2022, location:'实验楼 A302 机柜 U30',
+    spec:'2×Xeon Gold 6338 / 512GB / 4TB NVMe', status:'闲置', owner:'导师' },
+  { id:'D07', name:'ThinkSystem SR650', brand:'联想', buyYear:2021, location:'实验楼 A302 机柜 U32',
+    spec:'2×Xeon Silver 4216 / 128GB / 4×4TB HDD', status:'闲置', owner:'导师' },
+  { id:'D08', name:'GPU 工作站 A', brand:'定制', buyYear:2023, location:'实验楼 A305 测试台 1',
+    spec:'2×Xeon Gold 6330 / 512GB / 4×RTX A6000', status:'借用中', owner:'导师' },
+  { id:'D09', name:'GPU 工作站 B', brand:'定制', buyYear:2022, location:'实验楼 A305 测试台 2',
+    spec:'AMD EPYC 7763 / 512GB / 4×A100 80GB', status:'借用中', owner:'导师' },
+  { id:'D10', name:'OceanStor 全闪存储', brand:'华为', buyYear:2020, location:'实验楼 A301 机房',
+    spec:'双控制器 / 200TB 可用 / 25G iSCSI', status:'闲置', owner:'导师' },
+  { id:'D11', name:'光纤交换机', brand:'博科', buyYear:2021, location:'实验楼 A301 机柜 U06',
+    spec:'32 口 32G FC / 冗余电源', status:'闲置', owner:'导师' },
+  { id:'D12', name:'S6520 核心交换机', brand:'H3C', buyYear:2022, location:'实验楼 A301 机柜 U08',
+    spec:'48 口万兆 / 双电源 / 三层路由', status:'闲置', owner:'导师' },
+  { id:'D13', name:'AF-2000 防火墙', brand:'深信服', buyYear:2021, location:'实验楼 A301 机柜 U10',
+    spec:'吞吐 20Gbps / 多出口 / IPS+WAF', status:'闲置', owner:'导师' },
+  { id:'D14', name:'入侵检测系统', brand:'绿盟', buyYear:2020, location:'实验楼 A301 机柜 U12',
+    spec:'NIDS / 10G 采集 / 特征库授权', status:'闲置', owner:'导师' },
+  { id:'D15', name:'协议分析仪', brand:'是德科技', buyYear:2019, location:'实验楼 A305 测试台 3',
+    spec:'100G 协议解析 / 流量回放', status:'闲置', owner:'导师' },
+  { id:'D16', name:'频谱分析仪', brand:'罗德与施瓦茨', buyYear:2018, location:'实验楼 A305 测试台 4',
+    spec:'9kHz–3.2GHz / 实时频谱', status:'闲置', owner:'导师' },
+  { id:'D17', name:'多业务路由器', brand:'思科', buyYear:2020, location:'实验楼 A301 机柜 U14',
+    spec:'10G 广域网 / VPN / QoS', status:'闲置', owner:'导师' },
+  { id:'D18', name:'漏洞扫描工作站', brand:'定制', buyYear:2023, location:'实验楼 A302 机柜 U34',
+    spec:'2×Xeon / 128GB / 扫描授权 500 IP', status:'借用中', owner:'导师' },
+  { id:'D19', name:'备份一体机', brand:'爱数', buyYear:2021, location:'实验楼 A301 机柜 U16',
+    spec:'100TB 可用 / 重删压缩 / 异地同步', status:'闲置', owner:'导师' },
+  { id:'D20', name:'KVM 切换器', brand:'力登', buyYear:2019, location:'实验楼 A302 机柜 U36',
+    spec:'32 口 / 远程管理 / 双电源', status:'闲置', owner:'导师' },
+  { id:'D21', name:'UPS 不间断电源', brand:'维谛', buyYear:2020, location:'实验楼 A301 机房',
+    spec:'20kVA / 后备 2 小时', status:'闲置', owner:'导师' },
+  { id:'D22', name:'Z8 图形工作站', brand:'惠普', buyYear:2024, location:'实验楼 A305 测试台 5',
+    spec:'Xeon W9 / 256GB / RTX 4090 24GB', status:'闲置', owner:'导师' }
+];
+    // 资料：补充式写入用户1的演示记录（他人上传的种子不含用户1）
+    const SEED_MY_MATERIALS = [
+      { id: 2001, title: '机器学习模型调参实验报告', fileType: '学术论文', tags: '机器学习,模型调优', fileName: 'model_tuning_report.docx', uploader: '用户1', createTime: '2026-11-15 20:30', status: '已通过', description: '机器学习模型超参数调优过程与结果记录' },
+      { id: 2002, title: '深度包检测数据集说明', fileType: '技术文档', tags: '网络安全,数据集', fileName: 'dpi_dataset_note.pdf', uploader: '用户1', createTime: '2026-11-11 13:36', status: '已通过', description: '深度包检测数据集的构成与使用说明' },
+      { id: 2003, title: '开题报告文献综述', fileType: '学术论文', tags: '开题报告,文献综述', fileName: 'proposal_review.docx', uploader: '用户1', createTime: '2026-11-05 09:12', status: '已通过', description: '开题阶段相关文献的梳理与综述' }
+    ];
+    // 借用：补充式写入用户1的演示记录
+    const SEED_MY_BORROWS = [
+      { id: 'BR-20261115-001', deviceId: 'D01', applicant: '用户1', start: '2026-11-15 09:00', end: '2026-11-16 18:00', purpose: '流量仿真实验', status: '已通过', applyTime: '2026-11-14 10:20', approver: '导师' },
+      { id: 'BR-20261112-002', deviceId: 'D08', applicant: '用户1', start: '2026-11-12 08:00', end: '2026-11-12 20:00', purpose: 'GPU 并行计算测试', status: '已归还', applyTime: '2026-11-11 15:40', approver: '导师', returnTime: '2026-11-12 19:30' }
+    ];
+    const readList = key => { try { const a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+
+    // 设备：仅当为空时写入（台账页面通常已注入，避免覆盖）
+    if (readList('lab_devices').length === 0) localStorage.setItem('lab_devices', JSON.stringify(SEED_DEVICES));
+
+    // 资料：按 id 补充用户1的种子，不覆盖已有数据
+    let mats = readList('lab_materials');
+    const matIds = {}; mats.forEach(m => { matIds[String(m.id)] = true; });
+    let matChanged = false;
+    SEED_MY_MATERIALS.forEach(m => { if (!matIds[String(m.id)]) { mats.push(m); matChanged = true; } });
+    if (matChanged) localStorage.setItem('lab_materials', JSON.stringify(mats));
+
+    // 借用：按 id 补充用户1的种子，不覆盖已有数据
+    let bors = readList('lab_borrows');
+    const borIds = {}; bors.forEach(b => { borIds[String(b.id)] = true; });
+    let borChanged = false;
+    SEED_MY_BORROWS.forEach(b => { if (!borIds[String(b.id)]) { bors.push(b); borChanged = true; } });
+    if (borChanged) localStorage.setItem('lab_borrows', JSON.stringify(bors));
+  } catch (e) {}
+})();
+
 // 读取科研资料数据
 let materials = [];
 
