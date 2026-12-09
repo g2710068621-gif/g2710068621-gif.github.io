@@ -152,7 +152,7 @@
                 <th class="px-5 py-3 font-medium">申请人</th>
                 <th class="px-5 py-3 font-medium">报修时间</th>
                 <th class="px-5 py-3 font-medium">状态</th>
-                <th class="px-5 py-3 font-medium">操作</th>
+                <th data-roles="admin" class="px-5 py-3 font-medium">操作</th>
               </tr>
             </thead>
             <tbody id="ticket-body" class="divide-y divide-slate-100"></tbody>
@@ -259,7 +259,7 @@ function renderStats() {
 function renderList() {
   const body = document.getElementById('ticket-body');
   const list = visibleRepairs();
-  const cols = 7;
+  const cols = IS_HANDLER ? 7 : 6;
   if (list.length === 0) {
     body.innerHTML = `<tr><td colspan="${cols}" class="px-5 py-8 text-center text-slate-400">${SEE_ALL ? '暂无维修工单' : '暂无你提交的报修工单'}</td></tr>`;
     return;
@@ -274,13 +274,11 @@ function renderList() {
       <td class="px-5 py-3.5">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[r.status] || ''}">${esc(r.status)}</span>
       </td>
-      <td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
-        ${(typeof canHandleRepair === 'function' && canHandleRepair()) ? (
-          (r.status === '待受理' ? `<button onclick="accept('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">受理</button>` : '') +
+      ${IS_HANDLER ? `<td class="px-5 py-3.5 space-x-3 whitespace-nowrap">
+        ${(r.status === '待受理' ? `<button onclick="accept('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">受理</button>` : '') +
           (r.status === '维修中' ? `<button onclick="finish('${esc(r.id)}')" class="text-brand-600 hover:text-brand-700 text-xs font-medium">完成</button>` : '') +
-          (r.status === '已完成' ? '<span class="text-slate-300 text-xs">—</span>' : '')
-        ) : `<span class="text-slate-400 text-xs">${r.status === '已完成' ? '已完成' : '处理中'}</span>`}
-      </td>
+          (r.status === '已完成' ? '<span class="text-slate-300 text-xs">—</span>' : '')}
+      </td>` : ''}
     </tr>
   `).join('');
 }

@@ -147,23 +147,42 @@
   </div>
 </div>
 
+<!-- 驳回原因弹窗 -->
+<div id="reject-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+  <div class="w-full max-w-md bg-white rounded-xl shadow-xl border border-slate-100">
+    <div class="px-5 py-4 border-b border-slate-100">
+      <h3 class="text-base font-semibold text-slate-800">驳回资料</h3>
+      <p class="text-xs text-slate-400 mt-1">请填写驳回原因，该原因将通知上传人，便于其修改后重新提交</p>
+    </div>
+    <div class="px-5 py-4">
+      <textarea id="reject-reason" rows="4" placeholder="例如：资料内容不属于实验室公共科研资产，请补充后重新提交"
+                class="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors resize-none"></textarea>
+      <div id="reject-alert" class="hidden mt-2 text-sm text-red-600"></div>
+    </div>
+    <div class="px-5 py-4 flex justify-end gap-2 border-t border-slate-100">
+      <button type="button" onclick="closeRejectModal()" class="h-10 px-5 text-sm rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">取消</button>
+      <button type="button" onclick="confirmReject()" class="h-10 px-5 text-sm rounded-lg bg-red-600 text-white font-medium hover:bg-red-700 transition-colors">确认驳回</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const KEY = 'lab_materials';
 
 // 示例资料：固定 id，补充式写入（保留已有数据，不覆盖）
 const SEED_MATERIALS = [
-  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理' },
-  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究' },
-  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据' },
-  { id: 1004, title: '服务器运维手册', fileType: '技术文档', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明' },
+  { id: 1001, title: '深度学习课程复习提纲', fileType: '其他', tags: '深度学习,课程复习', fileName: '深度学习复习提纲.pdf', uploader: '用户2', createTime: '2026-12-02 10:15', status: '已通过', description: '深度学习课程知识点梳理', reviewTime: '2026-12-02 14:30' },
+  { id: 1002, title: '基于Transformer的恶意流量检测', fileType: '学术论文', tags: '深度学习,网络安全', fileName: 'transformer_traffic.pdf', uploader: '用户3', createTime: '2026-11-28 15:40', status: '已通过', description: '发表于学术会议的恶意流量检测研究', reviewTime: '2026-11-29 09:20' },
+  { id: 1003, title: '第四章实验原始数据', fileType: '实验数据', tags: '图像识别,实验数据', fileName: 'exp4_rawdata.zip', uploader: '用户4', createTime: '2026-11-25 09:20', status: '已通过', description: '第四章实验采集的原始数据', reviewTime: '2026-11-25 16:45' },
+  { id: 1004, title: '服务器运维手册', fileType: '技术文档', tags: '系统运维,服务器', fileName: 'server_ops_manual.docx', uploader: '用户5', createTime: '2026-11-20 14:05', status: '已通过', description: '实验室服务器日常运维操作说明', reviewTime: '2026-11-21 10:15' },
   { id: 1005, title: '漏洞复现环境搭建指南', fileType: '技术文档', tags: '网络安全,漏洞复现', fileName: 'vuln_setup_guide.pdf', uploader: '用户2', createTime: '2026-11-18 11:30', status: '待审核', description: '常见漏洞复现实验环境配置步骤' },
-  { id: 1006, title: '网络安全法学习心得', fileType: '其他', tags: '网络安全,法规', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结', rejectReason: '内容偏个人心得，不属于公共科研资产' },
-  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总' },
+  { id: 1006, title: '网络安全法学习心得', fileType: '其他', tags: '网络安全,法规', fileName: '学习心得.docx', uploader: '用户6', createTime: '2026-11-15 16:50', status: '已驳回', description: '网络安全法学习总结', rejectReason: '内容偏个人心得，不属于公共科研资产', reviewTime: '2026-11-16 09:40' },
+  { id: 1007, title: '2026秋季学期开题报告汇总', fileType: '研究报告', tags: '开题报告,学术规范', fileName: 'proposal_2026.pdf', uploader: '用户3', createTime: '2026-11-12 08:45', status: '已通过', description: '本学期研究生开题报告材料汇总', reviewTime: '2026-11-13 11:05' },
   { id: 1008, title: '联邦学习隐私泄露调研', fileType: '学术论文', tags: '联邦学习,隐私保护', fileName: 'federated_privacy.pdf', uploader: '用户4', createTime: '2026-11-10 13:20', status: '待审核', description: '联邦学习场景下的隐私泄露风险调研' },
-  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', tags: '设备管理,统计', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计' },
-  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验' },
+  { id: 1009, title: '仪器设备借用统计表', fileType: '实验数据', tags: '设备管理,统计', fileName: 'device_stats.xlsx', uploader: '用户5', createTime: '2026-11-08 10:00', status: '已通过', description: '本学期仪器设备借用情况统计', reviewTime: '2026-11-08 15:30' },
+  { id: 1010, title: 'SSL/TLS协议分析实验报告', fileType: '研究报告', tags: '网络安全,协议分析', fileName: 'tls_analysis.pdf', uploader: '用户6', createTime: '2026-11-05 17:35', status: '已通过', description: 'SSL/TLS 协议安全性分析实验', reviewTime: '2026-11-06 08:50' },
   { id: 1011, title: '机器学习模型调参记录', fileType: '技术文档', tags: '机器学习,模型调优', fileName: 'model_tuning.md', uploader: '用户2', createTime: '2026-11-03 09:10', status: '待审核', description: '模型超参数调优过程记录' },
-  { id: 1012, title: '实验室安全培训材料', fileType: '其他', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件' }
+  { id: 1012, title: '实验室安全培训材料', fileType: '其他', tags: '实验室安全,规章制度', fileName: 'safety_training.pptx', uploader: '用户4', createTime: '2026-11-01 14:25', status: '已通过', description: '实验室安全规范培训课件', reviewTime: '2026-11-02 09:15' }
 ];
 
 function getMaterials() {
@@ -218,6 +237,7 @@ function ensureSeeded() {
       if (!m.tags && seed.tags) { m.tags = seed.tags; migrated = true; }
       if (!m.description && seed.description) { m.description = seed.description; migrated = true; }
       if (!m.rejectReason && seed.rejectReason) { m.rejectReason = seed.rejectReason; migrated = true; }
+      if (!m.reviewTime && seed.reviewTime) { m.reviewTime = seed.reviewTime; migrated = true; }
     }
   });
   if (added.length || migrated) setMaterials(data);
@@ -298,16 +318,40 @@ function renderHistory() {
 
 function render() { renderStats(); renderReview(); renderHistory(); }
 
-function review(id, status) {
+let pendingRejectId = null;
+function openRejectModal(id) {
   if (typeof canApproveMaterial === 'function' && !canApproveMaterial()) { alert('仅导师可复核资料'); return; }
+  const item = getMaterials().find(m => m.id === id);
+  if (!item || item.status !== '待审核') return;
+  pendingRejectId = id;
+  document.getElementById('reject-reason').value = '';
+  document.getElementById('reject-alert').classList.add('hidden');
+  document.getElementById('reject-modal').classList.remove('hidden');
+  document.getElementById('reject-reason').focus();
+}
+function closeRejectModal() {
+  pendingRejectId = null;
+  document.getElementById('reject-modal').classList.add('hidden');
+}
+function confirmReject() {
+  if (pendingRejectId == null) return;
+  const reasonEl = document.getElementById('reject-reason');
+  const reason = reasonEl.value.trim();
+  const alertEl = document.getElementById('reject-alert');
+  if (!reason) {
+    alertEl.textContent = '请填写驳回原因';
+    alertEl.classList.remove('hidden');
+    return;
+  }
+  applyReview(pendingRejectId, '已驳回', reason);
+  closeRejectModal();
+}
+function applyReview(id, status, reason) {
   const materials = getMaterials();
   const item = materials.find(m => m.id === id);
   if (!item || item.status !== '待审核') return;
-  // 驳回必须填写原因（方案 5.5：推送通知并说明驳回原因，便于上传人修改后重新提交）
   if (status === '已驳回') {
-    const reason = prompt('请填写驳回原因（将通知上传人，便于其修改后重新提交）：', '资料内容不属于实验室公共科研资产');
-    if (reason === null) return;
-    item.rejectReason = reason.trim() || '未填写原因';
+    item.rejectReason = reason || '未填写原因';
   } else {
     delete item.rejectReason;
   }
@@ -315,6 +359,13 @@ function review(id, status) {
   item.reviewTime = nowText();
   setMaterials(materials);
   render();
+}
+function review(id, status) {
+  if (typeof canApproveMaterial === 'function' && !canApproveMaterial()) { alert('仅导师可复核资料'); return; }
+  const item = getMaterials().find(m => m.id === id);
+  if (!item || item.status !== '待审核') return;
+  if (status === '已驳回') { openRejectModal(id); return; }
+  applyReview(id, status);
 }
 
 ensureSeeded();
