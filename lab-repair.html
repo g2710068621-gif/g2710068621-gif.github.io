@@ -98,6 +98,11 @@
         <form id="repair-form" class="px-5 py-5 space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="flex items-start gap-4">
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right">申请人</label>
+              <input id="applicant" type="text" value="用户1" readonly
+                     class="flex-1 h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-500 outline-none" />
+            </div>
+            <div class="flex items-start gap-4">
               <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>故障设备</label>
               <select id="device" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors"></select>
             </div>
@@ -117,11 +122,6 @@
               <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>发生时间</label>
               <input id="occur" type="datetime-local"
                      class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors" />
-            </div>
-            <div class="flex items-start gap-4">
-              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right">申请人</label>
-              <input id="applicant" type="text" value="用户1" readonly
-                     class="flex-1 h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-500 outline-none" />
             </div>
           </div>
           <div class="flex items-start gap-4">
