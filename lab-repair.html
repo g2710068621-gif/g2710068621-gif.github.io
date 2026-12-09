@@ -119,12 +119,9 @@
                      class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors" />
             </div>
             <div class="flex items-start gap-4">
-              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right"><span class="text-red-500 mr-0.5">*</span>影响程度</label>
-              <select id="level" class="flex-1 h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500 transition-colors">
-                <option>轻微</option>
-                <option selected>影响单个实验</option>
-                <option>影响多人</option>
-              </select>
+              <label class="w-24 shrink-0 pt-2.5 text-sm text-slate-600 text-right">申请人</label>
+              <input id="applicant" type="text" value="用户1" readonly
+                     class="flex-1 h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-500 outline-none" />
             </div>
           </div>
           <div class="flex items-start gap-4">
@@ -152,8 +149,7 @@
                 <th class="px-5 py-3 font-medium">工单编号</th>
                 <th class="px-5 py-3 font-medium">设备</th>
                 <th class="px-5 py-3 font-medium">故障类型</th>
-                <th class="px-5 py-3 font-medium">影响程度</th>
-                <th data-roles="tutor admin" class="px-5 py-3 font-medium">报修人</th>
+                <th class="px-5 py-3 font-medium">申请人</th>
                 <th class="px-5 py-3 font-medium">报修时间</th>
                 <th class="px-5 py-3 font-medium">状态</th>
                 <th class="px-5 py-3 font-medium">操作</th>
@@ -178,9 +174,9 @@ const SEED_DEVICES = [
 ];
 
 const SEED_REPAIRS = [
-  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', level:'影响单个实验', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'用户4', reportTime:'2026-09-23 10:35', handler:'管理员' },
-  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', level:'影响多人', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'用户6', reportTime:'2026-09-21 08:50', handler:'管理员', finishTime:'2026-09-21 14:10' },
-  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', level:'影响多人', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'用户2', reportTime:'2026-09-18 21:20', handler:'管理员', finishTime:'2026-09-19 09:30' }
+  { id:'RP-20260923-001', deviceId:'D04', faultType:'虚拟环境启动失败', occurTime:'2026-09-23 10:20', desc:'虚拟机无法启动，报错 libvirt 连接失败', status:'维修中', reportUser:'用户4', reportTime:'2026-09-23 10:35', handler:'管理员' },
+  { id:'RP-20260921-002', deviceId:'D03', faultType:'磁盘空间占满', occurTime:'2026-09-21 08:40', desc:'/data 分区使用率 100%', status:'已完成', reportUser:'用户6', reportTime:'2026-09-21 08:50', handler:'管理员', finishTime:'2026-09-21 14:10' },
+  { id:'RP-20260918-003', deviceId:'D01', faultType:'服务过载崩溃', occurTime:'2026-09-18 21:05', desc:'批量复现任务并发过高，服务进程被杀', status:'已完成', reportUser:'用户2', reportTime:'2026-09-18 21:20', handler:'管理员', finishTime:'2026-09-19 09:30' }
 ];
 
 function seedIfEmpty(key, seed) {
@@ -215,12 +211,6 @@ const STATUS_STYLE = {
   '维修中': 'bg-red-50 text-red-700 ring-red-200',
   '已完成': 'bg-emerald-50 text-emerald-700 ring-emerald-200'
 };
-const LEVEL_STYLE = {
-  '轻微': 'bg-slate-100 text-slate-600 ring-slate-200',
-  '影响单个实验': 'bg-amber-50 text-amber-700 ring-amber-200',
-  '影响多人': 'bg-red-50 text-red-700 ring-red-200'
-};
-
 function persistDevices() { localStorage.setItem(K.dev, JSON.stringify(devices)); }
 function persistRepairs() { localStorage.setItem(K.rep, JSON.stringify(repairs)); }
 
@@ -228,6 +218,10 @@ function persistRepairs() { localStorage.setItem(K.rep, JSON.stringify(repairs))
 const IS_HANDLER = typeof canHandleRepair === 'function' && canHandleRepair();
 const ROLE_LABEL = { user: '用户1', tutor: '导师', admin: '管理员' };
 function currentReporter() { return ROLE_LABEL[window.ROLE] || '用户1'; }
+(function syncApplicant() {
+  const el = document.getElementById('applicant');
+  if (el) el.value = currentReporter();
+})();
 
 // 数据可见范围：导师/管理员看全部工单；用户1只看自己提交的
 const SEE_ALL = IS_HANDLER || window.ROLE === 'tutor';
@@ -265,7 +259,7 @@ function renderStats() {
 function renderList() {
   const body = document.getElementById('ticket-body');
   const list = visibleRepairs();
-  const cols = SEE_ALL ? 8 : 7;
+  const cols = 7;
   if (list.length === 0) {
     body.innerHTML = `<tr><td colspan="${cols}" class="px-5 py-8 text-center text-slate-400">${SEE_ALL ? '暂无维修工单' : '暂无你提交的报修工单'}</td></tr>`;
     return;
@@ -275,10 +269,7 @@ function renderList() {
       <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">${esc(r.id)}</td>
       <td class="px-5 py-3.5 text-slate-700">${esc(deviceLabel(r.deviceId))}</td>
       <td class="px-5 py-3.5 text-slate-600">${esc(r.faultType)}</td>
-      <td class="px-5 py-3.5">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${LEVEL_STYLE[r.level] || ''}">${esc(r.level)}</span>
-      </td>
-      ${SEE_ALL ? `<td class="px-5 py-3.5 text-slate-600">${esc(r.reportUser)}</td>` : ''}
+      <td class="px-5 py-3.5 text-slate-600">${esc(r.reportUser)}</td>
       <td class="px-5 py-3.5 text-slate-500">${esc(r.reportTime)}</td>
       <td class="px-5 py-3.5">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${STATUS_STYLE[r.status] || ''}">${esc(r.status)}</span>
@@ -326,7 +317,6 @@ document.getElementById('repair-form').addEventListener('submit', e => {
   const deviceId = document.getElementById('device').value;
   const faultType = document.getElementById('fault-type').value;
   const occurVal = document.getElementById('occur').value;
-  const level = document.getElementById('level').value;
   const desc = document.getElementById('desc').value.trim();
 
   const showErr = msg => { alertBox.textContent = msg; alertBox.classList.remove('hidden'); };
@@ -344,7 +334,7 @@ document.getElementById('repair-form').addEventListener('submit', e => {
   repairs.unshift({
     id, deviceId, faultType,
     occurTime: occurVal.replace('T', ' ').slice(0, 16),
-    level, desc,
+    desc,
     status: '待受理', reportUser: currentReporter(), reportTime: fmtDateTime(now)
   });
   persistRepairs();
