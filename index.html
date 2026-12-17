@@ -536,13 +536,13 @@
         transition-duration: 0.01ms !important;
       }
     }
-	@media (max-width: 900px) {
-  .project-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
-@media (max-width: 600px) {
-  .project-grid { grid-template-columns: 1fr !important; }
-}
 
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+    @media (max-width: 600px) {
+      .project-grid { grid-template-columns: 1fr !important; }
+    }
   </style>
 </head>
 <body>
@@ -573,36 +573,35 @@
       </div>
     </section>
 
-    <section id="portfolio">
-      <div class="container">
-        <div class="portfolio-header">
-          <p class="section-label">Portfolio</p>
-          <h2 class="section-title">作品集</h2>
-          <p class="section-desc">精选项目与原型，展示从想法到可交互演示的落地能力。</p>
-        </div>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px;">
+    <section id="portfolio" style="padding-top: 1rem; padding-bottom: 3rem;">
+      <div class="portfolio-header" style="width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); margin-bottom: 1.25rem;">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">作品集</h2>
+        <p class="section-desc">精选项目与原型，展示从想法到可交互演示的落地能力。</p>
+      </div>
+<div class="project-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); align-items: stretch;">
 
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
     <a href="zhihuiyuanqu.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/zhihuiyuanqu.png" alt="智慧安防大屏" style="width: 100%; height: 200px; object-fit: contain; background: #0a101f; border-bottom: 1px solid #2a3441;">
+        <img src="images/zhihuiyuanqu.png" alt="智慧安防大屏" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
         <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击体验 Demo</div>
     </a>
-    <div style="padding: 20px;">
+    <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
         <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">智慧安防监控大屏原型</h3>
         <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">使用自然语言驱动 AI 智能体（Cursor）快速生成纯前端演示原型，涵盖设备列表、实时监控、AI 报警日志与数据看板，用于验证大屏可视化产品方案，模拟运维人员查看监控、定位告警的操作流程，完成方案自查与需求评审。</p>
-        <div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px;">
             <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-right: 8px;">AI Coding</span>
             <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">产品内部评审</span>
         </div>
     </div>
 </article>
 
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
     <a href="login.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/login.png" alt="登录" style="width: 100%; height: 200px; object-fit: contain; background: #0a101f; border-bottom: 1px solid #2a3441;">
+        <img src="images/login.png" alt="登录" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
         <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击体验 Demo</div>
     </a>
-  <div style="padding: 20px;">
+  <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
     <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">高校实验室综合管理系统</h3>
     <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">面向科研课题组的 B 端实验室管理系统。基于 3 类角色画像与 3 款竞品分层分析，整合"科研资料沉淀 + 设备全生命周期管理"双场景；按用户价值与频率划分 P0–P2 优先级，通过两组 A/B 对比确定资料复核与导师审批机制，并配套北极星指标与任务式验证。</p>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -616,7 +615,7 @@
       <a href="login.html" target="_blank" style="display: inline-block; background: #5c7cfa; color: #fff; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease-in-out;">进入系统 →</a>
 	  <a href="https://modao.cc/proto/ZpfRRmTtlnrdsQXUZr8tN/sharing?view_mode=device&screen=rbpVVkqOEDm8AXv4m" target="_blank" style="display: inline-block; background: #5c7cfa; color: #fff; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease-in-out;">低保真原型 →</a> 
     </div>
-    <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+    <div style="margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
       <a href="lab-dashboard.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">工作台</a>
       <a href="lab-resources.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">资源列表</a>
       <a href="lab-upload.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">资料上传</a>
@@ -629,7 +628,7 @@
 
 <article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
     <a href="gov-data-quality.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/gov-overview.png" alt="政务数据质量分析看板" style="width: 100%; height: 200px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
+        <img src="images/gov-overview.png" alt="政务数据质量分析看板" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
         <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击查看</div>
     </a>
     <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
@@ -646,7 +645,6 @@
 
 
 </div>
-      </div>
     </section>
 
     <section id="about">
