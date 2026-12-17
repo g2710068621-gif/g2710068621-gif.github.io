@@ -536,6 +536,13 @@
         transition-duration: 0.01ms !important;
       }
     }
+	@media (max-width: 900px) {
+  .project-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 600px) {
+  .project-grid { grid-template-columns: 1fr !important; }
+}
+
   </style>
 </head>
 <body>
@@ -573,7 +580,7 @@
           <h2 class="section-title">作品集</h2>
           <p class="section-desc">精选项目与原型，展示从想法到可交互演示的落地能力。</p>
         </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px;">
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px;">
 
 <article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
     <a href="zhihuiyuanqu.html" target="_blank" style="display: block; position: relative;">
@@ -620,20 +627,22 @@
   </div>
 </article>
 
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-    <a href="gov-dashboard.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/gov-overview.png" alt="质量分析页面" style="width: 100%; height: 200px; object-fit: contain; background: #0a101f; border-bottom: 1px solid #2a3441;">
+<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
+    <a href="gov-data-quality.html" target="_blank" style="display: block; position: relative;">
+        <img src="images/gov-overview.png" alt="政务数据质量分析看板" style="width: 100%; height: 200px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
         <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击查看</div>
     </a>
-    <div style="padding: 20px;">
-        <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">政务数据质量分析</h3>
-        <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">这里写项目简介：使用什么技术或工具，完成了什么功能，用于什么场景，体现了什么能力。建议与上一张卡片保持相近篇幅（3～4 行）。</p>
-        <div>
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-right: 8px;">标签一</span>
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">标签二</span>
+    <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+        <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">政务数据质量分析与治理</h3>
+        <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">围绕 1000 条政务业务记录（4 部门 / 8 系统 / 15 字段）做四维质量分析，用假设检验纠正了初版「API 链路为主因」的误判，并输出 8 条校验规则与分业务阈值，覆盖全部 86 条质量问题。</p>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">数据分析</span>
+            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">假设检验</span>
+            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">数据治理</span>
         </div>
     </div>
 </article>
+
 
 
 </div>
