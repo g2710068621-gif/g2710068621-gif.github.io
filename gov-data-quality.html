@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>政务数据质量分析与治理 · 谢静茹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg-deep:#061018;
+    --bg-navy:#0a1a2e;
+    --bg-card:#132a42;
+    --accent:#3b9eff;
+    --accent-soft:#5eb0ff;
+    --text:#e8f1fa;
+    --text-muted:#8fa8c2;
+    --border:rgba(94,176,255,0.16);
+    --font-display:"Outfit","Noto Sans SC",sans-serif;
+    --font-body:"Noto Sans SC",sans-serif;
+    --nav-h:68px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);}
+  body{
+    font-family:var(--font-body);color:var(--text);background:var(--bg-deep);
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .bg-atmosphere{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%,rgba(37,99,180,0.32),transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 40%,rgba(20,80,140,0.16),transparent 50%),
+      linear-gradient(180deg,var(--bg-navy) 0%,var(--bg-deep) 45%,#050d16 100%);
+  }
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(1.25rem,4vw,3rem);
+    background:rgba(6,16,24,0.82);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-brand{font-family:var(--font-display);font-weight:600;font-size:1.1rem;}
+  .nav-brand span{color:var(--accent-soft);}
+  .nav-back{font-size:0.92rem;font-weight:500;color:var(--text-muted);transition:color .25s;}
+  .nav-back:hover{color:var(--text);}
+  .container{width:min(980px,100% - 2.5rem);margin-inline:auto;}
+  .wrap{padding-top:calc(var(--nav-h) + clamp(3rem,7vw,4.5rem));padding-bottom:clamp(4rem,9vw,6rem);}
+
+  .label{
+    font-family:var(--font-display);font-size:0.78rem;font-weight:600;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-soft);
+    margin-bottom:1rem;
+  }
+  h1{
+    font-family:var(--font-display);font-weight:700;letter-spacing:-0.025em;
+    font-size:clamp(1.85rem,4.4vw,2.85rem);line-height:1.3;margin-bottom:1.25rem;
+  }
+  .lead{color:var(--text-muted);font-size:clamp(1rem,2vw,1.1rem);max-width:38rem;}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0.5rem 1.75rem;margin-top:1.75rem;
+    font-size:0.85rem;color:var(--text-muted);
+  }
+  .meta b{color:var(--text);font-weight:600;}
+
+  .kpis{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;background:var(--border);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;margin-top:2.75rem;
+  }
+  .kpi{background:var(--bg-card);padding:1.25rem 1.1rem;}
+  .kpi-num{
+    font-family:var(--font-display);font-weight:700;font-size:1.7rem;
+    letter-spacing:-0.02em;color:var(--accent-soft);line-height:1.2;
+  }
+  .kpi-num small{font-size:0.9rem;font-weight:500;margin-left:2px;}
+  .kpi-name{font-size:0.82rem;color:var(--text-muted);margin-top:0.35rem;}
+
+  section{padding:clamp(2.75rem,6vw,4rem) 0;border-top:1px solid var(--border);}
+  h2{
+    font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
+    font-size:clamp(1.3rem,2.8vw,1.6rem);margin-bottom:1.1rem;
+  }
+  h3{
+    font-family:var(--font-display);font-weight:600;font-size:1.05rem;
+    margin-bottom:0.6rem;color:var(--text);
+  }
+  p{color:var(--text-muted);margin-bottom:1rem;}
+  section p{max-width:46rem;}
+  .lead{max-width:38rem;}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--text);font-weight:600;}
+
+  .figure{margin:1.75rem 0;}
+  .figure img{
+    border-radius:12px;border:1px solid var(--border);
+    box-shadow:0 14px 40px rgba(2,12,24,0.5);
+  }
+  .cap{font-size:0.8rem;color:#6f89a4;margin-top:0.65rem;}
+
+  .finding{padding:1.6rem 0;}
+  .finding:first-of-type{padding-top:0;}
+
+  .callout{
+    background:linear-gradient(180deg,rgba(59,158,255,0.10),rgba(59,158,255,0.03));
+    border:1px solid rgba(94,176,255,0.26);border-left:3px solid var(--accent);
+    border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0;
+  }
+  .callout p{color:#c6d8ea;}
+  .callout .stat{
+    font-family:var(--font-display);font-weight:700;color:var(--accent-soft);
+  }
+
+  table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.9rem;}
+  th,td{text-align:left;padding:0.7rem 0.85rem;border-bottom:1px solid var(--border);vertical-align:top;}
+  th{color:var(--text);font-weight:600;font-size:0.82rem;letter-spacing:0.02em;}
+  td{color:var(--text-muted);}
+  td:first-child{color:var(--text);white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+
+  pre{
+    background:#0a1727;border:1px solid var(--border);border-radius:10px;
+    padding:1rem 1.1rem;overflow-x:auto;margin:1.25rem 0;
+    font-size:0.84rem;line-height:1.9;color:#a9c4dc;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  .actions{display:flex;flex-wrap:wrap;gap:0.9rem;margin:1.75rem 0 0.5rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.75rem 1.4rem;border-radius:10px;font-size:0.92rem;font-weight:500;
+    border:1px solid rgba(94,176,255,0.4);color:var(--accent-soft);
+    background:rgba(59,158,255,0.08);transition:all .22s;
+  }
+  .btn:hover{background:rgba(59,158,255,0.18);border-color:var(--accent);transform:translateY(-1px);}
+  .btn-primary{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:var(--accent-soft);}
+
+  .disclaimer{
+    font-size:0.82rem;color:#6f89a4;background:rgba(15,36,56,0.6);
+    border:1px solid var(--border);border-radius:10px;padding:1rem 1.15rem;margin-top:2rem;
+  }
+  footer{
+    border-top:1px solid var(--border);padding:2.5rem 0 4rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    font-size:0.85rem;color:#6f89a4;
+  }
+  footer a{color:var(--text-muted);}
+  footer a:hover{color:var(--accent-soft);}
+  @media (max-width:640px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .meta{gap:0.4rem 1rem;}
+    table{font-size:0.84rem;}
+    th,td{padding:0.6rem 0.5rem;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-atmosphere"></div>
+
+  <header class="nav">
+    <a class="nav-brand" href="index.html#home">谢静茹<span>.</span></a>
+    <a class="nav-back" href="index.html#portfolio">← 返回作品集</a>
+  </header>
+
+  <main class="container wrap">
+
+    <p class="label">Case Study · 政务数据质量</p>
+    <h1>1000 条政务记录里，办理时长缺失了 12 条</h1>
+    <p class="lead">
+      我把这件事当成一道判断题：这 12 条缺失是接口出故障，还是业务规则没对齐？
+      做完假设检验之后，我推翻了自己最初的结论。
+    </p>
+
+    <div class="meta">
+      <span>角色 <b>独立完成</b></span>
+      <span>工具 <b>Python · SQLite · 统计检验 · ECharts</b></span>
+      <span>数据 <b>1000 条模拟业务记录</b></span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-num">1000<small>条</small></div><div class="kpi-name">业务记录 · 15 个字段</div></div>
+      <div class="kpi"><div class="kpi-num">86<small>条</small></div><div class="kpi-name">识别出的质量问题</div></div>
+      <div class="kpi"><div class="kpi-num">4<small>维</small></div><div class="kpi-name">完整性 唯一性 有效性 一致性</div></div>
+      <div class="kpi"><div class="kpi-num">8<small>条</small></div><div class="kpi-name">可落地的治理规则</div></div>
+    </div>
+
+    <section>
+      <h2>为什么盯住这一个字段</h2>
+      <p>
+        政务数据中台要从 8 个部门业务系统汇聚数据，最容易出问题的不是数据量，而是数据能不能用。
+        我把切口收在办理时长上，因为它是评价政务效率的核心指标，一旦缺失，后面所有时长统计都会失真，
+        而且这种失真不会报错，只会安静地把结论带偏。
+      </p>
+      <p>
+        分析对象是 2025 年全年的 1000 条业务记录，覆盖 4 个部门、8 个业务系统、15 个字段。
+        我先做全字段扫描，再逐类核对数据集自带的问题台账，最后用统计方法给每条结论做校验。
+      </p>
+    </section>
+
+    <section>
+      <h2>三个发现</h2>
+
+      <div class="finding">
+        <h3>缺失不是随机的，它集中在一个状态上</h3>
+        <p>
+          办理时长缺失 12 条，占全部 30 条缺失的 40%，是第二名申请日期的两倍。
+          按办理状态拆开后，12 条里有 <strong>11 条落在「已办结」</strong>。
+          已办结意味着流程已经走完，时长不可能不存在，所以这不是接口丢数据，
+          而是业务规则冲突：源系统在流程结束时没有回写时长。
+          这类问题靠补值解决不了，必须改接口。
+        </p>
+        <div class="figure">
+          <img src="images/gov-overview.webp" alt="政务数据质量看板总览页，展示记录总数、质量问题数、缺失数与问题字段分布" loading="lazy" />
+          <div class="cap">看板总览 · 办理时长、部门原始名称、业务流水号三个字段承载了 79.1% 的问题</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <h3>看起来三倍的差距，统计上不成立</h3>
+        <p>
+          API 接口缺失率 1.76%（10/568），定时批量交换 0.59%（2/340），数值上差了三倍。
+          但样本里只有 12 条缺失，卡方检验的最小期望频数仅有 1.10，前提不满足，
+          改用 Fisher 精确检验后 p=0.228；风险比 2.99，但 95% 置信区间 [0.66, 13.58] 跨过了 1。
+          补做功效分析，要检出这个差异需要 API 组 1653 条记录，我只有 568 条。
+        </p>
+        <p>
+          所以这是一次检验力不足，不是一次真实差异。结论只能降级为待验证假设，
+          治理动作也从「全面优先排查 API」改成「抽取三个批次做接口级埋点核对」。
+        </p>
+        <div class="figure">
+          <img src="images/gov-missing.webp" alt="缺失分析页，三种接入方式的缺失率与 Wilson 95% 置信区间，误差线大幅重叠" loading="lazy" />
+          <div class="cap">缺失分析 · 三条置信区间明显重叠，是这张图最诚实的地方</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <h3>统计方法在极端值面前会失效</h3>
+        <p>
+          数据里有一条 999 天的办理时长，它把标准差撑到了 36.4，3σ 的下界因此掉到 −103.6。
+          结果就是 −1 天、−3 天这种明显错误的负数，在统计上反而显得完全正常。
+        </p>
+        <p>
+          我实测了四种方法：3σ 识别 5 条、IQR 1.5 倍识别 23 条、稳健 z 识别 18 条，
+          前三种识别到的负数都是 0 条，只有业务规则法（小于 0 即无效）抓到了全部 4 条负数。
+          结论很明确：异常值治理必须双轨，统计方法找偏离，业务规则兜底线。
+        </p>
+        <div class="figure">
+          <img src="images/gov-quality.webp" alt="质量问题页，四种异常值方法识别条数对比，以及各方法识别到的负数条数" loading="lazy" />
+          <div class="cap">质量问题 · 左侧是方法差异，右侧是三种统计方法集体漏掉的负数</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>我推翻了自己的结论</h2>
+      <p>
+        初版报告里我写过一句话：API 链路是缺失主因，应优先排查。
+        这句话是错的，错在拿条数当比率——10 条听起来占绝大多数，但分母是 568 而不是 12；
+        也错在没有检验就先下了结论。
+      </p>
+      <div class="callout">
+        <p>
+          修正后的表述是：API 接口缺失率数值更高，但 <span class="stat">p=0.228</span>、
+          <span class="stat">RR 95% CI [0.66, 13.58]</span> 跨过 1、检出所需样本量为现有量的
+          <span class="stat">2.9 倍</span>，因此在当前数据下不能认定差异存在，只能作为假设保留。
+        </p>
+      </div>
+      <p>
+        这个修正我留在了项目里，没有删掉。一个被修正过的错误结论，比一个从头到尾都正确的漂亮结论，
+        更能说明分析过程经受住了复核。
+      </p>
+    </section>
+
+    <section>
+      <h2>从分析落到治理</h2>
+      <p>
+        分析如果停在图表上就没有价值。我按三级处置设计了 8 条校验规则，
+        并给 24 个业务类型分别设了预警阈值——不同业务的正常流程长度本来就不一样，
+        用一把尺子量所有业务，误报一定压不住。
+      </p>
+      <table>
+        <thead>
+          <tr><th>处置方式</th><th>覆盖问题</th><th>典型规则</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>硬拦截</td><td>41 条</td><td>流水号重复、时长为负、关键关联字段为空，拒绝入库并回退源系统</td></tr>
+          <tr><td>自动修正</td><td>21 条</td><td>部门原始名称按标准字典映射，保留原始值与修正时间</td></tr>
+          <tr><td>软标记告警</td><td>22 条</td><td>已办结却无时长、超过业务类型阈值的长周期</td></tr>
+          <tr><td>白名单放行</td><td>1 条</td><td>已退回状态允许时长为空，避免误报</td></tr>
+        </tbody>
+      </table>
+      <p>
+        合计覆盖全部 86 条问题，其中 62 条不需要人工介入，人工核查量相比全量排查下降约七成。
+        阈值不是拍出来的：业务类型对办理时长的影响经过 Kruskal-Wallis 检验显著（p=8.03e-05），
+        每个类型的阈值取该类型 P90 的 1.5 倍，待遇资格认证与就业登记要 14 天才预警，
+        结婚登记预约 5 天就该亮灯。
+      </p>
+    </section>
+
+    <section>
+      <h2>交付物</h2>
+      <p>
+        完整项目包含自动化质量检查脚本、22 条分析 SQL、统计检验脚本、7 张图表、
+        单文件交互看板和一份治理方案，全部可从原始数据一键复现。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="gov-dashboard.html" target="_blank" rel="noopener">打开交互看板 →</a>
+        <a class="btn" href="https://github.com/g2710068621-gif" target="_blank" rel="noopener">查看代码</a>
+      </div>
+      <pre>cd gov-data-project
+python 02-代码脚本/01_data_quality_check.py   # 四维质量检查
+python 02-代码脚本/03_run_sql_analysis.py     # 22 条 SQL 分析
+python 02-代码脚本/04_statistical_diagnosis.py  # 统计检验
+python 02-代码脚本/05_make_charts.py          # 7 张图表
+python 02-代码脚本/06_build_dashboard.py      # 生成看板</pre>
+    </section>
+
+    <section>
+      <h2>边界</h2>
+      <p>
+        样本量 1000 条、缺失仅 12 条，多数检验的功效不足，不显著只能说明证据不够，
+        不能说明差异不存在。业务规则阈值（45 天预警、90 天复核、各类型分档）
+        是本项目基于分位数设定的治理口径，不是政务法定标准，落地前需与业务部门逐条确认。
+      </p>
+      <div class="disclaimer">
+        本项目数据为模拟数据，用于展示分析方法，部门名称、系统名称与业务记录均为虚构，不代表任何真实城市的政务运行情况。
+      </div>
+    </section>
+
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© 2026 谢静茹 · 政务数据质量分析与治理</span>
+      <a href="index.html#portfolio">← 返回作品集</a>
+    </footer>
+  </div>
+</body>
+</html>
