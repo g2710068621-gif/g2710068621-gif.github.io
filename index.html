@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>谢静茹 · 个人作品集</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://miaoda.feishu.cn" />
+  <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #061018;
@@ -381,6 +380,149 @@
       border: 1px solid rgba(59, 158, 255, 0.2);
     }
 
+    /* —— 可复用项目卡片 —— */
+    .site-wrap {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 48px);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 48px);
+      align-items: stretch;
+    }
+
+    .p-card {
+      background: #1a1f2b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .p-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(92, 124, 250, 0.4);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .p-card-media { display: block; position: relative; }
+
+    .p-card-media img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top center;
+      background: #0a101f;
+      border-bottom: 1px solid #2a3441;
+      display: block;
+    }
+
+    .p-card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #5c7cfa;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .p-card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p-card-body h3 {
+      color: #fff;
+      margin: 0 0 10px 0;
+      font-size: 18px;
+    }
+
+    .p-card-body p {
+      color: #8b9bb4;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 15px 0;
+    }
+
+    .p-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-card-tags.bottom {
+      margin-top: auto;
+    }
+
+    .p-tag {
+      background: #2a3441;
+      color: #5c7cfa;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .p-card-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-btn {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .p-btn-outline {
+      background: rgba(92, 124, 250, 0.1);
+      border: 1px solid #5c7cfa;
+      color: #5c7cfa;
+    }
+
+    .p-btn-solid {
+      background: #5c7cfa;
+      color: #fff;
+    }
+
+    .p-sub-links {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-sub-link {
+      background: #2a3441;
+      color: #8b9bb4;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
     /* —— About —— */
     #about .about-panel {
       display: grid;
@@ -396,7 +538,7 @@
     .about-text p {
       color: var(--text-muted);
       font-size: 1.05rem;
-      max-width: 42rem;
+      max-width: 64rem;
     }
 
     .about-text p + p {
@@ -538,10 +680,10 @@
     }
 
     @media (max-width: 900px) {
-      .project-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
-      .project-grid { grid-template-columns: 1fr !important; }
+      .project-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -574,81 +716,79 @@
     </section>
 
     <section id="portfolio" style="padding-top: 1rem; padding-bottom: 3rem;">
-      <div class="portfolio-header" style="width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); margin-bottom: 1.25rem;">
+      <div class="site-wrap portfolio-header" style="margin-bottom: 1.25rem;">
         <p class="section-label">Portfolio</p>
         <h2 class="section-title">作品集</h2>
         <p class="section-desc">精选项目与原型，展示从想法到可交互演示的落地能力。</p>
       </div>
-<div class="project-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); align-items: stretch;">
+<div class="project-grid">
 
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
-    <a href="zhihuiyuanqu.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/zhihuiyuanqu.png" alt="智慧安防大屏" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
-        <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击体验 Demo</div>
+<article class="p-card">
+    <a class="p-card-media" href="zhihuiyuanqu.html" target="_blank">
+        <img src="images/zhihuiyuanqu.png" alt="智慧安防监控大屏" />
+        <span class="p-card-badge">点击体验 Demo</span>
     </a>
-    <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
-        <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">智慧安防监控大屏原型</h3>
-        <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">使用自然语言驱动 AI 智能体（Cursor）快速生成纯前端演示原型，涵盖设备列表、实时监控、AI 报警日志与数据看板，用于验证大屏可视化产品方案，模拟运维人员查看监控、定位告警的操作流程，完成方案自查与需求评审。</p>
-        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px;">
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-right: 8px;">AI Coding</span>
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">产品内部评审</span>
+    <div class="p-card-body">
+        <h3>智慧安防监控大屏原型</h3>
+        <p>使用自然语言驱动 AI 智能体（Cursor）快速生成纯前端演示原型，涵盖设备列表、实时监控、AI 报警日志与数据看板，用于验证大屏可视化产品方案，模拟运维人员查看监控、定位告警的操作流程，完成方案自查与需求评审。</p>
+        <div class="p-card-tags bottom">
+            <span class="p-tag">AI Coding</span>
+            <span class="p-tag">产品内部评审</span>
         </div>
     </div>
 </article>
 
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
-    <a href="login.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/login.png" alt="登录" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
-        <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击体验 Demo</div>
+<article class="p-card">
+    <a class="p-card-media" href="login.html" target="_blank">
+        <img src="images/login.png" alt="登录" />
+        <span class="p-card-badge">点击体验 Demo</span>
     </a>
-  <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
-    <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">高校实验室综合管理系统</h3>
-    <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">面向科研课题组的 B 端实验室管理系统。基于 3 类角色画像与 3 款竞品分层分析，整合"科研资料沉淀 + 设备全生命周期管理"双场景；按用户价值与频率划分 P0–P2 优先级，通过两组 A/B 对比确定资料复核与导师审批机制，并配套北极星指标与任务式验证。</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-      <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">3 类角色</span>
-      <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">竞品分层分析</span>
-      <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">MVP 取舍</span>
-      <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">B 端方案</span>
-    </div>
-    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-      <a href="https://my.feishu.cn/wiki/MDunwOsRjiaWj2kwIIBcsK3yn3c" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: rgba(92, 124, 250, 0.1); border: 1px solid #5c7cfa; color: #5c7cfa; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease-in-out;">查看完整方案 →</a>
-      <a href="login.html" target="_blank" style="display: inline-block; background: #5c7cfa; color: #fff; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease-in-out;">进入系统 →</a>
-	  <a href="https://modao.cc/proto/ZpfRRmTtlnrdsQXUZr8tN/sharing?view_mode=device&screen=rbpVVkqOEDm8AXv4m" target="_blank" style="display: inline-block; background: #5c7cfa; color: #fff; padding: 6px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease-in-out;">低保真原型 →</a> 
-    </div>
-    <div style="margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
-      <a href="lab-dashboard.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">工作台</a>
-      <a href="lab-resources.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">资源列表</a>
-      <a href="lab-upload.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">资料上传</a>
-      <a href="lab-devices.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">仪器台账</a>
-      <a href="lab-borrow.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">借用申请</a>
-      <a href="lab-repair.html" target="_blank" style="background:#2a3441;color:#8b9bb4;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;">故障报修</a>
-    </div>
-  </div>
-</article>
-
-<article style="background: #1a1f2b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
-    <a href="gov-data-quality.html" target="_blank" style="display: block; position: relative;">
-        <img src="images/gov-overview.png" alt="政务数据质量分析看板" style="width: 100%; height: 240px; object-fit: cover; object-position: top center; background: #0a101f; border-bottom: 1px solid #2a3441; display: block;">
-        <div style="position: absolute; top: 10px; right: 10px; background: #5c7cfa; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">点击查看</div>
-    </a>
-    <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
-        <h3 style="color: #fff; margin: 0 0 10px 0; font-size: 18px;">政务数据质量分析与治理</h3>
-        <p style="color: #8b9bb4; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">围绕 1000 条政务业务记录（4 部门 / 8 系统 / 15 字段）做四维质量分析，用假设检验纠正了初版「API 链路为主因」的误判，并输出 8 条校验规则与分业务阈值，覆盖全部 86 条质量问题。</p>
-        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px;">
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">数据分析</span>
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">假设检验</span>
-            <span style="background: #2a3441; color: #5c7cfa; padding: 4px 10px; border-radius: 20px; font-size: 12px;">数据治理</span>
+    <div class="p-card-body">
+        <h3>高校实验室综合管理系统</h3>
+        <p>面向科研课题组的 B 端实验室管理系统。基于 3 类角色画像与 3 款竞品分层分析，整合"科研资料沉淀 + 设备全生命周期管理"双场景；按用户价值与频率划分 P0–P2 优先级，通过两组 A/B 对比确定资料复核与导师审批机制，并配套北极星指标与任务式验证。</p>
+        <div class="p-card-tags">
+            <span class="p-tag">3 类角色</span>
+            <span class="p-tag">竞品分层分析</span>
+            <span class="p-tag">MVP 取舍</span>
+            <span class="p-tag">B 端方案</span>
+        </div>
+        <div class="p-card-actions">
+            <a class="p-btn p-btn-outline" href="https://my.feishu.cn/wiki/MDunwOsRjiaWj2kwIIBcsK3yn3c" target="_blank" rel="noopener noreferrer">查看完整方案 →</a>
+            <a class="p-btn p-btn-solid" href="login.html" target="_blank">进入系统 →</a>
+            <a class="p-btn p-btn-solid" href="https://modao.cc/proto/ZpfRRmTtlnrdsQXUZr8tN/sharing?view_mode=device&screen=rbpVVkqOEDm8AXv4m" target="_blank">低保真原型 →</a>
+        </div>
+        <div class="p-sub-links">
+            <a class="p-sub-link" href="lab-dashboard.html" target="_blank">工作台</a>
+            <a class="p-sub-link" href="lab-resources.html" target="_blank">资源列表</a>
+            <a class="p-sub-link" href="lab-upload.html" target="_blank">资料上传</a>
+            <a class="p-sub-link" href="lab-devices.html" target="_blank">仪器台账</a>
+            <a class="p-sub-link" href="lab-borrow.html" target="_blank">借用申请</a>
+            <a class="p-sub-link" href="lab-repair.html" target="_blank">故障报修</a>
         </div>
     </div>
 </article>
 
-
+<article class="p-card">
+    <a class="p-card-media" href="gov-data-quality.html" target="_blank">
+        <img src="images/gov-overview.png" alt="政务数据质量分析看板" />
+        <span class="p-card-badge">点击查看</span>
+    </a>
+    <div class="p-card-body">
+        <h3>政务数据质量分析与治理</h3>
+        <p>围绕 1000 条政务业务记录（4 部门 / 8 系统 / 15 字段）做四维质量分析，用假设检验纠正了初版「API 链路为主因」的误判，并输出 8 条校验规则与分业务阈值，覆盖全部 86 条质量问题。</p>
+        <div class="p-card-tags bottom">
+            <span class="p-tag">数据分析</span>
+            <span class="p-tag">假设检验</span>
+            <span class="p-tag">数据治理</span>
+        </div>
+    </div>
+</article>
 
 </div>
     </section>
 
     <section id="about">
-      <div class="container">
+      <div class="site-wrap">
         <div class="about-panel">
           <div>
             <p class="section-label">About</p>
@@ -656,8 +796,7 @@
           </div>
           <div class="about-text">
             <p>
-              我是谢静茹，目前就读于<span class="about-highlight">0854 电子信息</span>专业硕士研究生方向。
-              在学习与实践中，我对人工智能技术及其在真实业务场景中的落地充满热情，长期关注如何把复杂算法能力转化为清晰、可用的想法与产品。
+              我是谢静茹，目前就读于<span class="about-highlight">0854 电子信息</span>专业硕士研究生方向。在学习与实践中，我对人工智能技术及其在真实业务场景中的落地充满热情，长期关注如何把复杂算法能力转化为清晰、可用的想法与产品。
             </p>
             <p>
               我善于用原型快速验证想法，也乐于探索 AI 与前端可视化、智能安防等领域的结合，希望用技术创造有温度、有价值的体验。
@@ -668,7 +807,7 @@
     </section>
 
     <section id="contact">
-      <div class="container">
+      <div class="site-wrap">
         <div class="contact-panel">
           <p class="section-label">Contact</p>
           <h2 class="section-title">联系方式</h2>
