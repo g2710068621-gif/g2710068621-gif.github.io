@@ -535,11 +535,18 @@
       animation: fadeUp 0.8s ease both;
     }
 
-    .about-text p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 64rem;
-    }
+	.about-text {
+	  max-width: 42rem;
+	  margin: 0 auto;
+	}
+	.about-text p {
+	  color: var(--text-muted);
+	  font-size: 1.05rem;
+	}
+	.about-text p + p {
+	  margin-top: 1rem;
+	}
+
 
     .about-text p + p {
       margin-top: 1rem;
