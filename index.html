@@ -221,7 +221,6 @@
 
     /* —— Hero —— */
     #home {
-      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -295,28 +294,6 @@
     .portfolio-header {
       margin-bottom: 2.5rem;
       animation: fadeUp 0.7s ease both;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-      gap: 1.75rem;
-    }
-
-    .project-card {
-      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-panel) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-      animation: fadeUp 0.8s ease 0.1s both;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(94, 176, 255, 0.35);
-      box-shadow: 0 18px 48px rgba(2, 12, 24, 0.55), 0 0 0 1px rgba(59, 158, 255, 0.08);
     }
 
     .card-media {
@@ -522,116 +499,37 @@
       font-size: 12px;
       text-decoration: none;
     }
-
-    
-/* —— About：双栏个人介绍 —— */
-#about .site-wrap {
-
-}
-
-#about .about-panel {
-  width: 100%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.75rem, 5vw, 4rem);
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(59, 158, 255, 0.12), transparent 48%),
-    linear-gradient(145deg, rgba(19, 42, 66, 0.96), rgba(15, 36, 56, 0.88));
+.about-panel {
+  background: linear-gradient(160deg, var(--bg-panel), var(--bg-deep));
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  animation: fadeUp 0.8s ease both;
-}
-
-
-.about-heading {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.8rem, 5vw, 2.5rem);
+  margin-top: 2rem;
   text-align: left;
-  padding-right: clamp(1rem, 2vw, 2rem);
-  border-right: 1px solid rgba(94, 176, 255, 0.2);
 }
-
-.about-heading .section-label {
-  margin-bottom: 0.85rem;
-}
-
-.about-heading .section-title {
-  margin-bottom: 1rem;
-  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
-}
-
 .about-subtitle {
   color: var(--text-muted);
-  font-size: 0.98rem;
-  line-height: 1.8;
-  max-width: 18rem;
+  font-size: 1.02rem;
+  margin-bottom: 1rem;
 }
-
-.about-text {
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-}
-
 .about-text p {
+  margin-bottom: 1rem;
   color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.9;
-  text-align: left;
 }
-
-.about-text p + p {
-  margin-top: 1rem;
-}
-
 .about-skills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.4rem;
+  margin-top: 1.2rem;
 }
-
 .about-skill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.38rem 0.8rem;
-  color: var(--accent-soft);
+  padding: 0.35rem 0.8rem;
   background: rgba(59, 158, 255, 0.1);
-  border: 1px solid rgba(94, 176, 255, 0.2);
+  border: 1px solid rgba(59, 158, 255, 0.18);
+  color: var(--accent-soft);
   border-radius: 999px;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-/* 手机端适配 */
-@media (max-width: 720px) {
-  #about .about-panel {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.75rem 1.4rem;
-  }
-
-  .about-heading {
-    padding-right: 0;
-    padding-bottom: 1.25rem;
-    border-right: 0;
-    border-bottom: 1px solid rgba(94, 176, 255, 0.2);
-  }
-
-  .about-heading .section-title {
-    margin-bottom: 0.5rem;
-  }
-
-  .about-subtitle {
-    max-width: none;
-  }
-
-  .about-text p {
-    font-size: 0.96rem;
-  }
+  font-size: 0.88rem;
 }
 
 
@@ -786,7 +684,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">首页</a></li>
       <li><a href="#portfolio">作品集</a></li>
-      <li><a href="#about">关于我</a></li>
       <li><a href="#contact">联系方式</a></li>
     </ul>
   </header>
@@ -798,7 +695,34 @@
         <h1 class="hero-name">你好，我是谢静茹</h1>
         <a class="hero-cta" href="#portfolio">查看作品集 →</a>
       </div>
-    </section>
+
+  <div class="site-wrap" style="margin-top: 2rem;">
+    <div class="about-panel">
+      <div class="about-heading">
+        <p class="section-label">Profile</p>
+        <h2 class="section-title">个人简介</h2>
+        <p class="about-subtitle">硕士研究生<br>关注 B 端产品、业务分析与数据治理</p>
+      </div>
+
+      <div class="about-text">
+        <p>
+          具备计算机与数据分析交叉背景，关注 B 端产品设计、业务需求分析及数据治理。熟练使用 Python、Excel 开展需求梳理、业务流程设计、数据质量分析和可视化展示。
+        </p>
+        <p>
+          拥有 AI Coding 快速搭建前端原型、验证方案的实践经验，能够结合业务场景拆解问题，输出产品方案与数据分析思路。
+        </p>
+        <div class="about-skills" aria-label="专业技能与方向">
+          <span class="about-skill">Python</span>
+          <span class="about-skill">Excel</span>
+          <span class="about-skill">B 端产品设计</span>
+          <span class="about-skill">需求分析</span>
+          <span class="about-skill">数据治理</span>
+          <span class="about-skill">AI Coding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
     <section id="portfolio" style="padding-top: 1rem; padding-bottom: 3rem;">
       <div class="site-wrap portfolio-header" style="margin-bottom: 1.25rem;">
@@ -873,35 +797,6 @@
     </div>
 </article>
 </div>
-    </section>
-
-<section id="about">
-      <div class="site-wrap">
-        <div class="about-panel">
-          <div class="about-heading">
-            <p class="section-label">About Me</p>
-            <h2 class="section-title">关于我</h2>
-            <p class="about-subtitle"> 电子信息专业硕士<br />关注产品设计、业务分析与数据治理</p>
-          </div>
-
-          <div class="about-text">
-            <p>
-              具备计算机与数据分析交叉背景，关注 B 端产品设计、业务需求分析及数据治理。熟悉 Python、Excel 数据处理与分析，能够开展需求梳理、业务流程设计、数据质量分析及可视化展示。
-            </p>
-            <p>
-              同时具备使用 AI Coding 工具进行前端原型开发和方案验证的实践经验，能够结合业务场景梳理问题，并通过产品方案或数据分析呈现解决思路。
-            </p>
-            <div class="about-skills" aria-label="专业技能与方向">
-              <span class="about-skill">Python</span>
-              <span class="about-skill">Excel</span>
-              <span class="about-skill">B 端产品设计</span>
-              <span class="about-skill">需求分析</span>
-              <span class="about-skill">数据治理</span>
-              <span class="about-skill">AI Coding</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section id="contact">
