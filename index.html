@@ -523,39 +523,117 @@
       text-decoration: none;
     }
 
-    /* —— About —— */
-    #about .about-panel {
-      display: grid;
-      gap: 2rem;
-      padding: clamp(1.75rem, 4vw, 2.5rem);
-      background: linear-gradient(145deg, rgba(19, 42, 66, 0.9), rgba(15, 36, 56, 0.7));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      animation: fadeUp 0.8s ease both;
-    }
+    
+/* —— About：双栏个人介绍 —— */
+#about .site-wrap {
+  max-width: 1320px;
+}
 
-	.about-text {
-	  max-width: 42rem;
-	  margin: 0 auto;
-	}
-	.about-text p {
-	  color: var(--text-muted);
-	  font-size: 1.05rem;
-	}
-	.about-text p + p {
-	  margin-top: 1rem;
-	}
+#about .about-panel {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.75rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(59, 158, 255, 0.12), transparent 48%),
+    linear-gradient(145deg, rgba(19, 42, 66, 0.96), rgba(15, 36, 56, 0.88));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.8s ease both;
+}
 
+.about-heading {
+  text-align: left;
+  padding-right: clamp(1rem, 2vw, 2rem);
+  border-right: 1px solid rgba(94, 176, 255, 0.2);
+}
 
-    .about-text p + p {
-      margin-top: 1rem;
-    }
+.about-heading .section-label {
+  margin-bottom: 0.85rem;
+}
 
-    .about-highlight {
-      color: var(--text);
-      font-weight: 500;
-    }
+.about-heading .section-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+}
+
+.about-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  max-width: 18rem;
+}
+
+.about-text {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.about-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.8rem;
+  color: var(--accent-soft);
+  background: rgba(59, 158, 255, 0.1);
+  border: 1px solid rgba(94, 176, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 手机端适配 */
+@media (max-width: 720px) {
+  #about .about-panel {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 1.4rem;
+  }
+
+  .about-heading {
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(94, 176, 255, 0.2);
+  }
+
+  .about-heading .section-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .about-subtitle {
+    max-width: none;
+  }
+
+  .about-text p {
+    font-size: 0.96rem;
+  }
+}
+
 
     /* —— Contact / Footer —— */
     #contact {
@@ -731,21 +809,6 @@
 <div class="project-grid">
 
 <article class="p-card">
-    <a class="p-card-media" href="zhihuiyuanqu.html" target="_blank">
-        <img src="images/zhihuiyuanqu.png" alt="智慧安防监控大屏" />
-        <span class="p-card-badge">点击体验 Demo</span>
-    </a>
-    <div class="p-card-body">
-        <h3>智慧安防监控大屏原型</h3>
-        <p>使用自然语言驱动 AI 智能体（Cursor）快速生成纯前端演示原型，涵盖设备列表、实时监控、AI 报警日志与数据看板，用于验证大屏可视化产品方案，模拟运维人员查看监控、定位告警的操作流程，完成方案自查与需求评审。</p>
-        <div class="p-card-tags bottom">
-            <span class="p-tag">AI Coding</span>
-            <span class="p-tag">产品内部评审</span>
-        </div>
-    </div>
-</article>
-
-<article class="p-card">
     <a class="p-card-media" href="login.html" target="_blank">
         <img src="images/login.png" alt="登录" />
         <span class="p-card-badge">点击体验 Demo</span>
@@ -795,23 +858,47 @@
     </div>
 </article>
 
+<article class="p-card">
+    <a class="p-card-media" href="zhihuiyuanqu.html" target="_blank">
+        <img src="images/zhihuiyuanqu.png" alt="智慧安防监控大屏" />
+        <span class="p-card-badge">点击体验 Demo</span>
+    </a>
+    <div class="p-card-body">
+        <h3>智慧安防监控大屏原型</h3>
+        <p>使用自然语言驱动 AI 智能体（Cursor）快速生成纯前端演示原型，涵盖设备列表、实时监控、AI 报警日志与数据看板，用于验证大屏可视化产品方案，模拟运维人员查看监控、定位告警的操作流程，完成方案自查与需求评审。</p>
+        <div class="p-card-tags bottom">
+            <span class="p-tag">AI Coding</span>
+            <span class="p-tag">产品内部评审</span>
+        </div>
+    </div>
+</article>
 </div>
     </section>
 
-    <section id="about">
+<section id="about">
       <div class="site-wrap">
         <div class="about-panel">
-          <div style="text-align: center;">
-            <p class="section-label">About</p>
+          <div class="about-heading">
+            <p class="section-label">About Me</p>
             <h2 class="section-title">关于我</h2>
+            <p class="about-subtitle"> 电子信息专业硕士<br />关注产品设计、业务分析与数据治理</p>
           </div>
+
           <div class="about-text">
             <p>
-              我是谢静茹，目前就读于<span class="about-highlight">0854 电子信息</span>专业硕士研究生方向。在学习与实践中，我对人工智能技术及其在真实业务场景中的落地充满热情，长期关注如何把复杂算法能力转化为清晰、可用的想法与产品。
+              我是谢静茹，具备计算机与数据分析交叉背景，关注 B 端产品设计、业务需求分析及数据治理。熟悉 Python、Excel 数据处理与分析，能够开展需求梳理、业务流程设计、数据质量分析及可视化展示。
             </p>
             <p>
-              我善于用原型快速验证想法，也乐于探索 AI 与前端可视化、智能安防等领域的结合，希望用技术创造有温度、有价值的体验。
+              同时具备使用 AI Coding 工具进行前端原型开发和方案验证的实践经验，能够结合业务场景梳理问题，并通过产品方案或数据分析呈现解决思路。
             </p>
+            <div class="about-skills" aria-label="专业技能与方向">
+              <span class="about-skill">Python</span>
+              <span class="about-skill">Excel</span>
+              <span class="about-skill">B 端产品设计</span>
+              <span class="about-skill">需求分析</span>
+              <span class="about-skill">数据治理</span>
+              <span class="about-skill">AI Coding</span>
+            </div>
           </div>
         </div>
       </div>
