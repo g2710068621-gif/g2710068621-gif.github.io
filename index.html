@@ -526,12 +526,11 @@
     
 /* —— About：双栏个人介绍 —— */
 #about .site-wrap {
-  max-width: 1320px;
+
 }
 
 #about .about-panel {
   width: 100%;
-  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
@@ -542,10 +541,11 @@
     radial-gradient(ellipse at 0% 0%, rgba(59, 158, 255, 0.12), transparent 48%),
     linear-gradient(145deg, rgba(19, 42, 66, 0.96), rgba(15, 36, 56, 0.88));
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   animation: fadeUp 0.8s ease both;
 }
+
 
 .about-heading {
   text-align: left;
