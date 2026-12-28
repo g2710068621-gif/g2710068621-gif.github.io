@@ -224,7 +224,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding-top: var(--nav-h);
       position: relative;
       overflow: hidden;
@@ -233,7 +232,6 @@
     .hero-content {
       position: relative;
       z-index: 1;
-      padding: 2rem 1.25rem;
       animation: fadeUp 0.9s ease both;
     }
 
@@ -499,24 +497,6 @@
       font-size: 12px;
       text-decoration: none;
     }
-.about-panel {
-  background: linear-gradient(160deg, var(--bg-panel), var(--bg-deep));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(1.8rem, 5vw, 2.5rem);
-  margin-top: 2rem;
-  text-align: left;
-}
-.about-subtitle {
-  color: var(--text-muted);
-  font-size: 1.02rem;
-  margin-bottom: 1rem;
-}
-.about-text p {
-  margin-bottom: 1rem;
-  color: var(--text-muted);
-}
 .about-skills {
   display: flex;
   flex-wrap: wrap;
@@ -689,38 +669,28 @@
   </header>
 
   <main>
-    <section id="home">
-      <div class="hero-orb" aria-hidden="true"></div>
-      <div class="hero-content">
-        <h1 class="hero-name">你好，我是谢静茹</h1>
-        <a class="hero-cta" href="#portfolio">查看作品集 →</a>
-      </div>
-
-  <div class="site-wrap" style="margin-top: 2rem;">
-    <div class="about-panel">
-      <div class="about-heading">
-        <p class="section-label">Profile</p>
-        <h2 class="section-title">个人简介</h2>
-        <p class="about-subtitle">硕士研究生<br>关注 B 端产品、业务分析与数据治理</p>
-      </div>
-
-      <div class="about-text">
-        <p>
-          具备计算机与数据分析交叉背景，关注 B 端产品设计、业务需求分析及数据治理。熟练使用 Python、Excel 开展需求梳理、业务流程设计、数据质量分析和可视化展示。
-        </p>
-        <p>
-          拥有 AI Coding 快速搭建前端原型、验证方案的实践经验，能够结合业务场景拆解问题，输出产品方案与数据分析思路。
-        </p>
-        <div class="about-skills" aria-label="专业技能与方向">
-          <span class="about-skill">Python</span>
-          <span class="about-skill">Excel</span>
-          <span class="about-skill">B 端产品设计</span>
-          <span class="about-skill">需求分析</span>
-          <span class="about-skill">数据治理</span>
-          <span class="about-skill">AI Coding</span>
-        </div>
-      </div>
+<section id="home">
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="hero-content" style="width:100%;max-width:1600px;margin:0 auto;padding:2rem clamp(16px,3vw,48px);text-align:left;">
+    <h1 class="hero-name">你好，我是谢静茹</h1>
+    <p style="font-size: clamp(1.05rem, 2.5vw, 1.25rem);color: var(--text-muted);margin:0 0 1.5rem 0;">硕士研究生 · 关注 B 端产品、业务分析与数据治理</p>
+    <div style="color: var(--text-muted);margin-bottom:1.5rem;">
+      <p style="margin-bottom: 0.8rem;">
+        具备计算机与数据分析交叉背景，关注 B 端产品设计、业务需求分析及数据治理。熟练使用 Python、Excel 开展需求梳理、业务流程设计、数据质量分析和可视化展示。
+      </p>
+      <p>
+        拥有 AI Coding 快速搭建前端原型、验证方案的实践经验，能够结合业务场景拆解问题，输出产品方案与数据分析思路。
+      </p>
     </div>
+    <div class="about-skills" aria-label="专业技能与方向" style="margin-bottom: 2rem;">
+      <span class="about-skill">Python</span>
+      <span class="about-skill">Excel</span>
+      <span class="about-skill">B 端产品设计</span>
+      <span class="about-skill">需求分析</span>
+      <span class="about-skill">数据治理</span>
+      <span class="about-skill">AI Coding</span>
+    </div>
+    <a class="hero-cta" href="#portfolio">查看作品集 →</a>
   </div>
 </section>
 
